@@ -545,4 +545,4 @@ del Visum
 
 # Timing
 total_time = time.time() - init_time
-raise Exception("Total time: " + str(total_time) + ", total visum loading time: " + str(total_visum_time)  + ", total generator time: " + str(total_gen_time) + ", total 4SM time: " + str(total_time_4sm))
+# raise Exception("Total time: " + str(total_time) + ", total visum loading time: " + str(total_visum_time)  + ", total generator time: " + str(total_gen_time) + ", total 4SM time: " + str(total_time_4sm))
