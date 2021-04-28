@@ -510,42 +510,14 @@ path_to_save = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineer
 Visum.SaveVersion(path_to_save)
 
 
-# TODO: make bus traffic be influenced by car traffic (?)
+# TODO: check that bus traffic is influenced by car traffic (?)
+# TODO: optimize to be quicker
 
 
-# TODO: end automatically VISUM
-# TODO: optimize
-
-
-# Release all vars
-lineroute1 = None
-lineroute2 = None
-tp1 = None
-tp2 = None
-tpis = None
-tpi1 = None
-tpi2 = None
-routesearchparameters = None
-line1 = None
-myrouteforward = None
-myroutebackward = None
-direction1 = None
-direction2 = None
-path_to_save = None
-node1 = None
-node2 = None
-node3 = None
-node4 = None
-zone2 = None
-stop1 = None
-stop2 = None
-stoparea1 = None
-stoparea2 = None
-stoppoint1 = None
-stoppoint2 = None
-
+# Quit VISUM
+del generator
 del Visum
+
 
 # Timing
 # raise Exception((datetime.datetime.now() - init_time).seconds)
-
