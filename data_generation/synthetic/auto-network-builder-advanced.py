@@ -5,33 +5,41 @@ import random
 import numpy as np
 import math
 import datetime
+import time
 
 
-init_time = datetime.datetime.now()
+init_time = time.time()
 
+
+visum_init_time = time.time()
 Visum = com.Dispatch("Visum.Visum.210")
+C = com.constants
 
 
 # Load default network
 Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas.VER")
+total_visum_time = time.time() - visum_init_time
 
 
 class GenerateNetwork:
 
     def __init__(self, nr_nodes_min=50, nr_nodes_max=80, node_to_zone_ratio=0.1, node_generation_range=4000.0, zone_offset_x=100.0, 
                  zone_offset_y=0.0, max_population=1000, max_work=1000, nr_buslines_per_zone=1, headway_secs=1200.0, route_n_neighbours=7, route_more_varied=False):
-        
+
+    
         # Init basics
         self.base_x_coord = 1266395.591592
         self.base_y_coord = 6125738.758535
         self.node_generation_range = node_generation_range
 
+        # Network data
         self.nodes = []
         self.links = []
         self.zones = []
         self.zones_nodes = []
         self.zones_connected = []
         self.nodes_connected = []
+        self.nodes_coordinates = {}
 
         self.link_id = 1
 
@@ -76,18 +84,24 @@ class GenerateNetwork:
     
     def _generate_nodes(self):
         for i in range(self.nr_nodes):
-            new_node = Visum.Net.AddNode(i + 1, XCoord=self.base_x_coord + random.uniform(-self.node_generation_range, self.node_generation_range), 
-                                                YCoord=self.base_y_coord + random.uniform(-self.node_generation_range, self.node_generation_range))
+            xcoord = self.base_x_coord + random.uniform(-self.node_generation_range, self.node_generation_range)
+            ycoord = self.base_y_coord + random.uniform(-self.node_generation_range, self.node_generation_range)
+            new_node = Visum.Net.AddNode(i + 1, XCoord=xcoord, YCoord=ycoord)
             self.nodes.append(new_node)
+            self.nodes_coordinates[str(new_node)] = np.asarray([xcoord, ycoord])
+
         
         self.radius = self.get_network_radius()
 
     def get_distance_between_nodes(self, nodeA, nodeB):
         # Hacky distance solution
         # WARNING: IT DOES NOT RETURN THE DISTANCE IN ANY USEFUL UNIT!!
-        a_coord = np.asarray([nodeA.AttValue("XCOORD"), nodeA.AttValue("YCOORD")])
-        b_coord = np.asarray([nodeB.AttValue("XCOORD"), nodeB.AttValue("YCOORD")])
-        return np.linalg.norm(a_coord - b_coord)
+
+        a_coord = self.nodes_coordinates[str(nodeA)]
+        b_coord = self.nodes_coordinates[str(nodeB)]
+
+        ret = np.linalg.norm(a_coord - b_coord)
+        return ret
     
     def get_network_radius(self):
 
@@ -190,12 +204,12 @@ class GenerateNetwork:
             dist = self._get_distances_of_group_to_node(groupB, nodeA)
             dists[str(nodeA)].append((dist[0][0], dist[0][1]))
 
-        # TODO: find least for each node
+        # find least for each node
         for nodeA in groupA:
             dists[str(nodeA)] = sorted(dists[str(nodeA)], key=lambda tup: tup[1], reverse=False)
             dists[str(nodeA)] = dists[str(nodeA)][0][1]
         
-        # TODO: order overall
+        # order overall
         distsL = [(node, dists[str(node)]) for node in groupA]
         distsL = sorted(distsL, key=lambda tup: tup[1], reverse=False)
 
@@ -348,6 +362,7 @@ class GenerateNetwork:
             # check which routes already exist
             if zoneA != zoneB and (zoneA, zoneB) not in self.zones_connected and (zoneB, zoneA) not in self.zones_connected:
                 self.create_route_between_zones(zoneAnode, zoneBnode, neighbours_to_consider=neighbours_to_consider)
+
                 self.zones_connected.append((zoneA, zoneB))
         
         # Connect zones which aren't connected
@@ -372,7 +387,9 @@ class GenerateNetwork:
                 zoneB = zones_prio[targetIdx][0]
                 zoneAnode = self.zones_nodes[str(zoneA)]
                 zoneBnode = self.zones_nodes[str(zoneB)]
+
                 self.create_route_between_zones(zoneAnode, zoneBnode, neighbours_to_consider=neighbours_to_consider)
+
                 self.zones_connected.append((zoneB, zoneB))
 
     def _delete_nodes_without_links(self):
@@ -497,12 +514,20 @@ class GenerateNetwork:
 
 
 
+gen_init_time = time.time()
+
 generator = GenerateNetwork()
 generator.generate_network()
 
+total_gen_time = time.time() - gen_init_time
+
 
 # Execute four step model
-Visum.Procedures.Execute()
+init_time_4sm = time.time()
+
+Visum.Procedures.Execute()  # TODO: maybe without gui possible for speedup?
+
+total_time_4sm = time.time() - init_time_4sm
 
 
 # Save
@@ -511,7 +536,6 @@ Visum.SaveVersion(path_to_save)
 
 
 # TODO: check that bus traffic is influenced by car traffic (?)
-# TODO: optimize to be quicker
 
 
 # Quit VISUM
@@ -520,4 +544,5 @@ del Visum
 
 
 # Timing
-# raise Exception((datetime.datetime.now() - init_time).seconds)
+total_time = time.time() - init_time
+raise Exception("Total time: " + str(total_time) + ", total visum loading time: " + str(total_visum_time)  + ", total generator time: " + str(total_gen_time) + ", total 4SM time: " + str(total_time_4sm))
