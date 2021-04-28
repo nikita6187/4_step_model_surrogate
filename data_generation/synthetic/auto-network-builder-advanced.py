@@ -18,7 +18,7 @@ Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engin
 
 class GenerateNetwork:
 
-    def __init__(self, nr_nodes_min=15, nr_nodes_max=50, node_to_zone_ratio=0.1, node_generation_range=4000.0, zone_offset_x=100.0, 
+    def __init__(self, nr_nodes_min=50, nr_nodes_max=80, node_to_zone_ratio=0.1, node_generation_range=4000.0, zone_offset_x=100.0, 
                  zone_offset_y=0.0, max_population=1000, max_work=1000, nr_buslines_per_zone=1, headway_secs=1200.0, route_n_neighbours=7, route_more_varied=False):
         
         # Init basics
@@ -69,10 +69,10 @@ class GenerateNetwork:
         self._generate_zones_nodes()
         self._generate_zones()
         self._create_main_routes()
+        self._delete_nodes_without_links()
+
         self._create_stops()
         self._create_bus_lines()
-
-        # self._delete_nodes_without_links()  # TODO: not working currently for some reason
     
     def _generate_nodes(self):
         for i in range(self.nr_nodes):
@@ -376,12 +376,13 @@ class GenerateNetwork:
                 self.zones_connected.append((zoneB, zoneB))
 
     def _delete_nodes_without_links(self):
-        
-        # TODO: not working for some reason
 
-        for node in Visum.Net.Nodes.GetAll:
-            if node in self.nodes and node not in self.nodes_connected:
-                Visum.Net.RemoveNode(node)
+        # remove isolated nodes
+        isolated_nodes = list(Visum.Net.Nodes.GetFilteredSet("[NUMLINKS] = 0").GetAll)
+
+        for node in isolated_nodes:
+            Visum.Net.RemoveNode(node)
+            if node in self.nodes:
                 self.nodes.remove(node)
 
     def _create_stops(self):
@@ -499,9 +500,9 @@ class GenerateNetwork:
 generator = GenerateNetwork()
 generator.generate_network()
 
+
 # Execute four step model
 Visum.Procedures.Execute()
-
 
 
 # Save
@@ -509,10 +510,11 @@ path_to_save = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineer
 Visum.SaveVersion(path_to_save)
 
 
-# TODO: get four step model to correctly work with headway and parameters
 # TODO: make bus traffic be influenced by car traffic (?)
-# TODO: end automatically VISUM
 
+
+# TODO: end automatically VISUM
+# TODO: optimize
 
 
 # Release all vars
@@ -545,5 +547,5 @@ stoppoint2 = None
 del Visum
 
 # Timing
-# raise Exception((datetime.datetime.now() - init_time).microseconds)
+# raise Exception((datetime.datetime.now() - init_time).seconds)
 
