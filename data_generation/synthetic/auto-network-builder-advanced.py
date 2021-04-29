@@ -6,6 +6,7 @@ import numpy as np
 import math
 import datetime
 import time
+import json
 
 
 init_time = time.time()
@@ -514,28 +515,107 @@ class GenerateNetwork:
 
 
 
+# Load in parameters
+path_to_current_runner = 'D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\current_run.json'
+path_to_configs = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\gen-config-linear-nodes-15-80.json"
+
+while os.access(path_to_current_runner, os.W_OK) is False:
+    sleep(0.05)
+
+with open(path_to_current_runner, 'r') as outfile:
+    data = json.load(outfile)
+    current_run_index = data["run"]
+    data["run"] += 1
+
+with open(path_to_current_runner, 'w') as outfile:
+    json.dump(data, outfile)
+
+with open(path_to_configs, 'r') as outfile:
+    config_data_all = json.load(outfile)
+    config = config_data_all[str(current_run_index)]
+
+
+
+# Generate network
 gen_init_time = time.time()
 
-generator = GenerateNetwork()
+generator = GenerateNetwork(nr_nodes_min=config["nr_nodes"], nr_nodes_max=config["nr_nodes"])
 generator.generate_network()
 
 total_gen_time = time.time() - gen_init_time
 
 
+
+
 # Execute four step model
+
 init_time_4sm = time.time()
 
+# TODO: check that bus traffic is influenced by car traffic (?)
 Visum.Procedures.Execute()  # TODO: maybe without gui possible for speedup?
 
 total_time_4sm = time.time() - init_time_4sm
 
 
 # Save
-path_to_save = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\generated\\" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".VER"
+path_to_save = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\generated_visum\\" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".VER"
 Visum.SaveVersion(path_to_save)
 
 
-# TODO: check that bus traffic is influenced by car traffic (?)
+
+# TODO: Save network data to a json file
+network_dic = {}
+
+# First add in all nodes
+network_dic["nodes"] = {}
+node_values = list(Visum.Net.Nodes.GetMultipleAttributes(['NO','XCOORD','YCOORD','NUMLINKS']))
+
+for node_id, node_xcoord, node_ycoord, node_numlinks in node_values:
+    network_dic["nodes"][int(node_id)] = {}
+    network_dic["nodes"][int(node_id)]["x_coord"] = node_xcoord
+    network_dic["nodes"][int(node_id)]["y_coord"] = node_ycoord
+    network_dic["nodes"][int(node_id)]["num_links"] = node_numlinks
+
+# save zones
+network_dic["zones"] = {}
+zone_values = list(Visum.Net.Zones.GetMultipleAttributes(['NO','POPULATION','WORK']))
+for zone_id, zone_pop, zone_work in zone_values:
+    network_dic["zones"][int(zone_id)] = {}
+    network_dic["zones"][int(zone_id)]["connected_nodes"] = []
+    network_dic["zones"][int(zone_id)]["population"] = zone_pop
+    network_dic["zones"][int(zone_id)]["work"] = zone_work
+    
+# save connectors
+connector_values = list(Visum.Net.Connectors.GetMultipleAttributes(['ZONENO','NODENO']))
+for zone_id, node_id in connector_values:
+    if int(node_id) not in network_dic["zones"][int(zone_id)]["connected_nodes"]:
+        network_dic["zones"][int(zone_id)]["connected_nodes"].append(int(node_id))
+
+# save stops
+stop_values = list(Visum.Net.StopPoints.GetMultipleAttributes(['NO','NODENO', 'NUMLINES', 'PASSBOARD(AP)', 'PASSALIGHT(AP)', 'PASSORIGIN(AP)', 'PASSDESTINATION(AP)', 'PASSTRANSTOTAL(AP)']))
+network_dic["stops"] = {}
+for stop_id, node_id, num_lines, pass_board, pass_alight, pass_origin, pass_destination, pass_trans_total in stop_values:
+    network_dic["stops"][int(stop_id)] = {}
+    network_dic["stops"][int(stop_id)]["node"] = int(node_id)
+    network_dic["stops"][int(stop_id)]["num_lines"] = num_lines
+    network_dic["stops"][int(stop_id)]["pax_boarding"] = pass_board
+    network_dic["stops"][int(stop_id)]["pax_alighting"] = pass_alight
+    network_dic["stops"][int(stop_id)]["pax_origin"] = pass_origin
+    network_dic["stops"][int(stop_id)]["pax_destination"] = pass_destination
+    network_dic["stops"][int(stop_id)]["pax_trans_total"] = pass_trans_total
+    
+
+# TODO: Save links
+
+
+# Save file
+path_to_save_json = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\generated_json\\" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
+with open(path_to_save_json, 'w') as outfile:
+    json.dump(network_dic, outfile)
+
+
+
+
 
 
 # Quit VISUM
@@ -545,4 +625,5 @@ del Visum
 
 # Timing
 total_time = time.time() - init_time
+
 # raise Exception("Total time: " + str(total_time) + ", total visum loading time: " + str(total_visum_time)  + ", total generator time: " + str(total_gen_time) + ", total 4SM time: " + str(total_time_4sm))

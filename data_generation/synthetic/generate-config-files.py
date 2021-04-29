@@ -1,0 +1,38 @@
+import platform
+import win32com.client as com
+import os
+import time
+import json
+
+
+# Hyperparameters
+
+nr_of_runs = 10  # Total number of runs, TODO: set to correct value
+min_nr_nodes = 15  #  Min nr of nodes to make
+max_nr_nodes = 80  # Max nr of nodes to make
+
+
+
+# Assume linear distribution between min and max nr of nodes to make
+
+save_dic = {}
+
+for i in range(nr_of_runs):
+        
+        nr_nodes = (max_nr_nodes - min_nr_nodes) * (i / nr_of_runs) + min_nr_nodes
+        nr_nodes = int(nr_nodes)
+
+        save_dic[i] = {"nr_nodes" : nr_nodes}
+
+
+
+# Save dic
+with open('.\\gen-config-linear-nodes-15-80.json', 'w') as outfile:
+    json.dump(save_dic, outfile)
+
+
+
+
+
+
+
