@@ -1,0 +1,20 @@
+# A Proof of Concept for a Deep Learning Surrogate for the 4 Step Model in Transport Planning
+
+Part of the master thesis of Nikita Makarov.
+
+
+## Project Goal
+
+Develop a deep learning surrogate for the 4 step model focusing on the following aspects:
+- Automatic callibration by doing fine tuned training
+- Uncertainty quantification by creating a classification model instead of regression
+- Fast forward processing, as deep learning models require <5 seconds for one pass
+
+
+## Folder Structure
+
+- Data Generation - Has all the data generation files
+  - Augmented - Using existing networks to generate new ones
+  - Synthetic - Completely procedurally generated cities
+- Data Importer - Showing how to import various files for further processing
+
