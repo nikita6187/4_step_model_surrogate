@@ -567,9 +567,7 @@ Visum.SaveVersion(path_to_save)
 
 
 
-
-
-
+# Save network data to a json file
 
 class NetworkSaver:
 
@@ -577,7 +575,9 @@ class NetworkSaver:
         
         network_dic = {}
 
-        # First add in all nodes
+        # TODO: Save VISUM hyperparameters
+
+        # add in all nodes
         network_dic["nodes"] = {}
         node_values = list(Visum.Net.Nodes.GetMultipleAttributes(['NO','XCOORD','YCOORD','NUMLINKS']))
 
@@ -702,8 +702,6 @@ class NetworkSaver:
             json.dump(network_dic, outfile, indent=4)
 
 
-
-# Save network data to a json file
 saver = NetworkSaver()
 saver.save(generator)
 
