@@ -57,6 +57,9 @@ for i in range(current_run_index, total_number_of_runs):
         current_processes.append(p)
         time.sleep(0.2)
 
+        print("Current: " + str(i) + " / " + str(total_number_of_runs) + "          ETA: {:.2f}".format(((time.time() - init_time)/(i - current_run_index + 0.1)) * (total_number_of_runs - i)) + " seconds")
+
+    # Check exceptions
     except Exception as e:
         error_messages += str(e)
 

@@ -1,5 +1,4 @@
 import platform
-import win32com.client as com
 import os
 import time
 import json
