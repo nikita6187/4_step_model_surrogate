@@ -27,7 +27,7 @@ for i in range(nr_of_runs):
 
 # Save dic
 with open('.\\gen-config-linear-nodes-15-80.json', 'w') as outfile:
-    json.dump(save_dic, outfile)
+    json.dump(save_dic, outfile, indent=4)
 
 
 
