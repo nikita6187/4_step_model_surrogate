@@ -1,0 +1,2160 @@
+{
+    "nodes": {
+        "1": {
+            "x_coord": 1270258.6875679428,
+            "y_coord": 6125534.989513064,
+            "num_links": 2.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "3": {
+            "x_coord": 1267648.989922586,
+            "y_coord": 6129492.926721195,
+            "num_links": 2.0,
+            "pax_board": {
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            },
+            "pax_alight": {
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            }
+        },
+        "7": {
+            "x_coord": 1265558.3643844503,
+            "y_coord": 6126431.609031563,
+            "num_links": 4.0,
+            "pax_board": {
+                "lineroute 3": 0.01983750462246598,
+                "lineroute 4": 4.462240422621947e-07,
+                "lineroute 5": 0.019837509478364202,
+                "lineroute 6": 122.0170118626767,
+                "lineroute 7": 102.12277236611862,
+                "lineroute 8": 4.462240422621947e-07
+            },
+            "pax_alight": {
+                "lineroute 3": 3.8611132995235837,
+                "lineroute 4": 4.418836087183005,
+                "lineroute 5": 5.5577665264017624e-06,
+                "lineroute 6": 6.2194542776052705e-09,
+                "lineroute 7": 6.152354169285159e-05,
+                "lineroute 8": 0.03961566878290833
+            }
+        },
+        "10": {
+            "x_coord": 1265495.82241841,
+            "y_coord": 6127079.10654845,
+            "num_links": 2.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "12": {
+            "x_coord": 1268995.2667007465,
+            "y_coord": 6123185.119217867,
+            "num_links": 2.0,
+            "pax_board": {
+                "lineroute 1": 219.0768017735267,
+                "lineroute 2": 0.0
+            },
+            "pax_alight": {
+                "lineroute 1": 0.0,
+                "lineroute 2": 487.53601668849234
+            }
+        },
+        "13": {
+            "x_coord": 1269436.9989740388,
+            "y_coord": 6126624.465654293,
+            "num_links": 4.0,
+            "pax_board": {
+                "lineroute 1": 0.0,
+                "lineroute 2": 0.0,
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            },
+            "pax_alight": {
+                "lineroute 1": 0.0,
+                "lineroute 2": 0.0,
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            }
+        },
+        "14": {
+            "x_coord": 1266092.451041594,
+            "y_coord": 6125091.464094471,
+            "num_links": 4.0,
+            "pax_board": {
+                "lineroute 5": 0.0,
+                "lineroute 6": 0.0,
+                "lineroute 7": 0.0,
+                "lineroute 8": 0.0
+            },
+            "pax_alight": {
+                "lineroute 5": 0.0,
+                "lineroute 6": 0.0,
+                "lineroute 7": 0.0,
+                "lineroute 8": 0.0
+            }
+        },
+        "16": {
+            "x_coord": 1265982.6442745742,
+            "y_coord": 6127748.959260661,
+            "num_links": 2.0,
+            "pax_board": {
+                "lineroute 3": 0.0,
+                "lineroute 4": 0.0,
+                "lineroute 5": 0.0,
+                "lineroute 6": 0.0
+            },
+            "pax_alight": {
+                "lineroute 3": 0.0,
+                "lineroute 4": 0.0,
+                "lineroute 5": 0.0,
+                "lineroute 6": 0.0
+            }
+        },
+        "21": {
+            "x_coord": 1268022.1019757313,
+            "y_coord": 6124822.597851926,
+            "num_links": 4.0,
+            "pax_board": {
+                "lineroute 1": 4.1008294151041957e-07,
+                "lineroute 2": 291.43097449232476,
+                "lineroute 5": 2.809357926096871,
+                "lineroute 6": 0.0,
+                "lineroute 7": 0.0,
+                "lineroute 8": 0.03964575814445304,
+                "lineroute 11": 2279.2869715986235,
+                "lineroute 12": 0.0
+            },
+            "pax_alight": {
+                "lineroute 1": 1.5761232146641907e-06,
+                "lineroute 2": 0.015267379704409422,
+                "lineroute 5": 0.0,
+                "lineroute 6": 476.76592828275614,
+                "lineroute 7": 376.2617878042554,
+                "lineroute 8": 0.0,
+                "lineroute 11": 0.0,
+                "lineroute 12": 409.8319989274687
+            }
+        },
+        "24": {
+            "x_coord": 1265401.1936612197,
+            "y_coord": 6125508.569822519,
+            "num_links": 2.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "31": {
+            "x_coord": 1267331.5100279893,
+            "y_coord": 6128206.1453249175,
+            "num_links": 3.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "32": {
+            "x_coord": 1268108.19115212,
+            "y_coord": 6122699.29833375,
+            "num_links": 2.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "34": {
+            "x_coord": 1266952.9976503695,
+            "y_coord": 6124022.7646617405,
+            "num_links": 4.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "36": {
+            "x_coord": 1266103.4301106539,
+            "y_coord": 6124545.044823166,
+            "num_links": 2.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "40": {
+            "x_coord": 1265803.316043273,
+            "y_coord": 6127548.798676739,
+            "num_links": 2.0,
+            "pax_board": {
+                "lineroute 3": 3.8654528351725563,
+                "lineroute 4": 0.0,
+                "lineroute 7": 274.1390769616784,
+                "lineroute 8": 0.0
+            },
+            "pax_alight": {
+                "lineroute 3": 0.0,
+                "lineroute 4": 6.574972802387267e-07,
+                "lineroute 7": 0.0,
+                "lineroute 8": 3.0535585586978076e-05
+            }
+        },
+        "41": {
+            "x_coord": 1266543.6518384304,
+            "y_coord": 6128635.200804717,
+            "num_links": 2.0,
+            "pax_board": {
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            },
+            "pax_alight": {
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            }
+        },
+        "42": {
+            "x_coord": 1269435.1580053973,
+            "y_coord": 6129407.44330952,
+            "num_links": 1.0,
+            "pax_board": {
+                "lineroute 11": 0.0,
+                "lineroute 12": 404.74793559780926
+            },
+            "pax_alight": {
+                "lineroute 11": 2793.1489772919135,
+                "lineroute 12": 0.0
+            }
+        },
+        "43": {
+            "x_coord": 1268461.1652856534,
+            "y_coord": 6128404.494321572,
+            "num_links": 4.0,
+            "pax_board": {
+                "lineroute 1": 0.0,
+                "lineroute 2": 196.12030957587203,
+                "lineroute 11": 513.8620061033728,
+                "lineroute 12": 5.084063844077534
+            },
+            "pax_alight": {
+                "lineroute 1": 219.07680060748643,
+                "lineroute 2": 0.0,
+                "lineroute 11": 4.1008294151041957e-07,
+                "lineroute 12": 5.144181063181916e-07
+            }
+        },
+        "44": {
+            "x_coord": 1269869.3151471622,
+            "y_coord": 6128537.934875241,
+            "num_links": 2.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "46": {
+            "x_coord": 1268009.1904703917,
+            "y_coord": 6128637.835780877,
+            "num_links": 2.0,
+            "pax_board": {
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            },
+            "pax_alight": {
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            }
+        },
+        "49": {
+            "x_coord": 1265490.8782232367,
+            "y_coord": 6129582.845000126,
+            "num_links": 2.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "50": {
+            "x_coord": 1269338.6048697922,
+            "y_coord": 6125404.3911791835,
+            "num_links": 3.0,
+            "pax_board": {
+                "lineroute 1": 0.0,
+                "lineroute 2": 0.0,
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            },
+            "pax_alight": {
+                "lineroute 1": 0.0,
+                "lineroute 2": 0.0,
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            }
+        },
+        "51": {
+            "x_coord": 1266905.9454045186,
+            "y_coord": 6127622.920100504,
+            "num_links": 2.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "52": {
+            "x_coord": 1266536.9003447436,
+            "y_coord": 6127661.672239072,
+            "num_links": 4.0,
+            "pax_board": {},
+            "pax_alight": {}
+        },
+        "57": {
+            "x_coord": 1266870.641083625,
+            "y_coord": 6129295.380115629,
+            "num_links": 4.0,
+            "pax_board": {
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            },
+            "pax_alight": {
+                "lineroute 11": 0.0,
+                "lineroute 12": 0.0
+            }
+        },
+        "62": {
+            "x_coord": 1265276.6761736847,
+            "y_coord": 6129529.890842105,
+            "num_links": 3.0,
+            "pax_board": {
+                "lineroute 3": 0.0,
+                "lineroute 4": 4.418836298456242,
+                "lineroute 5": 0.0,
+                "lineroute 6": 354.7489164262989
+            },
+            "pax_alight": {
+                "lineroute 3": 0.024177040271438497,
+                "lineroute 4": 0.0,
+                "lineroute 5": 2.8291898778087075,
+                "lineroute 6": 0.0
+            }
+        },
+        "65": {
+            "x_coord": 1265333.487356882,
+            "y_coord": 6128460.175034439,
+            "num_links": 2.0,
+            "pax_board": {
+                "lineroute 3": 0.0,
+                "lineroute 4": 0.0,
+                "lineroute 5": 0.0,
+                "lineroute 6": 0.0
+            },
+            "pax_alight": {
+                "lineroute 3": 0.0,
+                "lineroute 4": 0.0,
+                "lineroute 5": 0.0,
+                "lineroute 6": 0.0
+            }
+        },
+        "66": {
+            "x_coord": 1265576.073604111,
+            "y_coord": 6126055.611385447,
+            "num_links": 2.0,
+            "pax_board": {},
+            "pax_alight": {}
+        }
+    },
+    "zones": {
+        "1": {
+            "connected_nodes": [
+                1
+            ],
+            "population": 706.0,
+            "work": 97.0
+        },
+        "2": {
+            "connected_nodes": [
+                12
+            ],
+            "population": 626.0,
+            "work": 997.0
+        },
+        "3": {
+            "connected_nodes": [
+                62
+            ],
+            "population": 642.0,
+            "work": 299.0
+        },
+        "4": {
+            "connected_nodes": [
+                40
+            ],
+            "population": 543.0,
+            "work": 156.0
+        },
+        "5": {
+            "connected_nodes": [
+                7
+            ],
+            "population": 242.0,
+            "work": 19.0
+        },
+        "6": {
+            "connected_nodes": [
+                42
+            ],
+            "population": 415.0,
+            "work": 274.0
+        },
+        "7": {
+            "connected_nodes": [
+                21
+            ],
+            "population": 719.0,
+            "work": 552.0
+        },
+        "8": {
+            "connected_nodes": [
+                43
+            ],
+            "population": 713.0,
+            "work": 219.0
+        }
+    },
+    "stops": {
+        "1": {
+            "node": 1,
+            "num_lines": 0.0,
+            "pax_boarding": 0.0,
+            "pax_alighting": 0.0,
+            "pax_origin": 0.0,
+            "pax_destination": 0.0,
+            "pax_trans_total": 0.0
+        },
+        "2": {
+            "node": 12,
+            "num_lines": 1.0,
+            "pax_boarding": 219.0768017735267,
+            "pax_alighting": 487.53601668849234,
+            "pax_origin": 219.0768017735267,
+            "pax_destination": 487.53601668849234,
+            "pax_trans_total": 0.0
+        },
+        "3": {
+            "node": 62,
+            "num_lines": 2.0,
+            "pax_boarding": 359.1677527247552,
+            "pax_alighting": 2.853366918080145,
+            "pax_origin": 359.1677527247552,
+            "pax_destination": 2.853366918080145,
+            "pax_trans_total": 0.0
+        },
+        "4": {
+            "node": 40,
+            "num_lines": 2.0,
+            "pax_boarding": 278.004529796851,
+            "pax_alighting": 3.1193082867216796e-05,
+            "pax_origin": 278.004529796851,
+            "pax_destination": 3.119180025633832e-05,
+            "pax_trans_total": 1.2826108784759067e-09
+        },
+        "5": {
+            "node": 7,
+            "num_lines": 3.0,
+            "pax_boarding": 224.17946013534424,
+            "pax_alighting": 8.31963214301717,
+            "pax_origin": 215.8598353072983,
+            "pax_destination": 7.314971254487046e-06,
+            "pax_trans_total": 8.319624828045916
+        },
+        "6": {
+            "node": 42,
+            "num_lines": 1.0,
+            "pax_boarding": 404.74793559780926,
+            "pax_alighting": 2793.1489772919135,
+            "pax_origin": 404.74793559780926,
+            "pax_destination": 2793.1489772919135,
+            "pax_trans_total": 0.0
+        },
+        "7": {
+            "node": 21,
+            "num_lines": 4.0,
+            "pax_boarding": 2573.5669501852726,
+            "pax_alighting": 1262.8749839703078,
+            "pax_origin": 1788.2609056902456,
+            "pax_destination": 477.56893947528107,
+            "pax_trans_total": 785.3060444950268
+        },
+        "8": {
+            "node": 43,
+            "num_lines": 2.0,
+            "pax_boarding": 715.0663795233223,
+            "pax_alighting": 219.07680153198748,
+            "pax_origin": 495.9895793246362,
+            "pax_destination": 1.3345839893390304e-06,
+            "pax_trans_total": 219.0768001986861
+        }
+    },
+    "links": {
+        "1": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 3.0,
+                "destination_node_id": 43.0,
+                "link_type": 1.0,
+                "link_length": 0.906612850385445,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 10.006902307275173,
+                "link_put_volume": 404.74793559780926,
+                "link_put_volume_without_walk": 404.74793559780926,
+                "link_prt_vcur": 54.99449295630655,
+                "link_prt_t0": 59.34193202522913,
+                "like_prt_tcur": 59.34787441318379,
+                "link_put_tcur_bus": 65.0,
+                "link_put_tcur_walk": 815.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 43.0,
+                "destination_node_id": 3.0,
+                "link_type": 1.0,
+                "link_length": 0.906612850385445,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 109.14081936522425,
+                "link_put_volume": 2793.148977291913,
+                "link_put_volume_without_walk": 2793.148977291913,
+                "link_prt_vcur": 54.352567518590845,
+                "link_prt_t0": 59.34193202522913,
+                "like_prt_tcur": 60.04879641189432,
+                "link_put_tcur_bus": 65.0,
+                "link_put_tcur_walk": 815.0
+            }
+        },
+        "2": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 3.0,
+                "destination_node_id": 41.0,
+                "link_type": 1.0,
+                "link_length": 0.9347428159416129,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 109.14081936522425,
+                "link_put_volume": 2793.148977291913,
+                "link_put_volume_without_walk": 2793.148977291913,
+                "link_prt_vcur": 54.352567518590845,
+                "link_prt_t0": 61.183166134360114,
+                "like_prt_tcur": 61.91196278333697,
+                "link_put_tcur_bus": 67.0,
+                "link_put_tcur_walk": 841.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 41.0,
+                "destination_node_id": 3.0,
+                "link_type": 1.0,
+                "link_length": 0.9347428159416129,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 10.00690230727517,
+                "link_put_volume": 404.74793559780926,
+                "link_put_volume_without_walk": 404.74793559780926,
+                "link_prt_vcur": 54.99449295630656,
+                "link_prt_t0": 61.183166134360114,
+                "like_prt_tcur": 61.18929289998868,
+                "link_put_tcur_bus": 67.0,
+                "link_put_tcur_walk": 841.0
+            }
+        },
+        "3": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 41.0,
+                "destination_node_id": 57.0,
+                "link_type": 1.0,
+                "link_length": 0.4915842029893114,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 109.14081936522425,
+                "link_put_volume": 2793.148977291913,
+                "link_put_volume_without_walk": 2793.148977291913,
+                "link_prt_vcur": 54.35256751859086,
+                "link_prt_t0": 32.17642055930038,
+                "like_prt_tcur": 32.55969702178666,
+                "link_put_tcur_bus": 35.0,
+                "link_put_tcur_walk": 442.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 57.0,
+                "destination_node_id": 41.0,
+                "link_type": 1.0,
+                "link_length": 0.4915842029893114,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 10.00690230727517,
+                "link_put_volume": 404.74793559780926,
+                "link_put_volume_without_walk": 404.74793559780926,
+                "link_prt_vcur": 54.99449295630656,
+                "link_prt_t0": 32.17642055930038,
+                "like_prt_tcur": 32.17964264472009,
+                "link_put_tcur_bus": 35.0,
+                "link_put_tcur_walk": 442.0
+            }
+        },
+        "4": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 57.0,
+                "destination_node_id": 62.0,
+                "link_type": 1.0,
+                "link_length": 1.0774976821755708,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 3.812511742959037,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99920057310141,
+                "link_prt_t0": 70.52712101512827,
+                "like_prt_tcur": 70.5281461441671,
+                "link_put_tcur_bus": 77.0,
+                "link_put_tcur_walk": 969.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 62.0,
+                "destination_node_id": 57.0,
+                "link_type": 1.0,
+                "link_length": 1.0774976821755708,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 43.05461434743116,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.89823515156754,
+                "link_prt_t0": 70.52712101512827,
+                "like_prt_tcur": 70.65785712641977,
+                "link_put_tcur_bus": 77.0,
+                "link_put_tcur_walk": 969.0
+            }
+        },
+        "5": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 21.0,
+                "destination_node_id": 50.0,
+                "link_type": 1.0,
+                "link_length": 0.9626761103493987,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 11.321331952382499,
+                "link_put_volume": 2510.3545770846313,
+                "link_put_volume_without_walk": 2498.36377220611,
+                "link_prt_vcur": 54.99295141279077,
+                "link_prt_t0": 63.01152722286973,
+                "like_prt_tcur": 63.01960357144545,
+                "link_put_tcur_bus": 69.0,
+                "link_put_tcur_walk": 866.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 50.0,
+                "destination_node_id": 21.0,
+                "link_type": 1.0,
+                "link_length": 0.9626761103493987,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 367.4625180463598,
+                "link_put_volume": 1283.7496407790038,
+                "link_put_volume_without_walk": 605.9523085033406,
+                "link_prt_vcur": 48.456924388694596,
+                "link_prt_t0": 63.01152722286973,
+                "like_prt_tcur": 71.51989196545864,
+                "link_put_tcur_bus": 69.0,
+                "link_put_tcur_walk": 866.0
+            }
+        },
+        "6": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 1.0,
+                "destination_node_id": 50.0,
+                "link_type": 1.0,
+                "link_length": 0.6217951414214724,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.6877269547841172,
+                "link_put_volume": 677.7973322756632,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.999973986752266,
+                "link_prt_t0": 40.69931834758729,
+                "like_prt_tcur": 40.69933759707731,
+                "link_put_tcur_bus": 44.0,
+                "link_put_tcur_walk": 559.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 50.0,
+                "destination_node_id": 1.0,
+                "link_type": 1.0,
+                "link_length": 0.6217951414214724,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 4.92868100429358,
+                "link_put_volume": 11.990804878521203,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.998663978150184,
+                "link_prt_t0": 40.69931834758729,
+                "like_prt_tcur": 40.70030701121385,
+                "link_put_tcur_bus": 44.0,
+                "link_put_tcur_walk": 559.0
+            }
+        },
+        "7": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 31.0,
+                "destination_node_id": 43.0,
+                "link_type": 1.0,
+                "link_length": 0.7671346731646393,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 19.843856370469485,
+                "link_put_volume": 202.6029581124508,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.97835070007094,
+                "link_prt_t0": 50.212451334412755,
+                "like_prt_tcur": 50.232223924991956,
+                "link_put_tcur_bus": 55.0,
+                "link_put_tcur_walk": 690.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 43.0,
+                "destination_node_id": 31.0,
+                "link_type": 1.0,
+                "link_length": 0.7671346731646393,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.00031406059875807753,
+                "link_put_volume": 0.004413802121981726,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99999999999458,
+                "link_prt_t0": 50.212451334412755,
+                "like_prt_tcur": 50.21245133441771,
+                "link_put_tcur_bus": 55.0,
+                "link_put_tcur_walk": 690.0
+            }
+        },
+        "8": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 31.0,
+                "destination_node_id": 51.0,
+                "link_type": 1.0,
+                "link_length": 0.4820246432969953,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.00014873035259020066,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.999999999998785,
+                "link_prt_t0": 31.550703924894236,
+                "like_prt_tcur": 31.550703924894936,
+                "link_put_tcur_bus": 34.0,
+                "link_put_tcur_walk": 433.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 51.0,
+                "destination_node_id": 31.0,
+                "link_type": 1.0,
+                "link_length": 0.4820246432969953,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 9.666393010721725,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99486132669222,
+                "link_prt_t0": 31.550703924894236,
+                "like_prt_tcur": 31.55365199597196,
+                "link_put_tcur_bus": 34.0,
+                "link_put_tcur_walk": 433.0
+            }
+        },
+        "9": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 51.0,
+                "destination_node_id": 52.0,
+                "link_type": 1.0,
+                "link_length": 0.24822817869793956,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.00014873035259020066,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99999999999877,
+                "link_prt_t0": 16.247662605683317,
+                "like_prt_tcur": 16.24766260568368,
+                "link_put_tcur_bus": 17.0,
+                "link_put_tcur_walk": 223.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 52.0,
+                "destination_node_id": 51.0,
+                "link_type": 1.0,
+                "link_length": 0.24822817869793956,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 9.666393010721725,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99486132669222,
+                "link_prt_t0": 16.247662605683317,
+                "like_prt_tcur": 16.24918077352903,
+                "link_put_tcur_bus": 17.0,
+                "link_put_tcur_walk": 223.0
+            }
+        },
+        "10": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 10.0,
+                "destination_node_id": 52.0,
+                "link_type": 1.0,
+                "link_length": 0.7975280186603921,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 52.20183394868021,
+                "like_prt_tcur": 52.20183394868021,
+                "link_put_tcur_bus": 57.0,
+                "link_put_tcur_walk": 717.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 52.0,
+                "destination_node_id": 10.0,
+                "link_type": 1.0,
+                "link_length": 0.7975280186603921,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 52.20183394868021,
+                "like_prt_tcur": 52.20183394868021,
+                "link_put_tcur_bus": 57.0,
+                "link_put_tcur_walk": 717.0
+            }
+        },
+        "11": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 10.0,
+                "destination_node_id": 66.0,
+                "link_type": 1.0,
+                "link_length": 0.6848307644443897,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 44.825286399996415,
+                "like_prt_tcur": 44.825286399996415,
+                "link_put_tcur_bus": 49.0,
+                "link_put_tcur_walk": 616.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 66.0,
+                "destination_node_id": 10.0,
+                "link_type": 1.0,
+                "link_length": 0.6848307644443897,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 44.825286399996415,
+                "like_prt_tcur": 44.825286399996415,
+                "link_put_tcur_bus": 49.0,
+                "link_put_tcur_walk": 616.0
+            }
+        },
+        "12": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 14.0,
+                "destination_node_id": 66.0,
+                "link_type": 1.0,
+                "link_length": 0.730139361923385,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 47.79094005316701,
+                "like_prt_tcur": 47.79094005316701,
+                "link_put_tcur_bus": 52.0,
+                "link_put_tcur_walk": 657.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 66.0,
+                "destination_node_id": 14.0,
+                "link_type": 1.0,
+                "link_length": 0.730139361923385,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 47.79094005316701,
+                "like_prt_tcur": 47.79094005316701,
+                "link_put_tcur_bus": 52.0,
+                "link_put_tcur_walk": 657.0
+            }
+        },
+        "13": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 14.0,
+                "destination_node_id": 34.0,
+                "link_type": 1.0,
+                "link_length": 0.9165544235466783,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 90.38925176644197,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.55427970553416,
+                "link_prt_t0": 59.99265317760076,
+                "like_prt_tcur": 60.48280616256254,
+                "link_put_tcur_bus": 65.0,
+                "link_put_tcur_walk": 824.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 34.0,
+                "destination_node_id": 14.0,
+                "link_type": 1.0,
+                "link_length": 0.9165544235466783,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.623103114600807,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99997864584626,
+                "link_prt_t0": 59.99265317760076,
+                "like_prt_tcur": 59.992676470197786,
+                "link_put_tcur_bus": 65.0,
+                "link_put_tcur_walk": 824.0
+            }
+        },
+        "14": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 32.0,
+                "destination_node_id": 34.0,
+                "link_type": 1.0,
+                "link_length": 1.1737728806699483,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.6231041991259457,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99997864577191,
+                "link_prt_t0": 76.8287703711239,
+                "like_prt_tcur": 76.8288002005734,
+                "link_put_tcur_bus": 84.0,
+                "link_put_tcur_walk": 1056.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 34.0,
+                "destination_node_id": 32.0,
+                "link_type": 1.0,
+                "link_length": 1.1737728806699483,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 176.6514923673363,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 53.335621929023226,
+                "link_prt_t0": 76.8287703711239,
+                "like_prt_tcur": 79.22626975335619,
+                "link_put_tcur_bus": 84.0,
+                "link_put_tcur_walk": 1056.0
+            }
+        },
+        "15": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 12.0,
+                "destination_node_id": 32.0,
+                "link_type": 1.0,
+                "link_length": 0.6764953316083763,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.6231041991259456,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.999978645771925,
+                "link_prt_t0": 44.27969443254826,
+                "like_prt_tcur": 44.279711624531195,
+                "link_put_tcur_bus": 48.0,
+                "link_put_tcur_walk": 608.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 32.0,
+                "destination_node_id": 12.0,
+                "link_type": 1.0,
+                "link_length": 0.6764953316083763,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 176.6514923673363,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 53.33562192902323,
+                "link_prt_t0": 44.27969443254826,
+                "like_prt_tcur": 45.66147549626511,
+                "link_put_tcur_bus": 48.0,
+                "link_put_tcur_walk": 608.0
+            }
+        },
+        "16": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 31.0,
+                "destination_node_id": 52.0,
+                "link_type": 1.0,
+                "link_length": 0.6437473736503347,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.00016533024616787687,
+                "link_put_volume": 0.004413802121981726,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.999999999998494,
+                "link_prt_t0": 42.13619172984009,
+                "like_prt_tcur": 42.136191729841244,
+                "link_put_tcur_bus": 46.0,
+                "link_put_tcur_walk": 579.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 52.0,
+                "destination_node_id": 31.0,
+                "link_type": 1.0,
+                "link_length": 0.6437473736503347,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 10.177463359747764,
+                "link_put_volume": 202.6029581124508,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.9943036482083,
+                "link_prt_t0": 42.13619172984009,
+                "like_prt_tcur": 42.14055622862148,
+                "link_put_tcur_bus": 46.0,
+                "link_put_tcur_walk": 579.0
+            }
+        },
+        "17": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 40.0,
+                "destination_node_id": 52.0,
+                "link_type": 1.0,
+                "link_length": 0.4964865520981001,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 19.84385637046949,
+                "link_put_volume": 202.6029581124508,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.97835070007093,
+                "link_prt_t0": 32.49730159187565,
+                "like_prt_tcur": 32.51009833495886,
+                "link_put_tcur_bus": 35.0,
+                "link_put_tcur_walk": 446.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 52.0,
+                "destination_node_id": 40.0,
+                "link_type": 1.0,
+                "link_length": 0.4964865520981001,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.00031406059875807753,
+                "link_put_volume": 0.004413802121981726,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99999999999457,
+                "link_prt_t0": 32.49730159187565,
+                "like_prt_tcur": 32.49730159187885,
+                "link_put_tcur_bus": 35.0,
+                "link_put_tcur_walk": 446.0
+            }
+        },
+        "18": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 14.0,
+                "destination_node_id": 21.0,
+                "link_type": 1.0,
+                "link_length": 1.3036766535088942,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 106.47258991676969,
+                "link_put_volume": 853.0277160870114,
+                "link_put_volume_without_walk": 853.0277160870114,
+                "link_prt_vcur": 54.38348637055862,
+                "link_prt_t0": 85.33156277512761,
+                "like_prt_tcur": 86.29891656178883,
+                "link_put_tcur_bus": 93.0,
+                "link_put_tcur_walk": 1173.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 21.0,
+                "destination_node_id": 14.0,
+                "link_type": 1.0,
+                "link_length": 1.3036766535088942,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 9.13159643119741,
+                "link_put_volume": 2.8490036842413233,
+                "link_put_volume_without_walk": 2.8490036842413233,
+                "link_prt_vcur": 54.99541414945996,
+                "link_prt_t0": 85.33156277512761,
+                "like_prt_tcur": 85.33867823737636,
+                "link_put_tcur_bus": 93.0,
+                "link_put_tcur_walk": 1173.0
+            }
+        },
+        "19": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 7.0,
+                "destination_node_id": 14.0,
+                "link_type": 1.0,
+                "link_length": 0.9628056400560082,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 196.86184168321165,
+                "link_put_volume": 853.0277160870114,
+                "link_put_volume_without_walk": 853.0277160870114,
+                "link_prt_vcur": 52.94802141865584,
+                "link_prt_t0": 63.02000553093872,
+                "like_prt_tcur": 65.46231967376924,
+                "link_put_tcur_bus": 69.0,
+                "link_put_tcur_walk": 866.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 14.0,
+                "destination_node_id": 7.0,
+                "link_type": 1.0,
+                "link_length": 0.9628056400560082,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 9.754699545798216,
+                "link_put_volume": 2.8490036842413233,
+                "link_put_volume_without_walk": 2.8490036842413233,
+                "link_prt_vcur": 54.99476701896235,
+                "link_prt_t0": 63.02000553093872,
+                "like_prt_tcur": 63.026002146831686,
+                "link_put_tcur_bus": 69.0,
+                "link_put_tcur_walk": 866.0
+            }
+        },
+        "20": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 7.0,
+                "destination_node_id": 40.0,
+                "link_type": 1.0,
+                "link_length": 0.7629918569726986,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 7.637171078304374e-05,
+                "link_put_volume": 3.41993426888743e-05,
+                "link_put_volume_without_walk": 3.119308286721681e-05,
+                "link_prt_vcur": 54.99999999999968,
+                "link_prt_t0": 49.94128518366754,
+                "like_prt_tcur": 49.94128518366783,
+                "link_put_tcur_bus": 54.0,
+                "link_put_tcur_walk": 686.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 40.0,
+                "destination_node_id": 7.0,
+                "link_type": 1.0,
+                "link_length": 0.7629918569726986,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 22.659025437039798,
+                "link_put_volume": 297.8987692982649,
+                "link_put_volume_without_walk": 278.00452979685093,
+                "link_prt_vcur": 54.97177576235419,
+                "link_prt_t0": 49.94128518366754,
+                "like_prt_tcur": 49.96692660932303,
+                "link_put_tcur_bus": 54.0,
+                "link_put_tcur_walk": 686.0
+            }
+        },
+        "21": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 13.0,
+                "destination_node_id": 50.0,
+                "link_type": 1.0,
+                "link_length": 0.8165614511684738,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 366.77479109157565,
+                "link_put_volume": 605.9523085033406,
+                "link_put_volume_without_walk": 605.9523085033406,
+                "link_prt_vcur": 48.478491637570926,
+                "link_prt_t0": 53.44765862193647,
+                "like_prt_tcur": 60.63763794846071,
+                "link_put_tcur_bus": 58.0,
+                "link_put_tcur_walk": 734.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 50.0,
+                "destination_node_id": 13.0,
+                "link_type": 1.0,
+                "link_length": 0.8165614511684738,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 6.392650948088919,
+                "link_put_volume": 2498.36377220611,
+                "link_put_volume_without_walk": 2498.36377220611,
+                "link_prt_vcur": 54.9977524626099,
+                "link_prt_t0": 53.44765862193647,
+                "like_prt_tcur": 53.44984281321315,
+                "link_put_tcur_bus": 58.0,
+                "link_put_tcur_walk": 734.0
+            }
+        },
+        "22": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 13.0,
+                "destination_node_id": 43.0,
+                "link_type": 1.0,
+                "link_length": 1.354878514692097,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 33.90759171774033,
+                "link_put_volume": 2498.36377220611,
+                "link_put_volume_without_walk": 2498.36377220611,
+                "link_prt_vcur": 54.93683775651092,
+                "link_prt_t0": 88.68295732530089,
+                "like_prt_tcur": 88.78491831855534,
+                "link_put_tcur_bus": 97.0,
+                "link_put_tcur_walk": 1219.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 43.0,
+                "destination_node_id": 13.0,
+                "link_type": 1.0,
+                "link_length": 1.354878514692097,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 374.22615621808274,
+                "link_put_volume": 605.9523085033406,
+                "link_put_volume_without_walk": 605.9523085033406,
+                "link_prt_vcur": 48.243700537670634,
+                "link_prt_t0": 88.68295732530089,
+                "like_prt_tcur": 101.10258123924285,
+                "link_put_tcur_bus": 97.0,
+                "link_put_tcur_walk": 1219.0
+            }
+        },
+        "23": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 12.0,
+                "destination_node_id": 21.0,
+                "link_type": 1.0,
+                "link_length": 1.271992916673795,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 2.0950186863052744,
+                "link_put_volume": 623.2818771138332,
+                "link_put_volume_without_walk": 219.0768017735267,
+                "link_prt_vcur": 54.99975860037825,
+                "link_prt_t0": 83.25771818228478,
+                "like_prt_tcur": 83.25808360901006,
+                "link_put_tcur_bus": 91.0,
+                "link_put_tcur_walk": 1144.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 21.0,
+                "destination_node_id": 12.0,
+                "link_type": 1.0,
+                "link_length": 1.271992916673795,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 468.16735302524984,
+                "link_put_volume": 953.0624681549475,
+                "link_put_volume_without_walk": 487.5360166884924,
+                "link_prt_vcur": 45.112263779748616,
+                "link_prt_t0": 83.25771818228478,
+                "like_prt_tcur": 101.50620067267171,
+                "link_put_tcur_bus": 91.0,
+                "link_put_tcur_walk": 1144.0
+            }
+        },
+        "24": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 7.0,
+                "destination_node_id": 16.0,
+                "link_type": 1.0,
+                "link_length": 0.9233946775107164,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 78.4011754511861,
+                "link_put_volume": 2.853366918080147,
+                "link_put_volume_without_walk": 2.853366918080147,
+                "link_prt_vcur": 54.663994403323194,
+                "link_prt_t0": 60.44037889161052,
+                "like_prt_tcur": 60.81189044678537,
+                "link_put_tcur_bus": 66.0,
+                "link_put_tcur_walk": 831.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 16.0,
+                "destination_node_id": 7.0,
+                "link_type": 1.0,
+                "link_length": 0.9233946775107164,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 283.07740399338184,
+                "link_put_volume": 359.16775272475513,
+                "link_put_volume_without_walk": 359.16775272475513,
+                "link_prt_vcur": 50.919663908090264,
+                "link_prt_t0": 60.44037889161052,
+                "like_prt_tcur": 65.28363669168714,
+                "link_put_tcur_bus": 66.0,
+                "link_put_tcur_walk": 831.0
+            }
+        },
+        "25": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 16.0,
+                "destination_node_id": 65.0,
+                "link_type": 1.0,
+                "link_length": 0.6430834173889426,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 78.4011754511861,
+                "link_put_volume": 2.853366918080147,
+                "link_put_volume_without_walk": 2.853366918080147,
+                "link_prt_vcur": 54.663994403323194,
+                "link_prt_t0": 42.09273277454897,
+                "like_prt_tcur": 42.35146604031284,
+                "link_put_tcur_bus": 46.0,
+                "link_put_tcur_walk": 578.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 65.0,
+                "destination_node_id": 16.0,
+                "link_type": 1.0,
+                "link_length": 0.6430834173889426,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 283.07740399338184,
+                "link_put_volume": 359.16775272475513,
+                "link_put_volume_without_walk": 359.16775272475513,
+                "link_prt_vcur": 50.919663908090264,
+                "link_prt_t0": 42.09273277454897,
+                "like_prt_tcur": 45.46574201233806,
+                "link_put_tcur_bus": 46.0,
+                "link_put_tcur_walk": 578.0
+            }
+        },
+        "26": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 62.0,
+                "destination_node_id": 65.0,
+                "link_type": 1.0,
+                "link_length": 0.7143648243735228,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 283.07740399338184,
+                "link_put_volume": 359.16775272475513,
+                "link_put_volume_without_walk": 359.16775272475513,
+                "link_prt_vcur": 50.91966390809026,
+                "link_prt_t0": 46.75842486808512,
+                "like_prt_tcur": 50.50530915495852,
+                "link_put_tcur_bus": 51.0,
+                "link_put_tcur_walk": 642.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 65.0,
+                "destination_node_id": 62.0,
+                "link_type": 1.0,
+                "link_length": 0.7143648243735228,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 78.4011754511861,
+                "link_put_volume": 2.853366918080147,
+                "link_put_volume_without_walk": 2.853366918080147,
+                "link_prt_vcur": 54.663994403323194,
+                "link_prt_t0": 46.75842486808512,
+                "like_prt_tcur": 47.04583695018707,
+                "link_put_tcur_bus": 51.0,
+                "link_put_tcur_walk": 642.0
+            }
+        },
+        "27": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 43.0,
+                "destination_node_id": 44.0,
+                "link_type": 1.0,
+                "link_length": 0.946109125463473,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 61.92714275760914,
+                "like_prt_tcur": 61.92714275760914,
+                "link_put_tcur_bus": 68.0,
+                "link_put_tcur_walk": 851.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 44.0,
+                "destination_node_id": 43.0,
+                "link_type": 1.0,
+                "link_length": 0.946109125463473,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 61.92714275760914,
+                "like_prt_tcur": 61.92714275760914,
+                "link_put_tcur_bus": 68.0,
+                "link_put_tcur_walk": 851.0
+            }
+        },
+        "28": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 13.0,
+                "destination_node_id": 44.0,
+                "link_type": 1.0,
+                "link_length": 1.3085887031040893,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99999999999999,
+                "link_prt_t0": 85.6530787486313,
+                "like_prt_tcur": 85.6530787486313,
+                "link_put_tcur_bus": 94.0,
+                "link_put_tcur_walk": 1177.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 44.0,
+                "destination_node_id": 13.0,
+                "link_type": 1.0,
+                "link_length": 1.3085887031040893,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99999999999999,
+                "link_prt_t0": 85.6530787486313,
+                "like_prt_tcur": 85.6530787486313,
+                "link_put_tcur_bus": 94.0,
+                "link_put_tcur_walk": 1177.0
+            }
+        },
+        "29": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 1.0,
+                "destination_node_id": 13.0,
+                "link_type": 1.0,
+                "link_length": 0.911298440204938,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 27.51494076965141,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.958392541734554,
+                "link_prt_t0": 59.648625177050484,
+                "like_prt_tcur": 59.69378347895607,
+                "link_put_tcur_bus": 65.0,
+                "link_put_tcur_walk": 820.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 13.0,
+                "destination_node_id": 1.0,
+                "link_type": 1.0,
+                "link_length": 0.911298440204938,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 7.451365126507061,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99694641322015,
+                "link_prt_t0": 59.648625177050484,
+                "like_prt_tcur": 59.65193703825653,
+                "link_put_tcur_bus": 65.0,
+                "link_put_tcur_walk": 820.0
+            }
+        },
+        "30": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 42.0,
+                "destination_node_id": 46.0,
+                "link_type": 1.0,
+                "link_length": 1.0830861488528825,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 10.252064401866898,
+                "link_put_volume": 404.74793559780926,
+                "link_put_volume_without_walk": 404.74793559780926,
+                "link_prt_vcur": 54.99421984217498,
+                "link_prt_t0": 70.89291156127958,
+                "like_prt_tcur": 70.90036274830751,
+                "link_put_tcur_bus": 77.0,
+                "link_put_tcur_walk": 974.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 46.0,
+                "destination_node_id": 42.0,
+                "link_type": 1.0,
+                "link_length": 1.0830861488528825,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 185.47121072489358,
+                "link_put_volume": 2793.148977291913,
+                "link_put_volume_without_walk": 2793.148977291913,
+                "link_prt_vcur": 53.17094244305177,
+                "link_prt_t0": 70.89291156127958,
+                "like_prt_tcur": 73.3315972355856,
+                "link_put_tcur_bus": 77.0,
+                "link_put_tcur_walk": 974.0
+            }
+        },
+        "31": {
+            "forward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 46.0,
+                "destination_node_id": 57.0,
+                "link_type": 1.0,
+                "link_length": 0.8787551113197198,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 10.2520644018669,
+                "link_put_volume": 404.74793559780926,
+                "link_put_volume_without_walk": 404.74793559780926,
+                "link_prt_vcur": 54.99421984217497,
+                "link_prt_t0": 57.51851637729076,
+                "like_prt_tcur": 57.524561850860096,
+                "link_put_tcur_bus": 63.0,
+                "link_put_tcur_walk": 790.0
+            },
+            "backward": {
+                "bus_line": true,
+                "headway": 1200.0,
+                "origin_node_id": 57.0,
+                "destination_node_id": 46.0,
+                "link_type": 1.0,
+                "link_length": 0.8787551113197198,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 185.47121072489358,
+                "link_put_volume": 2793.148977291913,
+                "link_put_volume_without_walk": 2793.148977291913,
+                "link_prt_vcur": 53.17094244305177,
+                "link_prt_t0": 57.51851637729076,
+                "like_prt_tcur": 59.497128608153744,
+                "link_put_tcur_bus": 63.0,
+                "link_put_tcur_walk": 790.0
+            }
+        },
+        "32": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 49.0,
+                "destination_node_id": 57.0,
+                "link_type": 1.0,
+                "link_length": 0.9425209636682208,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 42.10942195919781,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.90264643969029,
+                "link_prt_t0": 61.69228125828354,
+                "like_prt_tcur": 61.801674222258775,
+                "link_put_tcur_bus": 67.0,
+                "link_put_tcur_walk": 848.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 57.0,
+                "destination_node_id": 49.0,
+                "link_type": 1.0,
+                "link_length": 0.9425209636682208,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 5.266295298592325,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.998474679663566,
+                "link_prt_t0": 61.69228125828354,
+                "like_prt_tcur": 61.69399222375581,
+                "link_put_tcur_bus": 67.0,
+                "link_put_tcur_walk": 848.0
+            }
+        },
+        "33": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 49.0,
+                "destination_node_id": 62.0,
+                "link_type": 1.0,
+                "link_length": 0.14754958915795768,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 5.2662952985923255,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.99847467966356,
+                "link_prt_t0": 9.65779129033905,
+                "like_prt_tcur": 9.658059138230215,
+                "link_put_tcur_bus": 10.0,
+                "link_put_tcur_walk": 132.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 62.0,
+                "destination_node_id": 49.0,
+                "link_type": 1.0,
+                "link_length": 0.14754958915795768,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 42.10942195919781,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.90264643969029,
+                "link_prt_t0": 9.65779129033905,
+                "like_prt_tcur": 9.674916518862878,
+                "link_put_tcur_bus": 10.0,
+                "link_put_tcur_walk": 132.0
+            }
+        },
+        "34": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 7.0,
+                "destination_node_id": 24.0,
+                "link_type": 1.0,
+                "link_length": 0.6246717742835518,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 86.26224060089432,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.593758336524566,
+                "link_prt_t0": 40.8876070440143,
+                "like_prt_tcur": 41.19185884874813,
+                "link_put_tcur_bus": 44.0,
+                "link_put_tcur_walk": 562.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 24.0,
+                "destination_node_id": 7.0,
+                "link_type": 1.0,
+                "link_length": 0.6246717742835518,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 1.084525138644746e-06,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 40.8876070440143,
+                "like_prt_tcur": 40.8876070440143,
+                "link_put_tcur_bus": 44.0,
+                "link_put_tcur_walk": 562.0
+            }
+        },
+        "35": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 24.0,
+                "destination_node_id": 36.0,
+                "link_type": 1.0,
+                "link_length": 0.7962770984562321,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 86.26224060089432,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.593758336524566,
+                "link_prt_t0": 52.11995553531701,
+                "like_prt_tcur": 52.50778920132728,
+                "link_put_tcur_bus": 57.0,
+                "link_put_tcur_walk": 716.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 36.0,
+                "destination_node_id": 24.0,
+                "link_type": 1.0,
+                "link_length": 0.7962770984562321,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 1.084525138644746e-06,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 52.11995553531701,
+                "like_prt_tcur": 52.11995553531701,
+                "link_put_tcur_bus": 57.0,
+                "link_put_tcur_walk": 716.0
+            }
+        },
+        "36": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 34.0,
+                "destination_node_id": 36.0,
+                "link_type": 1.0,
+                "link_length": 0.6668528258735814,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 1.084525138644746e-06,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 43.64854860263443,
+                "like_prt_tcur": 43.64854860263443,
+                "link_put_tcur_bus": 48.0,
+                "link_put_tcur_walk": 600.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 36.0,
+                "destination_node_id": 34.0,
+                "link_type": 1.0,
+                "link_length": 0.6668528258735814,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 86.26224060089432,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 54.593758336524566,
+                "link_prt_t0": 43.64854860263443,
+                "like_prt_tcur": 43.97334505433355,
+                "link_put_tcur_bus": 48.0,
+                "link_put_tcur_walk": 600.0
+            }
+        },
+        "37": {
+            "forward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 21.0,
+                "destination_node_id": 34.0,
+                "link_type": 1.0,
+                "link_length": 0.8925710847935451,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 58.42283464103204,
+                "like_prt_tcur": 58.42283464103204,
+                "link_put_tcur_bus": 64.0,
+                "link_put_tcur_walk": 803.0
+            },
+            "backward": {
+                "bus_line": false,
+                "headway": 0,
+                "origin_node_id": 34.0,
+                "destination_node_id": 21.0,
+                "link_type": 1.0,
+                "link_length": 0.8925710847935451,
+                "link_numlanes": 1.0,
+                "link_prt_capacity": 1000.0,
+                "link_prt_v0": 55.0,
+                "link_prt_volume": 0.0,
+                "link_put_volume": 0.0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_vcur": 55.0,
+                "link_prt_t0": 58.42283464103204,
+                "like_prt_tcur": 58.42283464103204,
+                "link_put_tcur_bus": 64.0,
+                "link_put_tcur_walk": 803.0
+            }
+        }
+    },
+    "bus_lines": {
+        "lineroute 1": {
+            "p_trips_unlinked": 219.07680218360963,
+            "link_run_time": 315.0,
+            "length": 4.406108992883765,
+            "nodes": [
+                12.0,
+                21.0,
+                50.0,
+                13.0,
+                43.0
+            ],
+            "links": [
+                23,
+                5,
+                21,
+                22
+            ]
+        },
+        "lineroute 2": {
+            "p_trips_unlinked": 487.5512840681968,
+            "link_run_time": 315.0,
+            "length": 4.406108992883765,
+            "nodes": [
+                43.0,
+                13.0,
+                50.0,
+                21.0,
+                12.0
+            ],
+            "links": [
+                22,
+                21,
+                5,
+                23
+            ]
+        },
+        "lineroute 3": {
+            "p_trips_unlinked": 3.8852903397950223,
+            "link_run_time": 217.0,
+            "length": 3.043834776245881,
+            "nodes": [
+                40.0,
+                7.0,
+                16.0,
+                65.0,
+                62.0
+            ],
+            "links": [
+                20,
+                24,
+                25,
+                26
+            ]
+        },
+        "lineroute 4": {
+            "p_trips_unlinked": 4.418836744680284,
+            "link_run_time": 217.0,
+            "length": 3.043834776245881,
+            "nodes": [
+                62.0,
+                65.0,
+                16.0,
+                7.0,
+                40.0
+            ],
+            "links": [
+                26,
+                25,
+                24,
+                20
+            ]
+        },
+        "lineroute 5": {
+            "p_trips_unlinked": 2.8291954355752345,
+            "link_run_time": 325.0,
+            "length": 4.547325212838085,
+            "nodes": [
+                21.0,
+                14.0,
+                7.0,
+                16.0,
+                65.0,
+                62.0
+            ],
+            "links": [
+                18,
+                19,
+                24,
+                25,
+                26
+            ]
+        },
+        "lineroute 6": {
+            "p_trips_unlinked": 476.7659282889756,
+            "link_run_time": 325.0,
+            "length": 4.547325212838085,
+            "nodes": [
+                62.0,
+                65.0,
+                16.0,
+                7.0,
+                14.0,
+                21.0
+            ],
+            "links": [
+                26,
+                25,
+                24,
+                19,
+                18
+            ]
+        },
+        "lineroute 7": {
+            "p_trips_unlinked": 376.261849327797,
+            "link_run_time": 216.0,
+            "length": 3.0294741505376006,
+            "nodes": [
+                40.0,
+                7.0,
+                14.0,
+                21.0
+            ],
+            "links": [
+                20,
+                19,
+                18
+            ]
+        },
+        "lineroute 8": {
+            "p_trips_unlinked": 0.0396462043684953,
+            "link_run_time": 216.0,
+            "length": 3.0294741505376006,
+            "nodes": [
+                21.0,
+                14.0,
+                7.0,
+                40.0
+            ],
+            "links": [
+                18,
+                19,
+                20
+            ]
+        },
+        "lineroute 11": {
+            "p_trips_unlinked": 2793.1489777019965,
+            "link_run_time": 531.0,
+            "length": 7.4288972056989415,
+            "nodes": [
+                21.0,
+                50.0,
+                13.0,
+                43.0,
+                3.0,
+                41.0,
+                57.0,
+                46.0,
+                42.0
+            ],
+            "links": [
+                5,
+                21,
+                22,
+                1,
+                2,
+                3,
+                31,
+                30
+            ]
+        },
+        "lineroute 12": {
+            "p_trips_unlinked": 409.8319994418868,
+            "link_run_time": 531.0,
+            "length": 7.428897205698941,
+            "nodes": [
+                42.0,
+                46.0,
+                57.0,
+                41.0,
+                3.0,
+                43.0,
+                13.0,
+                50.0,
+                21.0
+            ],
+            "links": [
+                30,
+                31,
+                3,
+                2,
+                1,
+                22,
+                21,
+                5
+            ]
+        }
+    }
+}

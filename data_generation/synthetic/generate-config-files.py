@@ -11,7 +11,6 @@ min_nr_nodes = 15  #  Min nr of nodes to make
 max_nr_nodes = 80  # Max nr of nodes to make
 
 
-
 # Assume linear distribution between min and max nr of nodes to make
 
 save_dic = {}
@@ -26,7 +25,7 @@ for i in range(nr_of_runs):
 
 
 # Save dic
-with open('.\\gen-config-linear-nodes-15-80.json', 'w') as outfile:
+with open('datasets/linear_node_15_80/gen-config-linear-nodes-15-80.json', 'w') as outfile:
     json.dump(save_dic, outfile, indent=4)
 
 
