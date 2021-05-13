@@ -8,7 +8,7 @@ There are two data generation algorithms:
 
 ## How to Run Example
 
-Note: Python 3.7 with appropriate packages needed, as well as a VISUM 2021 Edition (Student/trial version is enough, pro not needed!)
+Note: Python 3.7 with appropriate packages needed, as well as a PTV VISUM 2021 Edition (Student/trial version is enough, pro not needed!)
 
 ### Augmented
 To generate a dataset, run the script ```/augmented/datasets/linear_node_16_80_chicago/runner_instance_augment_node_15_80.py```
