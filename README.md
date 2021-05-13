@@ -17,4 +17,5 @@ Develop a deep learning surrogate for the 4 step model focusing on the following
   - Augmented - Using existing networks to generate new ones
   - Synthetic - Completely procedurally generated cities
 - Data Importer - Showing how to import various files for further processing
+- Literature Review - Various papers and overview
 - Organisation - Various resources for master thesis organisation
