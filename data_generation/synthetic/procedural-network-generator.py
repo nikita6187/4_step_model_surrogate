@@ -521,10 +521,7 @@ class GenerateNetwork:
             tp2.SetAttValue("HEADWAY", self.headway_secs)
 
 
-
 # Load in parameters
-#path_to_current_runner = 'D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\current_run.json'
-#path_to_configs = "/synthetic/datasets/linear_node_15_80/gen-config-linear-nodes-15-80.json"
 
 while os.access(path_to_current_runner, os.W_OK) is False:
     time.sleep(0.05)
@@ -542,7 +539,6 @@ with open(path_to_configs, 'r') as outfile:
     config = config_data_all[str(current_run_index)]
 
 
-
 # Generate network
 gen_init_time = time.time()
 
@@ -550,7 +546,6 @@ generator = GenerateNetwork(nr_nodes_min=config["nr_nodes"], nr_nodes_max=config
 generator.generate_network()
 
 total_gen_time = time.time() - gen_init_time
-
 
 
 # Execute four step model
@@ -564,16 +559,12 @@ total_time_4sm = time.time() - init_time_4sm
 
 
 # Save VISUM file
-#path_to_save = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\generated_visum\\" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".VER"
 dataset_path_absolute = os.path.abspath(dataset_path)
 path_to_save = dataset_path_absolute + "\\generated_visum\\" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".VER"
 Visum.SaveVersion(path_to_save)
 
 
 # Save network data to a json file
-
-
-
 saver = NetworkSaver()
 path_to_save_json = dataset_path + "generated_json/" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
 saver.save(generator.headway_secs, path_to_save_json, Visum)
@@ -587,5 +578,3 @@ del Visum
 
 # Timing
 total_time = time.time() - init_time
-
-# raise Exception("Total time: " + str(total_time) + ", total visum loading time: " + str(total_visum_time)  + ", total generator time: " + str(total_gen_time) + ", total 4SM time: " + str(total_time_4sm))

@@ -7,19 +7,27 @@ import math
 import datetime
 import csv
 import time
+import sys
+import json
+sys.path.append("..")
+from network_saver import NetworkSaver
 
 
 # Timing
 init_time = datetime.datetime.now()
 
+# Import dataset path
+path_to_current_runner = sys.argv[1]
+path_to_configs = sys.argv[2]
+dataset_path = sys.argv[3]
+
+
+
 # Load VISUM
 Visum = com.Dispatch("Visum.Visum.210")
 
 # Load default network
-# TODO: add in different file here
 Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas.VER")
-
-
 
 
 class LoadTNTPNetwork:
@@ -100,7 +108,6 @@ class LoadTNTPNetwork:
 
         s = int(first.split("<NUMBER OF ZONES>")[1].rstrip("\n"))
         self.zones = list(range(s + 1))
-
 
 
 class NetworkGenerator:
@@ -435,7 +442,6 @@ class NetworkGenerator:
             tp2.SetAttValue("HEADWAY", self.headway_secs)
 
 
-
 # Longer term todos
 # TODO: add augmentation methods
 
@@ -443,25 +449,33 @@ class NetworkGenerator:
 init_time = time.time()
 
 
+# Load in parameters
+while os.access(path_to_current_runner, os.W_OK) is False:
+    time.sleep(0.05)
+
+with open(path_to_current_runner, 'r') as outfile:
+    data = json.load(outfile)
+    current_run_index = data["run"]
+    data["run"] += 1
+
+with open(path_to_current_runner, 'w') as outfile:
+    json.dump(data, outfile)
+
+with open(path_to_configs, 'r') as outfile:
+    config_data_all = json.load(outfile)
+    config = config_data_all[str(current_run_index)]
+
+
 # Load real network
 loader = LoadTNTPNetwork()
 
-base_path = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\augmented\\Transportation Networks\\chicago-regional\\"
-loader.load_nodes(base_path + "ChicagoRegional_node.tntp", coordinate_scaling=0.1)
-loader.load_links(base_path + "ChicagoRegional_net.tntp")
-loader.load_zones(base_path + "ChicagoRegional_trips.tntp")
-
-
-"""
-base_path = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\augmented\\Transportation Networks\\SiouxFalls\\"
-loader.load_nodes(base_path + "SiouxFalls_node.tntp")
-loader.load_links(base_path + "SiouxFalls_net.tntp")
-loader.load_zones(base_path + "SiouxFalls_trips.tntp")
-"""
+loader.load_nodes(config["node_path"], coordinate_scaling=float(config["coordinate_scaling"]))
+loader.load_links(config["net_path"])
+loader.load_zones(config["zone_path"])
 
 
 # Generate network
-generator = NetworkGenerator(loader, number_of_total_nodes=50)
+generator = NetworkGenerator(loader, number_of_total_nodes=config["nr_nodes"])
 generator.generate()
 
 # Run 4SM
@@ -469,9 +483,15 @@ Visum.Procedures.Execute()
 
 
 # Save VISUM file
-path_to_save = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\augmented\\generated_visum\\" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".VER"
+dataset_path_absolute = os.path.abspath(dataset_path)
+path_to_save = dataset_path_absolute + "\\generated_visum\\" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".VER"
 Visum.SaveVersion(path_to_save)
 
 
+# Save network data to a json file
+saver = NetworkSaver()
+path_to_save_json = dataset_path + "generated_json/" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
+saver.save(generator.headway_secs, path_to_save_json, Visum)
 
-print("Needed time: " + str(time.time() - init_time))
+
+# print("Needed time: " + str(time.time() - init_time))
