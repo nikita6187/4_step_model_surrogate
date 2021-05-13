@@ -15,6 +15,8 @@ To generate a dataset, run the script ```/augmented/datasets/linear_node_16_80_c
 and follow the instructions in the console. This will create a dataset in both JSON and .VER formats in a subfolder with the start 
 date and time.
 
+Note: you need to download the following repo and put it into the `augmented/` subfolder: https://github.com/bstabler/TransportationNetworks
+
 ### Synthetic
 To generate a dataset, run the script ```/synthetic/datasets/linear_node_16_80/runner_instance_node_15_80.py```
 and follow the instructions in the console. This will create a dataset in both JSON and .VER formats in a subfolder with the start 
