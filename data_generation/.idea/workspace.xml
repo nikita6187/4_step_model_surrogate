@@ -2,24 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="fe8cf6ab-4bb9-4f07-89f1-1a05f5628542" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/synthetic/datasets/linear_node_15_80/runner_instance_node_15_80.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/auto-network-builder-advanced.py" beforeDir="false" afterPath="$PROJECT_DIR$/synthetic/procedural-network-generator.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/current_run.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/gen-config-linear-nodes-15-80.json" beforeDir="false" afterPath="$PROJECT_DIR$/synthetic/datasets/linear_node_15_80/gen-config-linear-nodes-15-80.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generate-config-files.py" beforeDir="false" afterPath="$PROJECT_DIR$/synthetic/generate-config-files.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generated_json/0_2021_05_06___17_15_57.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generated_json/1_2021_05_06___17_16_02.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generated_json/2_2021_05_06___17_16_04.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generated_json/3_2021_05_06___17_16_10.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generated_json/4_2021_05_06___17_16_16.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generated_json/5_2021_05_06___17_16_20.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generated_json/6_2021_05_06___17_16_26.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generated_json/7_2021_05_06___17_16_31.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generated_json/8_2021_05_06___17_16_36.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/generated_json/9_2021_05_06___17_16_39.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/runner-python.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/synthetic/runner.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,6 +19,14 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
+  <component name="GitSEFilterConfiguration">
+    <file-type-list>
+      <filtered-out-file-type name="LOCAL_BRANCH" />
+      <filtered-out-file-type name="REMOTE_BRANCH" />
+      <filtered-out-file-type name="TAG" />
+      <filtered-out-file-type name="COMMIT_BY_MESSAGE" />
+    </file-type-list>
+  </component>
   <component name="ProjectId" id="1sT2u9wmHUebH93D8QpEMyqTeHe" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
@@ -43,10 +34,11 @@
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">
+    <property name="ASKED_ADD_EXTERNAL_FILES" value="true" />
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/augmented" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.tslint" value="true" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
@@ -54,12 +46,39 @@
     <property name="settings.editor.selected.configurable" value="com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable" />
   </component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_generation\augmented" />
+      <recent name="D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_generation\augmented\datasets" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_generation\augmented\datasets\linear_node_15_80_chicago" />
       <recent name="D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_generation\synthetic\datasets\linear_node_15_80" />
       <recent name="D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_generation" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.runner_instance_node_15_80">
+  <component name="RunManager" selected="Python.runner_instance_augment_node_15_80">
+    <configuration name="generate-config-files-augment" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="data_generation" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/augmented" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/augmented/generate-config-files-augment.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
     <configuration name="runner" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="data_generation" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -75,6 +94,28 @@
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/runner.py" />
       <option name="PARAMETERS" value="synthetic/current_run.json synthetic/gen-config-linear-nodes-15-80.json synthetic/procedural-network-generator.py" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="runner_instance_augment_node_15_80" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="data_generation" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/augmented/datasets/linear_node_15_80_chicago" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/augmented/datasets/linear_node_15_80_chicago/runner_instance_augment_node_15_80.py" />
+      <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -107,9 +148,13 @@
     <list>
       <item itemvalue="Python.runner" />
       <item itemvalue="Python.runner_instance_node_15_80" />
+      <item itemvalue="Python.generate-config-files-augment" />
+      <item itemvalue="Python.runner_instance_augment_node_15_80" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.runner_instance_augment_node_15_80" />
+        <item itemvalue="Python.generate-config-files-augment" />
         <item itemvalue="Python.runner_instance_node_15_80" />
         <item itemvalue="Python.runner" />
       </list>
@@ -123,7 +168,8 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1620882478653</updated>
-      <workItem from="1620882480243" duration="3360000" />
+      <workItem from="1620882480243" duration="4162000" />
+      <workItem from="1620894600533" duration="3926000" />
     </task>
     <servers />
   </component>
@@ -140,9 +186,12 @@
         </entry>
       </map>
     </option>
+    <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/data_generation$runner_instance_node_15_80.coverage" NAME="runner_instance_node_15_80 Coverage Results" MODIFIED="1620885200406" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/synthetic/datasets/linear_node_15_80" />
+    <SUITE FILE_PATH="coverage/data_generation$runner_instance_augment_node_15_80.coverage" NAME="runner_instance_augment_node_15_80 Coverage Results" MODIFIED="1620898471258" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/augmented/datasets/linear_node_15_80_chicago" />
+    <SUITE FILE_PATH="coverage/data_generation$runner_instance_node_15_80.coverage" NAME="runner_instance_node_15_80 Coverage Results" MODIFIED="1620895127096" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/synthetic/datasets/linear_node_15_80" />
     <SUITE FILE_PATH="coverage/data_generation$runner_python.coverage" NAME="runner Coverage Results" MODIFIED="1620883863897" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/data_generation$generate_config_files_augment.coverage" NAME="generate-config-files-augment Coverage Results" MODIFIED="1620895813880" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/augmented" />
   </component>
 </project>
