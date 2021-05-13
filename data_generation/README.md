@@ -8,6 +8,8 @@ There are two data generation algorithms:
 
 ## How to Run Example
 
+Note: Python 3.7 with appropriate packages needed, as well as a VISUM 2021 Edition (Student/trial version is enough, pro not needed!)
+
 ### Augmented
 To generate a dataset, run the script ```/augmented/datasets/linear_node_16_80_chicago/runner_instance_augment_node_15_80.py```
 and follow the instructions in the console. This will create a dataset in both JSON and .VER formats in a subfolder with the start 
@@ -64,5 +66,20 @@ The algorithm works as follows:
     - Select two zones randomly based on `work + population`
     - Take shortest route between them
 7. Save data as `.VER` and `.json` files
+
+
+## Python Call Structure
+
+The approach is the same for both the augmented and synthetic generators, but with different underlying generation scripts.
+
+1. A `runner_instance` script is executed which manages everything for the specific dataset being created, for example `runner_instance_augment_node_15_80.py`
+2. This calls the `runner.py` script which manages that the cities are being generated, and keeps track of its progress
+3. For each city, the `runner.py` script then calls the specific generation script (either `load-and-augment.py` or `procedural-network-generator.py`)
+4. The specific generation script gets passed the appropriate file paths as well as its current iteration step
+    - Based on the iteration step, the generator accesses a config file, which tells the city's parameters, such as nr of nodes (see for example `gen-config-linear-nodes-15-80-chicago.json`)
+    - The generation script then uses `NetworkSaver` class to save the json file in the appropriate location
+
+
+
 
 
