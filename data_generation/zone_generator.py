@@ -37,7 +37,7 @@ class ZoneGenerator:
         # Create attributes
         # First create workplaces and where people live (inversely proportional)
 
-        workplaces_upperboard = max(0, min(self.total_employees, self.workplace_bounds[1]))
+        workplaces_upperboard = int(round(max(0, min(self.total_employees, self.workplace_bounds[1]))))
         workplaces = random.randint(self.workplace_bounds[0], workplaces_upperboard)
         self.total_workplaces -= workplaces
 

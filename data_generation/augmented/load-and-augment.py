@@ -479,8 +479,10 @@ generator = NetworkGenerator(loader, number_of_total_nodes=config["nr_nodes"])
 generator.generate()
 
 # Run 4SM
-Visum.Procedures.Execute()
-
+try:
+    Visum.Procedures.Execute()
+except Exception as e:
+    print(e)
 
 # Save VISUM file
 dataset_path_absolute = os.path.abspath(dataset_path)
