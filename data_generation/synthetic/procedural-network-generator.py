@@ -10,6 +10,7 @@ import json
 import sys
 sys.path.append("..")
 from network_saver import NetworkSaver
+from zone_generator import ZoneGenerator
 
 
 # Import dataset path
@@ -25,7 +26,7 @@ Visum = com.Dispatch("Visum.Visum.210")
 C = com.constants
 
 # Load default network
-Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas.VER")
+Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas-full4SM.VER")
 total_visum_time = time.time() - visum_init_time
 
 
@@ -66,6 +67,7 @@ class GenerateNetwork:
         self.max_population = max_population
         self.max_work = max_work
         self.zones_connected = []
+        self.zone_generator = ZoneGenerator(self.nr_zones)
 
         # Stop data
         self.stops = []
@@ -161,27 +163,20 @@ class GenerateNetwork:
         self.zones_nodes = sel[best_sel]
   
     def _generate_zones(self):
-        
         new_zone_nodes = {}
 
         # add zones to selected nodes and their links
         for node_zone, zone_id in zip(self.zones_nodes, range(len(self.zones_nodes))):
-            new_zone = Visum.Net.AddZone(zone_id + 1)
-            new_zone.SetAttValue("NAME", "zone " + str(zone_id + 1))
-            new_zone.SetAttValue("XCOORD", str(node_zone.AttValue("XCOORD") + self.zone_offset_x))
-            new_zone.SetAttValue("YCOORD", str(node_zone.AttValue("YCOORD") + self.zone_offset_y))
-            Visum.Net.AddConnector(new_zone, node_zone)
+            # Use zone generator
+            new_zone = self.zone_generator.create_zone(Visum=Visum, zone_id=zone_id + 1,
+                                                       x_coord=node_zone.AttValue("XCOORD") + self.zone_offset_x,
+                                                       y_coord=node_zone.AttValue("YCOORD") + self.zone_offset_y,
+                                                       connected_node=node_zone)
+
             self.zones.append(new_zone)
             new_zone_nodes[str(new_zone)] = node_zone
-        
-        self.zones_nodes = new_zone_nodes
 
-        # TODO: add more procedural attributes
-        for zone in self.zones:
-            new_population = random.randint(0, self.max_population)
-            new_work = random.randint(0, self.max_work)
-            zone.SetAttValue("WORK", new_work)
-            zone.SetAttValue("POPULATION", new_population)
+        self.zones_nodes = new_zone_nodes
 
     def get_ranked_neighbours(self, node):
         dists = []
@@ -293,7 +288,7 @@ class GenerateNetwork:
             next_node = create_next_link(next_node)
     
     def _select_random_zone_based_on_prio(self):
-        zones_prio = [(zone, zone.AttValue("WORK") + zone.AttValue("POPULATION")) for zone in self.zones]
+        zones_prio = [(zone, self.zone_generator.get_zone_prio(zone)) for zone in self.zones]
         zones_prio = sorted(zones_prio, key=lambda tup: tup[1], reverse=True)
 
         # Generate distribution from priorioty
@@ -322,8 +317,7 @@ class GenerateNetwork:
         neighbours_to_consider = self.route_n_neighbours
         
         # Create zones priority and order from highest to lowest
-        # TODO: create more prio options    
-        zones_prio = [(zone, zone.AttValue("WORK") + zone.AttValue("POPULATION")) for zone in self.zones]
+        zones_prio = [(zone, self.zone_generator.get_zone_prio(zone)) for zone in self.zones]
         zones_prio = sorted(zones_prio, key=lambda tup: tup[1], reverse=True)
 
         # Generate distribution from priorioty
@@ -553,7 +547,11 @@ total_gen_time = time.time() - gen_init_time
 init_time_4sm = time.time()
 
 # TODO: check that bus traffic is influenced by car traffic (?)
-Visum.Procedures.Execute()
+# Run 4SM
+try:
+    Visum.Procedures.Execute()
+except Exception as e:
+    print(e)
 
 total_time_4sm = time.time() - init_time_4sm
 

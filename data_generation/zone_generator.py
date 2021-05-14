@@ -4,7 +4,7 @@ import random
 
 class ZoneGenerator:
 
-    def __init__(self, num_zones, employed_car_bounds=(0, 1000), employed_no_car_bounds=(0, 600),
+    def __init__(self, num_zones, employed_car_bounds=(0, 1400), employed_no_car_bounds=(0, 840),
                  workplace_bounds=(0, 2000), shopping_bounds=(0, 10000), others_bounds=(0, 3000),
                  workplace_total_std=100):
 
@@ -25,7 +25,10 @@ class ZoneGenerator:
         self.total_employees = self.total_workplaces + (
                     (self.total_shopping + self.total_others) / num_zones) * random.uniform(0, 0.3)
 
+
     def create_zone(self, Visum, zone_id, x_coord, y_coord, connected_node):
+
+        # TODO: improve algorithm by creating distribution at the start and then just using that
 
         # Create Zone in Visum
         new_zone = Visum.Net.AddZone(zone_id)
@@ -41,13 +44,12 @@ class ZoneGenerator:
         workplaces = random.randint(self.workplace_bounds[0], workplaces_upperboard)
         self.total_workplaces -= workplaces
 
-        employed_total_upperbound = max(0, min(max(self.workplace_bounds[1] - workplaces, 0), self.total_employees))
+        employed_total_upperbound = int(round(max(0, min(max(self.workplace_bounds[1] - workplaces, 0), self.total_employees))))
         employed_total = random.randint(self.employed_car_bounds[0] + self.employed_no_car_bounds[0],
                                         employed_total_upperbound)
         self.total_employees -= employed_total
         employed_car = random.randint(self.employed_car_bounds[0], min(employed_total, self.employed_car_bounds[1]))
-        employed_no_car = random.randint(self.employed_no_car_bounds[0], min(employed_total - employed_car,
-                                                                             self.employed_no_car_bounds[1]))
+        employed_no_car = random.randint(self.employed_no_car_bounds[0], employed_car)
 
         # TODO: check if this system makes sense
 
@@ -77,7 +79,7 @@ class ZoneGenerator:
         total += float(zone.AttValue("EC"))
         total += float(zone.AttValue("ENC"))
         total += float(zone.AttValue("WP"))
-        total += float(zone.AttValue("SHOPPING"))
-        total += float(zone.AttValue("SHOPPING"))
+        # total += float(zone.AttValue("SHOPPING"))
+        # total += float(zone.AttValue("OTHERS"))
 
         return total

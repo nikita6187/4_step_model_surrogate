@@ -28,8 +28,6 @@ dataset_path = sys.argv[3]
 Visum = com.Dispatch("Visum.Visum.210")
 
 # Load default network
-# Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas.VER")
-
 Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas-full4SM.VER")
 
 
@@ -438,8 +436,8 @@ class NetworkGenerator:
             tp1 = Visum.Net.AddTimeProfile("timeprofile " + str(2 * idx + 1), lineroute1)
             tp2 = Visum.Net.AddTimeProfile("timeprofile " + str(2 * idx + 2), lineroute2)
 
-            tp1.SetAttValue("HEADWAY", self.headway_secs/60)  # TODO: this wassn't working!
-            tp2.SetAttValue("HEADWAY", self.headway_secs/60)
+            tp1.SetAttValue("HEADWAY", self.headway_secs)
+            tp2.SetAttValue("HEADWAY", self.headway_secs)
 
 
 # Longer term todos
