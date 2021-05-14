@@ -173,7 +173,6 @@ class NetworkGenerator:
         current_edge_nodes = [ random.choice([x for x in self._loader.nodes.keys() if len(self._loader.nodes[x]["outgoing_link_ids"]) > 0]) ]
         self.node_ids_to_generate.extend(current_edge_nodes)
 
-
         # Add new nodes to subnetwork via a sort of random walk with multiple walking points
         iteration = 0
 
@@ -214,8 +213,7 @@ class NetworkGenerator:
                 self.link_ids_to_generate.append(new_edge)
 
             # Update edge nodes
-            if current_node in current_edge_nodes:
-                current_edge_nodes.remove(current_node)
+            # TODO: check if we should do anything here
 
             current_edge_nodes.append(self._loader.links[new_edge]["node_end"])
 

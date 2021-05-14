@@ -29,7 +29,7 @@ for i in range(nr_of_runs):
                        "node_path": node_path,
                        "net_path": net_path,
                        "zone_path": zone_path,
-                       "coordinate_scaling": 0.1}
+                       "coordinate_scaling": 0.3}  # TODO: fix coordinate scaling
 
 
 # Save dic

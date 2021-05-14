@@ -3,6 +3,7 @@ import time
 import datetime
 import os
 import subprocess
+import shutil
 
 
 # Manages the running of a dataset with nodes from 15-80
@@ -48,6 +49,10 @@ current_run_file_path = new_folder_main + "/current_run.json"
 config_path = "gen-config-linear-nodes-15-80.json"
 generation_script_file_path = "../../procedural-network-generator.py"
 dataset_path = new_folder_main + "/"
+
+# Copy the config and script
+shutil.copyfile(config_path, dataset_path + config_path)
+shutil.copyfile(generation_script_file_path, dataset_path + "script_running.py")
 
 
 # Run
