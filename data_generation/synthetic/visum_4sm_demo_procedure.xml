@@ -1,0 +1,4459 @@
+<?xml  version = "1.0"  encoding = "UTF-8"?>
+<PROCEDURES  VERSION = "2100">
+  <FUNCTIONS>
+    <PUTSKIMMATRIXSETTINGS
+      USELONGLENGTH = "1"
+      USESECONDS = "0"
+      USESECONDSIMP = "0"
+      PATHLEGATTRIBUTE = "LINEROUTE\ADDVAL1"
+      PATHLEGAGGREGATETYPE = "MAX"
+      DISCOMFORTPARAA = "7.5"
+      DISCOMFORTPARAB = "4.5">
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "JOURNEYTIME"
+        CODE = "JRT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "MIN"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "0.5"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "JOURNEYTIMEADAPTED"
+        CODE = "JRTA"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "RIDETIME"
+        CODE = "RIT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "RIDETIMEADAPTED"
+        CODE = "RITA"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "INVEHTIME"
+        CODE = "IVT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "999999"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "PUTAUXTIME"
+        CODE = "AXT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "ORIGINWAITTIME"
+        CODE = "OWT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "ORIGINWAITTIMEADAPTED"
+        CODE = "OWTA"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "TRANSFERWAITTIME"
+        CODE = "TWT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "TRANSFERWAITTIMEADAPTED"
+        CODE = "TWTA"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "EXTTRANSFERWAITTIME"
+        CODE = "XTWT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "WEIGHTEDORIGINWAITTIME"
+        CODE = "WOWT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "WEIGHTEDTRANSFERWAITTIME"
+        CODE = "WTWT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "WALKTIME"
+        CODE = "WKT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "ACCESSTIME"
+        CODE = "ACT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "EGRESSTIME"
+        CODE = "EGT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "PERCEIVEDJOURNEYTIME"
+        CODE = "PJT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "NUMTRANSFERS"
+        CODE = "NTR"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "EXTIMPEDANCE"
+        CODE = "XIMP"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "SERVICEFREQUENCY"
+        CODE = "SFQ"
+        IGNOREDODVALUE = "0"
+        NOPATHSFOUNDVALUE = "0"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "NUMBEROFARRIVALTIMEPOINTS"
+        CODE = "NATP"
+        IGNOREDODVALUE = "0"
+        NOPATHSFOUNDVALUE = "0"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "3"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "SHARINGTRAVELTIME"
+        CODE = "SHTT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "DRTTIME"
+        CODE = "DRTT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "DRTWAITTIME"
+        CODE = "DRTWT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "SHARINGRENTALPROCESSTIME"
+        CODE = "SHAT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "SHARINGTRAVELDIST"
+        CODE = "SHTD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "DRTDIST"
+        CODE = "DRTD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "SHARINGRETURNPROCESSTIME"
+        CODE = "SHET"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "SHAREOFODTRIPSWITHRELEVANTDELAY"
+        CODE = "STRD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "RISKOFDELAYPERPERSON"
+        CODE = "RDP"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "DIRECTDIST"
+        CODE = "DID"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "JOURNEYDIST"
+        CODE = "JRD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "RIDEDIST"
+        CODE = "RID"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "INVEHDIST"
+        CODE = "IVD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "PUTAUXDIST"
+        CODE = "AXD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "WALKDIST"
+        CODE = "WKD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "ACCESSDIST"
+        CODE = "ACD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "EGRESSDIST"
+        CODE = "EGD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "JOURNEYSPEED"
+        CODE = "JRS"
+        IGNOREDODVALUE = "0"
+        NOPATHSFOUNDVALUE = "0"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "DIRECTDISTSPEED"
+        CODE = "DIS"
+        IGNOREDODVALUE = "0"
+        NOPATHSFOUNDVALUE = "0"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "FARE"
+        CODE = "FAR"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "NUMFZ"
+        CODE = "NFZ"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "NUMOPERATORCHANGES"
+        CODE = "NOC"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "INVEHDISTBYTSYS"
+        CODE = "IVTD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "INVEHDISTPERCBYTSYS"
+        CODE = "IVTP"
+        IGNOREDODVALUE = "0"
+        NOPATHSFOUNDVALUE = "0"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "1"
+        NUMDECPLACES = "4"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "INVEHTIMEBYTSYS"
+        CODE = "IVTT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "IMPEDANCE"
+        CODE = "IPD"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "IMPEDANCELOGSUM"
+        CODE = "ILS"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "3"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "UTILITY"
+        CODE = "UTL"
+        IGNOREDODVALUE = "0"
+        NOPATHSFOUNDVALUE = "0"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "4"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "PATHLEGATTRIBUTE"
+        CODE = "PLA"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "-999999"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "ADAPTATIONTIME"
+        CODE = "ADT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "EXTADAPTATIONTIME"
+        CODE = "XADT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "EQUIVALENTJOURNEYTIME"
+        CODE = "EJT"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "1"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "DISCOMFORT"
+        CODE = "DISC"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "3"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "SHAREOFFAILTOBOARD"
+        CODE = "SFB"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "RISKOFFAILTOBOARDPERPERSON"
+        CODE = "RFBP"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "2"
+      />      
+    </PUTSKIMMATRIXSETTINGS>
+    <PRTSKIMMATRIXSETTINGS      USELONGLENGTH = "1"      USESECONDS = "0">
+      <USERDEFSKIM>
+        <LINCOMB          NETOBJECTTYPE = "LINK">
+          <LINCOMBITEM
+            NO = "1"
+            FIRSTATTRCOEFF = "1"
+            FIRSTATTRNAME = "ADDVAL1"
+            OPERATION = "None"
+            SECONDATTRCOEFF = "0"
+            SECONDATTRNAME = "1.0"
+          />          
+        </LINCOMB>
+        <LINCOMB          NETOBJECTTYPE = "CONNECTOR">
+          <LINCOMBITEM
+            NO = "1"
+            FIRSTATTRCOEFF = "0"
+            FIRSTATTRNAME = "1.0"
+            OPERATION = "None"
+            SECONDATTRCOEFF = "0"
+            SECONDATTRNAME = "1.0"
+          />          
+        </LINCOMB>
+        <LINCOMB          NETOBJECTTYPE = "TURN">
+          <LINCOMBITEM
+            NO = "1"
+            FIRSTATTRCOEFF = "0"
+            FIRSTATTRNAME = "1.0"
+            OPERATION = "None"
+            SECONDATTRCOEFF = "0"
+            SECONDATTRNAME = "1.0"
+          />          
+        </LINCOMB>
+        <LINCOMB          NETOBJECTTYPE = "MAINTURN">
+          <LINCOMBITEM
+            NO = "1"
+            FIRSTATTRCOEFF = "0"
+            FIRSTATTRNAME = "1.0"
+            OPERATION = "None"
+            SECONDATTRCOEFF = "0"
+            SECONDATTRNAME = "1.0"
+          />          
+        </LINCOMB>
+      </USERDEFSKIM>
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "T0"
+        CODE = "TT0"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "MIN"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "0.5"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "TCUR"
+        CODE = "TTC"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "MIN"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "0.5"
+        MINVALUE = "0.5"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "V0"
+        CODE = "VP0"
+        IGNOREDODVALUE = "0"
+        NOPATHSFOUNDVALUE = "0"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "VCUR"
+        CODE = "VPC"
+        IGNOREDODVALUE = "0"
+        NOPATHSFOUNDVALUE = "0"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "IMPEDANCE"
+        CODE = "IMP"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "TRIPDIST"
+        CODE = "DIS"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "MIN"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "0.5"
+        MINVALUE = "0.01"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "DIRECTDIST"
+        CODE = "DID"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "MIN"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "0.5"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "ADDVAL1"
+        CODE = "AD1"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "ADDVAL2"
+        CODE = "AD2"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "ADDVAL3"
+        CODE = "AD3"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "ADDVAL_TSYS"
+        CODE = "ADS"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "TOLL"
+        CODE = "TOL"
+        IGNOREDODVALUE = "999999"
+        NOPATHSFOUNDVALUE = "999999"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "0"
+      />      
+      <SINGLESKIMMATRIXSETTINGS
+        NAME = "USERDEF"
+        CODE = "UDS"
+        IGNOREDODVALUE = "0"
+        NOPATHSFOUNDVALUE = "0"
+        DIAGONALTYPE = "CONST"
+        DIAGONALVALUE = "0"
+        DIAGONALATTR = "1.0"
+        DIAGONALNUMZONES = "3"
+        DIAGONALFACTOR = "1"
+        MINVALUE = "0"
+        MAXVALUE = "999999"
+        NUMDECPLACES = "3"
+      />      
+    </PRTSKIMMATRIXSETTINGS>
+    <VDFUNCTIONSPARAMETERS>
+      <CONNECTORVDFUNCTIONSPARAMETERS>
+        <VDFUNCTION
+          NO = "1"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "1"
+          BPR_A = "1"
+          BPR_B = "5"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+      </CONNECTORVDFUNCTIONSPARAMETERS>
+      <LINKVDFUNCTIONSPARAMETERS>
+        <VDFUNCTION
+          NO = "1"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "14"
+          BPR_A = "1"
+          BPR_B = "3"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <VDFUNCTION
+          NO = "2"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "13"
+          BPR_A = "1"
+          BPR_B = "3"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <VDFUNCTION
+          NO = "3"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "12"
+          BPR_A = "1"
+          BPR_B = "3"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <VDFUNCTION
+          NO = "4"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "11"
+          BPR_A = "1"
+          BPR_B = "3"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <VDFUNCTION
+          NO = "5"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "10"
+          BPR_A = "1"
+          BPR_B = "3"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <VDFUNCTION
+          NO = "6"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "9"
+          BPR_A = "1"
+          BPR_B = "3"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <VDFUNCTION
+          NO = "10"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "10"
+          BPR_A = "1"
+          BPR_B = "5"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <VDFUNCTION
+          NO = "11"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "10"
+          BPR_A = "0.25"
+          BPR_B = "4"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <VDFUNCTION
+          NO = "12"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "1"
+          HARDBLOCKING = "1"
+          CAPACITYFACTOR = "1"
+          BPR_A = "1"
+          BPR_B = "2"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <VDFUNCTION
+          NO = "13"
+          NAME = ""
+          VDFUNCTIONTYPE = "Constant"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "1"
+          BPR_A = "1"
+          BPR_B = "2"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1800"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+      </LINKVDFUNCTIONSPARAMETERS>
+      <VDFUNCTIONS        USEVMIN = "0">
+        <ATTRIBUTE          NAME = "VDFUNCTIONNO_LINKTYPE">
+          <ATTRITEM            SUBATTR1 = "0"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "1"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "2"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "3"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "4"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "5"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "6"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "7"            VALUE = "1"          />          
+          <ATTRITEM            SUBATTR1 = "8"            VALUE = "1"          />          
+          <ATTRITEM            SUBATTR1 = "9"            VALUE = "1"          />          
+          <ATTRITEM            SUBATTR1 = "10"            VALUE = "1"          />          
+          <ATTRITEM            SUBATTR1 = "11"            VALUE = "1"          />          
+          <ATTRITEM            SUBATTR1 = "12"            VALUE = "1"          />          
+          <ATTRITEM            SUBATTR1 = "13"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "14"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "15"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "16"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "17"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "18"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "19"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "20"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "21"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "22"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "23"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "24"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "25"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "26"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "27"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "28"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "29"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "30"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "31"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "32"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "33"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "34"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "35"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "36"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "37"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "38"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "39"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "40"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "41"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "42"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "43"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "44"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "45"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "46"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "47"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "48"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "49"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "50"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "51"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "52"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "53"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "54"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "55"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "56"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "57"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "58"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "59"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "60"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "61"            VALUE = "2"          />          
+          <ATTRITEM            SUBATTR1 = "62"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "63"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "64"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "65"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "66"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "67"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "68"            VALUE = "3"          />          
+          <ATTRITEM            SUBATTR1 = "69"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "70"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "71"            VALUE = "13"          />          
+          <ATTRITEM            SUBATTR1 = "72"            VALUE = "4"          />          
+          <ATTRITEM            SUBATTR1 = "73"            VALUE = "4"          />          
+          <ATTRITEM            SUBATTR1 = "74"            VALUE = "4"          />          
+          <ATTRITEM            SUBATTR1 = "75"            VALUE = "4"          />          
+          <ATTRITEM            SUBATTR1 = "76"            VALUE = "4"          />          
+          <ATTRITEM            SUBATTR1 = "77"            VALUE = "4"          />          
+          <ATTRITEM            SUBATTR1 = "78"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "79"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "80"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "81"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "82"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "83"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "84"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "85"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "86"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "87"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "88"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "89"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "90"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "91"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "92"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "93"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "94"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "95"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "96"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "97"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "98"            VALUE = "12"          />          
+          <ATTRITEM            SUBATTR1 = "99"            VALUE = "12"          />          
+        </ATTRIBUTE>
+      </VDFUNCTIONS>
+    </VDFUNCTIONSPARAMETERS>
+    <IMPEDANCEFUNCTIONS      TSYSCODE = "Bike"      USEDETAILEDCALCULATION = "0">
+      <LINCOMB        NETOBJECTTYPE = "">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(Bike)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "LINK">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(Bike)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "CONNECTOR">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(Bike)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "TURN">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(Bike)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "MAINTURN">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(Bike)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+    </IMPEDANCEFUNCTIONS>
+    <IMPEDANCEFUNCTIONS      TSYSCODE = "C"      USEDETAILEDCALCULATION = "0">
+      <LINCOMB        NETOBJECTTYPE = "">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(C)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "LINK">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "1"
+          FIRSTATTRNAME = "TCUR_PRTSYS(C)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+        <LINCOMBITEM
+          NO = "2"
+          FIRSTATTRCOEFF = "0.02"
+          FIRSTATTRNAME = "LENGTH"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "CONNECTOR">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "1"
+          FIRSTATTRNAME = "TCUR_PRTSYS(C)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+        <LINCOMBITEM
+          NO = "2"
+          FIRSTATTRCOEFF = "0.02"
+          FIRSTATTRNAME = "LENGTH"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "TURN">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "1"
+          FIRSTATTRNAME = "TCUR_PRTSYS(C)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+        <LINCOMBITEM
+          NO = "2"
+          FIRSTATTRCOEFF = "0"
+          FIRSTATTRNAME = "1.0"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "MAINTURN">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "1"
+          FIRSTATTRNAME = "ADDVAL1"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+    </IMPEDANCEFUNCTIONS>
+    <IMPEDANCEFUNCTIONS      TSYSCODE = "HGV"      USEDETAILEDCALCULATION = "0">
+      <LINCOMB        NETOBJECTTYPE = "">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(HGV)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "LINK">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "1"
+          FIRSTATTRNAME = "TCUR_PRTSYS(HGV)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+        <LINCOMBITEM
+          NO = "2"
+          FIRSTATTRCOEFF = "0.02"
+          FIRSTATTRNAME = "LENGTH"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+        <LINCOMBITEM
+          NO = "3"
+          FIRSTATTRCOEFF = "0.25"
+          FIRSTATTRNAME = "ADDVAL2"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "CONNECTOR">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "1"
+          FIRSTATTRNAME = "TCUR_PRTSYS(HGV)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+        <LINCOMBITEM
+          NO = "2"
+          FIRSTATTRCOEFF = "0.02"
+          FIRSTATTRNAME = "LENGTH"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+        <LINCOMBITEM
+          NO = "3"
+          FIRSTATTRCOEFF = "0.25"
+          FIRSTATTRNAME = "ADDVAL2"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "TURN">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "1"
+          FIRSTATTRNAME = "TCUR_PRTSYS(HGV)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+        <LINCOMBITEM
+          NO = "2"
+          FIRSTATTRCOEFF = "0"
+          FIRSTATTRNAME = "1.0"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+        <LINCOMBITEM
+          NO = "3"
+          FIRSTATTRCOEFF = "0.25"
+          FIRSTATTRNAME = "ADDVAL2"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "MAINTURN">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "1"
+          FIRSTATTRNAME = "ADDVAL1"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+    </IMPEDANCEFUNCTIONS>
+    <IMPEDANCEFUNCTIONS      TSYSCODE = "W"      USEDETAILEDCALCULATION = "0">
+      <LINCOMB        NETOBJECTTYPE = "">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(W)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "LINK">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(W)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "CONNECTOR">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(W)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "TURN">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(W)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+      <LINCOMB        NETOBJECTTYPE = "MAINTURN">
+        <LINCOMBITEM
+          NO = "1"
+          FIRSTATTRCOEFF = "100"
+          FIRSTATTRNAME = "TCUR_PRTSYS(W)"
+          OPERATION = "None"
+          SECONDATTRCOEFF = "0"
+          SECONDATTRNAME = "1.0"
+        />        
+      </LINCOMB>
+    </IMPEDANCEFUNCTIONS>
+    <NODEIMPEDANCEPARA
+      HOURLYVOLUMESOURCE = "Volume-PrT with BasicVol"
+      HOURLYVOLUMEFACTOR = "1"
+      NODEIMPEDANCEMETHOD = "TURNTCUR_TURNVDFUNCTION"
+      USEMAXUNCONTROLLED = "1"
+      UNCONTROLLEDT0FACTOR = "20"
+      MAXUNCONTROLLED = "10min"
+      USEMAXICASIGNALIZED = "1"
+      MAXICASIGNALIZED = "10min"
+      ICAIDEALSATURATIONFLOWRATE = "1900"
+      ICAIDEALSATURATIONFLOWRATEICU1 = "1600"
+      ICAIDEALSATURATIONFLOWRATEICU2 = "1600"
+      ICAIDEALSATURATIONFLOWRATECCG = "1850"
+      ICAPCULENGTH = "6m"
+      ICAPEDESTRIANWALKINGSPEED = "1.2000000000000004m/s"
+      ICARIGHTTURNPEDESTRIANFACTOR = "Toronto"
+      USEMAXICATWOWAYSTOP = "1"
+      MAXICATWOWAYSTOP = "10min"
+      USEMAXICAROUNDABOUT = "1"
+      MAXICAROUNDABOUT = "10min"
+      USEMAXICAALLWAYSTOP = "1"
+      MAXICAALLWAYSTOP = "10min"
+      ICATIMEINTERVAL = "1h"
+      WRITEEXCELREPORT = "1"
+      QUEUELENGTHPERCENTILE = "90"
+      IGNOREUTURNS = "1"
+      ICAMETHODROUNDABOUT = "HCM 2010"
+      USELANELENGTH = "0"
+      ICAMETHODSIGNALIZED = "HCM 2000"
+      ICAMETHODTWOWAYSTOP = "HCM 2000"
+      ICAMETHODALLWAYSTOP = "HCM 2000">
+      <UNCONTROLLEDNODEVDFUNCTIONPARAMETERS>
+        <VDFUNCTION
+          NO = "1"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR2"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "1"
+          BPR_A = "2"
+          BPR_B = "4"
+          BPR_BISREAL = "0"
+          BPR2_A = "2"
+          BPR2_B1 = "4"
+          BPR2_B2 = "0.8"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+      </UNCONTROLLEDNODEVDFUNCTIONPARAMETERS>
+      <NODEVDFUNCTIONSPARAMETERS>
+        <VDFUNCTION
+          NO = "1"
+          NAME = ""
+          VDFUNCTIONTYPE = "TMODEL_NODES"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "1"
+          BPR_A = "1"
+          BPR_B = "2"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <NODEVDFUNCTIONS>
+          <ATTRIBUTE            NAME = "VDFUNCTIONNO_NODETYPE">
+            <ATTRITEM              SUBATTR1 = "0"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "1"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "2"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "3"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "4"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "5"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "6"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "7"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "8"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "9"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "10"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "11"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "12"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "13"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "14"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "15"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "16"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "17"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "18"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "19"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "20"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "21"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "22"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "23"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "24"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "25"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "26"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "27"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "28"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "29"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "30"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "31"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "32"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "33"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "34"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "35"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "36"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "37"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "38"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "39"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "40"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "41"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "42"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "43"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "44"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "45"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "46"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "47"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "48"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "49"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "50"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "51"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "52"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "53"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "54"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "55"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "56"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "57"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "58"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "59"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "60"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "61"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "62"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "63"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "64"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "65"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "66"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "67"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "68"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "69"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "70"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "71"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "72"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "73"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "74"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "75"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "76"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "77"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "78"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "79"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "80"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "81"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "82"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "83"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "84"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "85"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "86"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "87"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "88"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "89"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "90"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "91"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "92"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "93"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "94"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "95"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "96"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "97"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "98"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "99"              VALUE = "1"            />            
+          </ATTRIBUTE>
+        </NODEVDFUNCTIONS>
+      </NODEVDFUNCTIONSPARAMETERS>
+      <TURNVDFUNCTIONSPARAMETERS>
+        <VDFUNCTION
+          NO = "1"
+          NAME = ""
+          VDFUNCTIONTYPE = "BPR"
+          BLOCKED = "0"
+          HARDBLOCKING = "0"
+          CAPACITYFACTOR = "1"
+          BPR_A = "0.25"
+          BPR_B = "4"
+          BPR_BISREAL = "0"
+          BPR2_A = "1"
+          BPR2_B1 = "2"
+          BPR2_B2 = "2"
+          BPR3_A = "1"
+          BPR3_B = "2"
+          BPR3_D = "0"
+          INRETS_A = "1"
+          CONICAL_A = "4"
+          CONICAL_MARGINAL_A = "4"
+          QUADRATIC_A = "1"
+          QUADRATIC_B = "1"
+          QUADRATIC_D = "1"
+          LOGISTIC_A = "1"
+          LOGISTIC_B = "1"
+          LOGISTIC_D = "1"
+          LOGISTIC_F = "1"
+          SIGMOIDAL_MMF_A = "1"
+          SIGMOIDAL_MMF_B = "1"
+          SIGMOIDAL_MMF_D = "1"
+          SIGMOIDAL_MMF_F = "1"
+          TMODEL_A1 = "0"
+          TMODEL_A2 = "0"
+          TMODEL_B1 = "2"
+          TMODEL_B2 = "2"
+          TMODEL_D1 = "1"
+          TMODEL_D2 = "1"
+          TMODEL_F1 = "0"
+          TMODEL_F2 = "0"
+          TMODEL_SATCRIT = "1"
+          AKCELIK_A = "1"
+          AKCELIK_B = "1"
+          AKCELIK_D = "1"
+          LOHSE_A = "1"
+          LOHSE_B = "3"
+          LOHSE_SATCRIT = "1"
+          SCHILLER_A = "3"
+          SCHILLER_B = "1"
+          SCHILLER_D = "0.001"
+          SCHILLER_F = "10"
+          SCHILLER_SATCRIT = "1"
+          EXPONENTIAL_A = "1"
+          EXPONENTIAL_B = "1"
+          EXPONENTIAL_D = "1"
+          EXPONENTIAL_SATCRIT = "1"
+          AKCELIK2_A = "1"
+          AKCELIK2_B = "1"
+          AKCELIK2_D = "1"
+          USER_A1 = "1"
+          USER_B1 = "1"
+          USER_D1 = "1"
+          USER_F1 = "1"
+          USER_A2 = "1"
+          USER_B2 = "1"
+          USER_D2 = "1"
+          USER_F2 = "1"
+          USER_SATCRIT = "1"
+        />        
+        <TURNVDFUNCTIONS>
+          <ATTRIBUTE            NAME = "VDFUNCTIONNO_TURNTYPE">
+            <ATTRITEM              SUBATTR1 = "0"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "1"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "2"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "3"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "4"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "5"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "6"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "7"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "8"              VALUE = "1"            />            
+            <ATTRITEM              SUBATTR1 = "9"              VALUE = "1"            />            
+          </ATTRIBUTE>
+        </TURNVDFUNCTIONS>
+      </TURNVDFUNCTIONSPARAMETERS>
+    </NODEIMPEDANCEPARA>
+    <SIGNALCOORDINATIONPARA
+      DOANALYZE = "1"
+      USECOORDGRPSET = "0"
+      COORDGRPSET = ""
+      MAXVOLCAPRATIO = "80"
+      MINPLATOONINDEX = "0.4"
+      USEDSEGSET = "0"
+      DSEGSET = "L,P"
+      PROGRESSIONATTRLINK = "TCUR_PRTSYS(L)"
+      PROGRESSIONFACLINK = "1"
+      PROGRESSIONATTRTURN = "TCUR_PRTSYS(L)"
+      PROGRESSIONFACTURN = "1"
+      PROGRESSIONATTRMAINTURN = "TCUR_PRTSYS(L)"
+      PROGRESSIONFACMAINTURN = "1"
+      PLATOONALPHA = "0.35"
+      PLATOONBETA = "0.8"
+      MAXCALCTIME = "2min"
+    />    
+    <SIGNALOPTIMIZATIONPARA
+      INTERGREENMODEFIXED = "0"
+      USECYCLETIMEFAMILY = "0"
+      NUMDECPLACES = "0"
+    />    
+    <PARKANDRIDEVDFUNCTIONSPARAMETERS    />    
+    <PRTGENERALPARA      MAXNOTCONVOBJECTSFORTRACE = "50"      APPLYCONNECTORSHARESTOEACHODPAIR = "0"    />    
+    <PRTVOLUMESPARA
+      USESIMPLECALCULATION = "1"
+      FIXBASISVOLUME = "0"
+      ADDVALIND = "3"
+      FACTORSIMPLECALCULATION = "1"
+      LINKFACTOR = "1"
+      CONNECTORFACTOR = "1"
+      TURNFACTOR = "1"
+      LINKATTR = "ADDVAL1"
+      CONNECTORATTR = "ADDVAL1"
+      TURNATTR = "ADDVAL1"
+      PATHSSTORAGE = "StoragePathsRoutes"
+      MAINTURNFACTOR = "1"
+      MAINTURNATTR = "ADDVAL1"
+    />    
+    <PUTVOLUMESPARA
+      NUMDECPLACES = "2"
+      ROUNDDEMANDANDVOLUME = "1"
+      PATHSSTORAGE = "StoragePathsRoutes"
+      VOLUMESTORAGE = "StorageVolumesTimeProfiles"
+      FARESSTORAGE = "StorageFaresNone"
+      PJTSTORAGE = "0"
+      TRANSFERSSTORAGE = "StorageTransfersTimeProfiles"
+      WALKSEARCHINSIDESTOP = "WALKSEARCHINSIDESTOP_FREE"
+      PUTWALKFROMORTOCONNECTORS = "WALKFROMORTOCONNECTORS_FREE"
+      MAXWALKTIME = "30min"
+      MAXPUTAUXTIME = "2h"
+      MAXDRTTIME = "2h"
+      USENUMDECPLACES = "1"
+      MULTIPLEOF = "0.025"
+      STOREVOLUMEFORDEMANDINTERVALS = "0"
+      DISTRIBUTIONTYPE = "WEIGHTEDBYSEATCAPACITY">
+      <ATTRIBUTE        NAME = "MAXSHARINGTIME"      />      
+    </PUTVOLUMESPARA>
+    <PUTREVENUESPARA
+      REVENUEBASE = "Fix revenue per PTripUnlinked"
+      REVPERTRIP = "2"
+      REVPERFAREPOINT = "0.2"
+      REVTOTAL = "0"
+      AMOUNTPERPARTROUTE = "0"
+      WEIGHTOFFAREPOINTS = "100"
+      TSYSSUPPLDISTR = "0"
+    />    
+    <BLOCKINGBACKPARA
+      USEBLOCKINGBACK = "0"
+      USELINKCAP = "1"
+      LINKCAPMODEL = "BBACKLINKCAPMODEL_LINKCAP"
+      USELINKASSIGNICAAPPROACHCAP = "0"
+      USENODECAP = "0"
+      USETURNCAP = "0"
+      TURNCAPMODEL = "BBACKTURNCAPMODEL_CAPPRT"
+      SCALINGFACTOR = "1"
+      AVERAGESPACEPERCARUNIT = "7m"
+      DURATIONPHASE1 = "1h"
+      NUMBEROFVOLUMESLICESPHASE1 = "10"
+      CALCULATIONVARIANT = "SEQUENTIALROUTEPROCESSING"
+    />    
+    <PATHSEQUENCESKIMMATRIXSETTINGS    />    
+    <VOLUMESPARA      ORIGDSEG = "PT"      SAVEASDSEG = "PT"    />    
+    <VOLUMEMATRIXPARA
+      CREATEFLOWBUNDLEFORMULAMATRICES = "1"
+      FLOWBUNDLEFORMULAMATRIXCODE = "FlowBundle"
+      CREATEASSIGNEDVOLUMEFORMULAMATRICES = "0"
+      ASSIGNEDVOLUMEFORMULAMATRIXCODE = "AssignedVol"
+    />    
+    <REMOTEOPERATIONFLOWPARA      DELETETEMPFILESONCALCULATIONSERVER = "1">
+      <ATTRIBUTE        NAME = "UPLOAD">
+        <ATTRITEM          SUBATTR1 = "VERSION"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "ATTRIBUTE"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "FILTER"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "SURVEYDATA"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "EXTERNAL_SC"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "VBS"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "CONNECTIONIO"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "ROUTEIMPORT"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "ICA"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "USERVDFDLLS"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "VISUMADDIN"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "MATRIX"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "OTHERINPUTDATA"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "OTHEROUTPUTDATA"          VALUE = "0"        />        
+      </ATTRIBUTE>
+      <ATTRIBUTE        NAME = "DOWNLOAD">
+        <ATTRITEM          SUBATTR1 = "VERSION"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "ATTRIBUTE"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "FILTER"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "SURVEYDATA"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "EXTERNAL_SC"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "VBS"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "CONNECTIONIO"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "ROUTEIMPORT"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "ICA"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "USERVDFDLLS"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "VISUMADDIN"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "MATRIX"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "OTHERINPUTDATA"          VALUE = "0"        />        
+        <ATTRITEM          SUBATTR1 = "OTHEROUTPUTDATA"          VALUE = "0"        />        
+      </ATTRIBUTE>
+    </REMOTEOPERATIONFLOWPARA>
+  </FUNCTIONS>
+  <OPERATIONS>
+    <OPERATION
+      NO = "1"
+      CODE = ""
+      OPERATIONTYPE = "Group"
+      ACTIVE = "1"
+      COMMENT = "TripGen&amp;Skims"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:39"
+      ENDTIME = "2018-07-27 15:09:39"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <GROUPPARA        ISEXPANDED = "1"      />      
+    </OPERATION>
+    <OPERATION
+      NO = "2"
+      CODE = ""
+      OPERATIONTYPE = "InitAssignment"
+      ACTIVE = "1"
+      COMMENT = "Init assignment"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:39"
+      ENDTIME = "2018-07-27 15:09:39"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <ASSIGNMENTINITPARA        INITPUT = "1"        INITPRT = "1"      />      
+    </OPERATION>
+    <OPERATION
+      NO = "3"
+      CODE = ""
+      OPERATIONTYPE = "TripGeneration"
+      ACTIVE = "1"
+      COMMENT = "Trip Generation all demand strata"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:39"
+      ENDTIME = "2018-07-27 15:09:39"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <TRIPGENERATIONPARA
+        CALCULATIONFORACTIVEZONESONLY = "0"
+        INITIALIZEATTRIBUTESFORPASSIVEZONES = "0"
+        BALANCINGFORACTIVEZONESONLY = "0"
+        SUMUPVALUES = "0"
+        DSTRATSET = "HS,HUc,HWc,HWnC,OO,WS">
+        <TRIPGENERATIONDSTRATPARA
+          DEMANDSTRATUMCODE = "HS"
+          BALANCINGTYPE = "MATRIXBALANCING_PRODUCTIONTOTALS"
+          PRODUCTIONFUNCTION = "0.1*[EC] + 0.1*[ENC] + 0.4*[NEC] + 0.2*[NENC] + 0.2*[USC] "
+          ATTRACTIONFUNCTION = "[SHOPPING] "
+        />        
+        <TRIPGENERATIONDSTRATPARA
+          DEMANDSTRATUMCODE = "HUc"
+          BALANCINGTYPE = "MATRIXBALANCING_NONE"
+          PRODUCTIONFUNCTION = "0.6*[USC]"
+          ATTRACTIONFUNCTION = "[UP]"
+        />        
+        <TRIPGENERATIONDSTRATPARA
+          DEMANDSTRATUMCODE = "HWc"
+          BALANCINGTYPE = "MATRIXBALANCING_PRODUCTIONTOTALS"
+          PRODUCTIONFUNCTION = "0.85*[EC] + 0.05*[NEC] + 0.05*[USC] "
+          ATTRACTIONFUNCTION = "[WP] "
+        />        
+        <TRIPGENERATIONDSTRATPARA
+          DEMANDSTRATUMCODE = "HWnC"
+          BALANCINGTYPE = "MATRIXBALANCING_PRODUCTIONTOTALS"
+          PRODUCTIONFUNCTION = "0.85*[ENC] + 0.05*[NENC] "
+          ATTRACTIONFUNCTION = "[WP] "
+        />        
+        <TRIPGENERATIONDSTRATPARA
+          DEMANDSTRATUMCODE = "OO"
+          BALANCINGTYPE = "MATRIXBALANCING_PRODUCTIONTOTALS"
+          PRODUCTIONFUNCTION = "0.05*[EC] + 0.05*[ENC] + 0.25*[NEC] + 0.2*[NENC] + 0.1*[USC] "
+          ATTRACTIONFUNCTION = "[OTHERS] "
+        />        
+        <TRIPGENERATIONDSTRATPARA
+          DEMANDSTRATUMCODE = "WS"
+          BALANCINGTYPE = "MATRIXBALANCING_PRODUCTIONTOTALS"
+          PRODUCTIONFUNCTION = "0.15*[EC] + 0.1*[ENC] + 0.01*[NEC] + 0.01*[NENC] + 0.1*[USC] "
+          ATTRACTIONFUNCTION = "[SHOPPING] "
+        />        
+      </TRIPGENERATIONPARA>
+    </OPERATION>
+    <OPERATION
+      NO = "4"
+      CODE = ""
+      OPERATIONTYPE = "PuTSkimMatrixCalculation"
+      ACTIVE = "1"
+      COMMENT = "Calculate skims PT"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:40"
+      ENDTIME = "2018-07-27 15:09:42"
+      DURATION = "3s"
+      MESSAGES = ""
+      RESULTMESSAGE = "Die Umlegung wurde erfolgreich beendet. Es wurden 81 Quellbezirke umgelegt."
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <PUTASSIGNMENTPARABASE        PUTASSIGNMENTVARIANT = "Timetable-based"        DSEGSET = "PT">
+        <TTBASEDASSIGNMENTPARAMETERS>
+          <TIMETABLEBASEDBASEPARA
+            CALCULATEASSIGNMENT = "0"
+            CALCULATESKIMMATRICES = "1"
+            ANALYZERISKOFDELAY = "0"
+            USEFAILTOBOARD = "0"
+            MPAISACTIVE = "0"
+            SAVEDETAILLEDTRACEFILE = "0"
+            CONNEXPORT = "0"
+            FROMORIGZONENO = ""
+            TOORIGZONENO = ""
+            SELECTODRELATIONTYPE = "All"
+            TIMEINTERVALSTARTTIME = "00:00:00"
+            TIMEINTERVALSTARTDAYINDEX = "1"
+            TIMEINTERVALENDTIME = "24:00:00"
+            TIMEINTERVALENDDAYINDEX = "1"
+            POSTASSIGNPERIOD = "24h"
+            PREASSIGNPERIOD = "0h"
+            CONNECTIONSOURCETYPE = "ConnCalculated"
+            CONNECTIONSFROMDSEG = "PT"
+            CONNIMPORTFILENAME = ""
+            USEMAXINTERVALSIZE = "0"
+            MAXINTERVALSIZE = "24h"
+            IMPORTFARES = "0"
+            USECAPACITYCONSTRAINTS = "0"
+            USEDRT = "0"
+            CALCULATESERVICEFREQUENCY = "1"
+          />          
+          <TIMETABLEBASEDSEARCHPARA
+            USEFILTER = "0"
+            MAXNUMTRANSFERS = "5"
+            DIJKSTRASEARCHUSEALLDEPS = "1"
+            DIJKSTRASEARCHMAXNUMDEPS = "1440"
+            DIJKSTRASEARCHBACKWARDCORRECTION = "1"
+            DIJKSTRASEARCHMULTISEARCH = "0"
+            DIJKSTRASEARCHIMPJTFACTOR = "1"
+            DIJKSTRASEARCHIMPNTFACTOR = "10"
+            USEBRANCHANDBOUND = "1"
+            BBSEARCHIMPINVEHTIMEFACTOR = "1"
+            BBSEARCHIMPINVEHTIMEWEIGHTATTR = "1.0"
+            BBSEARCHIMPPUTAUXTIMEFACTOR = "1"
+            BBSEARCHIMPPUTAUXTIMEWEIGHTATTR = "1.0"
+            BBSEARCHIMPACCESSTIMEFACTOR = "1"
+            BBSEARCHIMPEGRESSTIMEFACTOR = "1"
+            BBSEARCHIMPWALKTIMEFACTOR = "1"
+            BBSEARCHIMPTRANSFERWAITTIMEFACTOR = "1"
+            BBSEARCHIMPNUMTRANSFERSFACTOR = "10min"
+            BBSEARCHIMPTSYSFACTOR = "0"
+            BBSEARCHWALKIMPDIST = "0"
+            BBSEARCHWALKIMPFIX = "0"
+            BBSEARCHWALKUSEIMPFIXFOREACHLEG = "0"
+            BBSEARCHIMPJOURNEYFACTOR = "0"
+            BBSEARCHJOURNEYBOARDPENALTYATTR = "VEHJOURNEY\ADDVAL1"
+            BBSEARCHJOURNEYRIDEDISCOMFORTAGGREGATETYPE = "SUMMINMAXAVGWHG_AVG"
+            BBSEARCHJOURNEYRIDEDISCOMFORTATTR = "VEHJOURNEY\ADDVAL1"
+            BBSEARCHJOURNEYRIDEDISCOMFORTWEIGHTINGATTR = "TIMEPROFILEITEM\POSTRUNTIME"
+            BBSEARCHVOLDEPIMPDSEG = "PT"
+            BBSEARCHMAXADDRELIMP = "1.5"
+            BBSEARCHMAXADDABSIMP = "10"
+            BBSEARCHMAXADDRELJT = "1.5"
+            BBSEARCHMAXADDABSJT = "10min"
+            BBSEARCHMAXADDNT = "2"
+            BBSEARCHDOMSEARCHIMPFACTOR = "1"
+            BBSEARCHDOMSEARCHIMPDELTA = "0"
+            BBSEARCHDEACTIVATEDOMINANCEOFDIRECTCONNECTIONS = "0"
+            BBSEARCHALLOWDOMINANCEFOREQUIVALENTCONNECTIONS = "1"
+            BBSEARCHPRIOFOREQUIVALENTCONNECTIONSSTOPAREAATTR = ""
+            BBSEARCHPRIOFOREQUIVALENTCONNECTIONSPLANNEDCONNECTINGJOURNEYATTR = ""
+            BBSEARCHUSELASTSTOPFOREQUIVALENTCONNECTIONS = "0"
+            BBSEARCHUSEADDITIONALWAITTIMEINSEARCHIMPFORDOMINANCE = "0"
+            BBSEARCHIMPSHARINGTIMEFACTOR = "1"
+            BBSEARCHIMPSHARINGTIMEWEIGHTATTR = "1.0"
+            BBSEARCHIMPSHARINGRENTALPROCESSTIMEFACTOR = "0"
+            BBSEARCHIMPSHARINGRETURNPROCESSTIMEFACTOR = "0"
+            BBSEARCHIMPSHARINGSTAYTIMEFACTOR = "0"
+            BBSEARCHIMPSHARINGSTAYTIMEWEIGHTATTR = "1.0"
+            BBSEARCHDRTTIMEBUFFERFACTOR = "0.5"
+            BBSEARCHDRTTIMEBUFFERFIX = "15min"
+            BBSEARCHIMPDRTTIMEFACTOR = "1"
+            BBSEARCHIMPDRTWAITTIMEFACTOR = "2">
+            <ATTRIBUTE              NAME = "BBSEARCHTSYSIMPDIST">
+              <ATTRITEM                SUBATTR1 = "B"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "BIKE"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "C"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "HGV"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "IC"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "LRT"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "R"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "T"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "W"                VALUE = "0"              />              
+            </ATTRIBUTE>
+            <ATTRIBUTE              NAME = "BBSEARCHTSYSIMPFAREPOINT">
+              <ATTRITEM                SUBATTR1 = "B"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "BIKE"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "C"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "HGV"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "IC"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "LRT"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "R"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "T"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "W"                VALUE = "0"              />              
+            </ATTRIBUTE>
+            <ATTRIBUTE              NAME = "BBSEARCHTSYSIMPADDVAL_TSYS">
+              <ATTRITEM                SUBATTR1 = "B"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "BIKE"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "C"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "HGV"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "IC"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "LRT"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "R"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "T"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "W"                VALUE = "0"              />              
+            </ATTRIBUTE>
+            <ATTRIBUTE              NAME = "BBSEARCHTSYSIMPFIX">
+              <ATTRITEM                SUBATTR1 = "B"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "BIKE"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "C"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "HGV"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "IC"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "LRT"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "R"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "T"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "W"                VALUE = "0"              />              
+            </ATTRIBUTE>
+            <ATTRIBUTE              NAME = "BBSEARCHTSYSUSEIMPFIXFOREACHLEG">
+              <ATTRITEM                SUBATTR1 = "B"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "BIKE"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "C"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "HGV"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "IC"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "LRT"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "R"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "T"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "W"                VALUE = "0"              />              
+            </ATTRIBUTE>
+          </TIMETABLEBASEDSEARCHPARA>
+          <TIMETABLEBASEDPRESELECTIONPARA
+            DELETEFOUNDCONNECTIONS = "DeleteAllConnectionsWithoutPuT"
+            DELETECONNSOUTSIDEASSIGNMENTPERIOD = "1"
+            MINSEARCHIMPFACTOR = "1.5"
+            MINSEARCHIMPABS = "10s"
+            MINJOURNEYTIMEFACTOR = "1.5"
+            MINJOURNEYTIMEABS = "10min"
+            USEMEANPJT = "0"
+            MEANPJTFACTOR = "1.5"
+            MEANPJTABS = "0h"
+            MINNUMBEROFTRANSFERS = "1"
+            DSEGFORPJTRULE = "PT"
+            DELETECONNSWITHDEPBEFOREASSPERIODFORDEPBASEDDSEG = "0"
+            DELETECONNSWITHARRAFTERASSPERIODFORARRBASEDDSEG = "0"
+          />          
+          <TIMETABLEBASEDDSEGPARA
+            SAMEIMPPARAMETERS = "1"
+            SAMECHOICEPARAMETERS = "1"
+            DSEGSETFORSKIMMATRICES = ""
+            SAMEVOLDEPIMPPARAMETERS = "1"
+            SAMEVOLDEPIMPSHARINGPARAMETERS = "1"
+            SAMEVOLDEPIMPDRTPARAMETERS = "1"
+          />          
+          <PUTSKIMMATRIXPARA
+            FILENAME = ""
+            FORMAT = "V-Format"
+            SEPARATOR = "Blank"
+            USEVISEMMODE = "1"
+            VISEMMODE = "3"
+            CONFIRMOVERWRITE = "1"
+            FUNCTION = "AggregatePJTMinimal"
+            VOLUMEWEIGHTED = "1"
+            QUANTILE = "50"
+            LOWIMPCONNSHARE = "50"
+            SELECTODRELATIONTYPE = "All"
+            CALCULATEANALYSISTIMEINTERVALSKIMS = "0">
+            <SINGLESKIMMATRIXPARA
+              NAME = "ACCESSTIME"
+              CALCULATE = "1"
+              SAVETOFILE = "0"
+              OPEN = "0"
+            />            
+            <SINGLESKIMMATRIXPARA
+              NAME = "EGRESSTIME"
+              CALCULATE = "1"
+              SAVETOFILE = "0"
+              OPEN = "0"
+            />            
+            <SINGLESKIMMATRIXPARA
+              NAME = "INVEHTIME"
+              CALCULATE = "1"
+              SAVETOFILE = "0"
+              OPEN = "0"
+            />            
+            <SINGLESKIMMATRIXPARA
+              NAME = "NUMTRANSFERS"
+              CALCULATE = "1"
+              SAVETOFILE = "0"
+              OPEN = "0"
+            />            
+            <SINGLESKIMMATRIXPARA
+              NAME = "ORIGINWAITTIMEADAPTED"
+              CALCULATE = "1"
+              SAVETOFILE = "0"
+              OPEN = "0"
+            />            
+            <SINGLESKIMMATRIXPARA
+              NAME = "TRANSFERWAITTIME"
+              CALCULATE = "1"
+              SAVETOFILE = "0"
+              OPEN = "0"
+            />            
+            <SINGLESKIMMATRIXPARA
+              NAME = "WALKTIME"
+              CALCULATE = "1"
+              SAVETOFILE = "0"
+              OPEN = "0"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "1"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "2"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "3"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "4"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "5"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "6"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "7"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "8"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+          </PUTSKIMMATRIXPARA>
+          <TIMETABLEBASEDIMPEDANCEPARA
+            DSEGCODE = ""
+            PJTISACTIVE = "0"
+            PJTLAMBDA = "1"
+            PJTVAL = "1"
+            FAREISACTIVE = "0"
+            FARELAMBDA = "1"
+            FAREVAL = "0"
+            DELTATEARLYISACTIVE = "0"
+            DELTATEARLYLAMBDA = "1"
+            DELTATEARLYVAL = "1"
+            DELTATLATEISACTIVE = "0"
+            DELTATLATELAMBDA = "1"
+            DELTATLATEVAL = "1"
+            VOLDEPIMPISACTIVE = "0"
+            VOLDEPIMPLAMBDA = "1"
+            VOLDEPIMPVAL = "1"
+            CONSIDERCONNSWITHDELTATGREATERZERO = "1"
+            INVEHTIMEISACTIVE = "0"
+            INVEHTIMELAMBDA = "1"
+            INVEHTIMEVAL = "1"
+            INVEHTIMEWEIGHTATTR = ""
+            PUTAUXTIMEWEIGHTATTR = ""
+            PUTAUXTIMECOEFFISACTIVE = "0"
+            PUTAUXTIMECOEFFLAMBDA = "1"
+            PUTAUXTIMECOEFFVAL = "1"
+            ACCESSTIMEISACTIVE = "0"
+            ACCESSTIMELAMBDA = "1"
+            ACCESSTIMEVAL = "2"
+            EGRESSTIMEISACTIVE = "0"
+            EGRESSTIMELAMBDA = "1"
+            EGRESSTIMEVAL = "2"
+            WALKTIMEISACTIVE = "0"
+            WALKTIMELAMBDA = "1"
+            WALKTIMEVAL = "2"
+            ORIGINWAITTIMEISACTIVE = "0"
+            ORIGINWAITTIMELAMBDA = "1"
+            ORIGINWAITTIMEVAL = "2"
+            EXTOWTFACTOR = "0.5"
+            EXTOWTEXPONENT = "1"
+            EXTOWTMAXOWT = "10min"
+            TRANSFERWAITTIMEISACTIVE = "0"
+            TRANSFERWAITTIMELAMBDA = "1"
+            TRANSFERWAITTIMEVAL = "2"
+            NUMTRANSFERSISACTIVE = "0"
+            NUMTRANSFERSLAMBDA = "1"
+            NUMTRANSFERSVAL = "120"
+            NUMTRANSFERSBYJTFACTOR1 = "1"
+            NUMTRANSFERSBYJTFACTOR2 = "0"
+            NUMOPCHANGESISACTIVE = "0"
+            NUMOPCHANGESLAMBDA = "1"
+            NUMOPCHANGESVAL = "0"
+            OPERATORATTR = "NO"
+            EXTISACTIVE = "0"
+            EXTLAMBDA = "1"
+            EXTVAL = "0"
+            EXTIMPCALCACCESSEGRESSWALKPENALTY = "0"
+            EXTIMPACCESSEGRESSWALKFACTOR1 = "0.15"
+            EXTIMPACCESSEGRESSWALKFACTOR2 = "0.9"
+            EXTIMPCALCINVEHTIMEPENALTY = "0"
+            EXTIMPINVEHTIMEFACTOR1 = "0.1"
+            EXTIMPINVEHTIMEWEIGHTATTR1 = "TIMEPROFILEITEM\TIMEPROFILE\LINEROUTE\ADDVAL1"
+            EXTIMPINVEHTIMEFACTOR2 = "0.01"
+            EXTIMPINVEHTIMEWEIGHTATTR2 = "TIMEPROFILEITEM\TIMEPROFILE\LINEROUTE\ADDVAL1"
+            EXTIMPVJIATTRWEIGHTED = "1"
+            EXTIMPCALCTRANSFERPENALTY = "0"
+            EXTIMPCALCBOARDALIGHTTRANSFERPENALTY = "0"
+            EXTIMPBOARDPENALTYFACTOR = "1"
+            EXTIMPBOARDPENALTYATTR = "TIMEPROFILEITEM\LINEROUTEITEM\STOPPOINT\ADDVAL1"
+            EXTIMPALIGHTPENALTYFACTOR = "1"
+            EXTIMPALIGHTPENALTYATTR = "TIMEPROFILEITEM\LINEROUTEITEM\STOPPOINT\ADDVAL1"
+            EXTIMPTRANSFERPENALTYFACTOR1 = "1"
+            EXTIMPTRANSFERPENALTYFACTOR2 = "1"
+            EXTIMPTRANSFERPENALTYATTR1 = "TIMEPROFILEITEM\LINEROUTEITEM\STOPPOINT\ADDVAL1"
+            EXTIMPTRANSFERPENALTYATTR2 = "TIMEPROFILEITEM\LINEROUTEITEM\STOPPOINT\ADDVAL1"
+            EXTIMPCALCINTERMEDIATESTOPPENALTY = "0"
+            EXTIMPINTERMEDIATESTOPPENALTY = "0h"
+            EXTTWTMAXTWT = "24h"
+            EXTTWTUSEEXTTWT = "0"
+            EXTTWTEXPONENT = "2"
+            EXTTWTCOEFF = "0"
+            EXTTWTDELTA = "5min"
+            EXTTWTUSECONSTTIMEFORPUTAUX = "0"
+            EXTTWTCONSTPUTAUXTIME = "5min"
+            EXTTWTUSEEXTTWTWITHSPECIALWALKTIMES = "0"
+            SHARINGTIMEWEIGHTATTR = ""
+            SHARINGTIMECOEFFISACTIVE = "0"
+            SHARINGTIMECOEFFLAMBDA = "1"
+            SHARINGTIMECOEFFVAL = "1"
+            SHARINGRENTALPROCESSTIMECOEFFISACTIVE = "0"
+            SHARINGRENTALPROCESSTIMECOEFFLAMBDA = "1"
+            SHARINGRENTALPROCESSTIMECOEFFVAL = "1"
+            SHARINGRETURNPROCESSTIMECOEFFISACTIVE = "0"
+            SHARINGRETURNPROCESSTIMECOEFFLAMBDA = "1"
+            SHARINGRETURNPROCESSTIMECOEFFVAL = "1"
+            DRTTIMECOEFFISACTIVE = "0"
+            DRTTIMECOEFFLAMBDA = "1"
+            DRTTIMECOEFFVAL = "1"
+            DRTWAITTIMECOEFFISACTIVE = "0"
+            DRTWAITTIMECOEFFLAMBDA = "1"
+            DRTWAITTIMECOEFFVAL = "1"
+          />          
+          <TIMETABLEBASEDCHOICEPARA
+            DSEGCODE = ""
+            CHOICEMODEL = "Kirchhoff"
+            USEINDEPENDENCE = "1"
+            INDEPMAXDELTA = "1h"
+            INDEPHIGHERQUALITYCOEFF = "0.3"
+            INDEPLOWERQUALITYCOEFF = "0.6"
+            QUALITYWEIGHT = "1"
+            KIRCHHOFFEXP = "4"
+            LOGITEXP = "0.25"
+            LOHSEEXP = "4"
+            BOXCOXEXP = "1"
+            BOXCOXPARA = "0.5"
+          />          
+          <TIMETABLEBASEDCONNECTIONEXPORTPARA
+            CONNEXPORTFILENAME = ""
+            CONNEXPORTMAXFILESIZE = "1000"
+            CONNEXPORTWITHVOL = "0"
+            CONNEXPORTONALLRELATIONS = "0"
+            CONNEXPORTWITHFAREPOINTS = "0"
+            CONNEXPORTFARESTYPE = "StorageFaresNone"
+            DSEGFORFAREEXPORT = ""
+            CONNEXPORTWITHUSERDEFINEDATTRIBUTES = "1"
+            CONNEXPORTWITHALLDSEGFARES = "1"
+          />          
+          <TIMETABLEBASEDITERATIONPARA
+            NUMSEARCHITERATIONS = "2"
+            NUMASSIGNEDDEMANDSLICESAFTERSEARCH = "1"
+            CONVERGENCEMAXITERATIONS = "5"
+            CONVERGENCEVOLUMEDIFFERENCEPARAA = "0.05"
+            CONVERGENCEVOLUMEDIFFERENCEPARAB = "5"
+            SMOOTHINGPARAA = "0.5"
+            SMOOTHINGMODEL = "VolumeMSA"
+            USECONVERGENCETRACE = "0"
+            CONVERGENCETRACEFILE = ""
+          />          
+          <TIMETABLEBASEDVEHICLEJOURNEYVOLDEPIMPEDANCEPARA
+            VOLDEPIMPEDANCEPARAA = "-4.9"
+            VOLDEPIMPEDANCEPARAB = "9.8"
+            VOLDEPIMPEDANCEPARAC = "2"
+            VOLDEPIMPEDANCEPARAL1 = "1"
+            VOLDEPIMPEDANCEPARAL2 = "2"
+            VOLDEPIMPEDANCEMODEL = "DB"
+            DSEGCODE = ""
+            MAXPASSENGERDENSITY = "4/m2"
+            VOLDEPIMPEDANCESITTINGPARAA = "0"
+            VOLDEPIMPEDANCESITTINGPARAB = "0.08"
+            VOLDEPIMPEDANCESTANDINGPARAA = "0.25"
+            VOLDEPIMPEDANCESTANDINGPARAB = "0.09"
+          />          
+          <TIMETABLEBASEDSHARINGVOLDEPIMPEDANCEPARA
+            DSEGCODE = ""
+            AVAILABLEVEHICLESATSTATIONIMPEDANCEPARAA = "60min"
+            AVAILABLEVEHICLESATSTATIONIMPEDANCEPARAB = "1.8"
+            AVAILABLEVEHICLESATSTATIONIMPEDANCEPARAC = ""
+            AVAILABLEPARKINGSPACESIMPEDANCEPARAA = "60min"
+            AVAILABLEPARKINGSPACESIMPEDANCEPARAB = "1.8"
+            AVAILABLEVEHICLESATZONEIMPEDANCEPARAA = "30min"
+            AVAILABLEVEHICLESATZONEIMPEDANCEPARAB = "1"
+            AVAILABLEVEHICLESATZONEIMPEDANCEPARAC = ""
+          />          
+          <TIMETABLEBASEDVEHICLEJOURNEYCAPACITYCONSTRAINTPARA            VEHJOURNEYITEMSEATCAPACITY = "SUM:VEHJOURNEYSECTIONS\VEHCOMB\SEATCAP"            VEHJOURNEYITEMTOTALCAPACITY = "SUM:VEHJOURNEYSECTIONS\VEHCOMB\SEATCAP"          />          
+          <TIMETABLEBASEDSHARINGPARA            UPDATESHARINGTRAVELTIMESBEFOREASSIGNMENT = "1"            IMPEDANCETIMEINTERVALDURATION = "1h">
+            <ATTRIBUTE              NAME = "SHARINGTRAVELTIMEPRTSYS"            />            
+            <ATTRIBUTE              NAME = "INITIALVOLUMECAPACITYRATIO"            />            
+          </TIMETABLEBASEDSHARINGPARA>
+          <TIMETABLEBASEDRISKOFDELAYANALYSISPARA
+            PROBABILITYONTIME = ""
+            DISTRIBUTIONPARALAMBDA = ""
+            MAXANALYZEDDELAY = "2h"
+            DELAYWITHOUTALTERNATIVECONNECTION = "24h"
+            SKIPCALCULATIONOFDELAYWITHPROBABILITY = "0.000001"
+            RELEVANTDELAY = "15min"
+          />          
+          <TIMETABLEBASEDDRTPARA
+            INITIALDETOURFACTOR = "2"
+            INITIALWAITTIME = "10min"
+            NODEAGGREGATIONAREAATTR = ""
+            FLEETSIZE = "100"
+            SEATCAPACITY = "4"
+            EXCLUSIVEUSAGE = "0"
+            MAXDETOURFACTOR = "1.5"
+            MAXDETOURTIME = "30min"
+            MINDETOURTIME = "10min"
+            PICKUPDROPOFFONLYACTIVENODES = "0"
+            MAXWAITTIME = "15min"
+            PREBOOKINGTIME = "5min"
+            RANDOMSEED = "1"
+            MINIMIZENUMBEROFVEHICLESFACTOR = "0.3"
+            HOLDINGAREANODEATTR = ""
+            USEHOLDINGAREASFORRELOCATION = "1"
+            MAXIDLETIMEBEFORERELOCATION = "15min"
+            USEHOLDINGAREASFORINITIALPOS = "1"
+            HOLDINGAREAINITIALPOSWEIGHTATTR = "1.0"
+            TOURPLANEXPORTFOLDER = ""
+            TRAVELTIMEPRTSYS = " "
+            CHARGINGAREANODEATTR = ""
+            MAXRANGE = "150km"
+            CHARGINGDURATIONUNTIL80PERCENT = "30min"
+            CHARGINGDURATIONFROM80TO100PERCENT = "30min"
+            UNCERTAINTRAVELTIMEMINIMPEDANCEFACTOR = "0.7"
+            UNCERTAINTRAVELTIMEMAXIMPEDANCEFACTOR = "1.3"
+            WRITEDRTSKIMSTOMAINZONEMATRICES = "0"
+            USEDRTSKIMMATRICESFORINITIALVALUES = "0"
+          />          
+          <TIMETABLEBASEDDRTIMPEDANCEPARA
+            DRTIMPEDANCEPARAA = "2"
+            DRTIMPEDANCEPARAB = "4"
+            DRTIMPEDANCEPARAC = "1"
+            DSEGCODE = ""
+          />          
+          <TIMETABLEBASEDFAILTOBOARDPARA
+            DELAYWITHOUTALTERNATIVECONNECTION = "24h"
+            SKIPCALCULATIONOFALTERNATIVEWITHVOLUME = "0.01"
+            MAXNUMMISSEDCONNECTINGJOURNEYS = "20"
+            BBSEARCHMAXADDRELIMP = "1"
+            BBSEARCHMAXADDABSIMP = "3"
+            BBSEARCHMAXADDRELJT = "1"
+            BBSEARCHMAXADDABSJT = "3min"
+            BBSEARCHMAXADDNT = "1"
+          />          
+        </TTBASEDASSIGNMENTPARAMETERS>
+      </PUTASSIGNMENTPARABASE>
+    </OPERATION>
+    <OPERATION
+      NO = "5"
+      CODE = ""
+      OPERATIONTYPE = "PrTSkimMatrixCalculation"
+      ACTIVE = "1"
+      COMMENT = "Calculate skims Bike"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:42"
+      ENDTIME = "2018-07-27 15:09:43"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <PRTSKIMMATRIXPARA
+        DSEG = "Bike"
+        FILENAME = ""
+        VISEMMODE = "4"
+        CONFIRMOVERWRITE = "1"
+        USEVISEMMODE = "1"
+        SEPARATOR = "Blank"
+        FORMAT = "V"
+        ONLYRELATIONSWITHDEMAND = "0"
+        SUMUPLINKS = "1"
+        SUMUPTURNS = "1"
+        SUMUPORIGCONNS = "1"
+        SUMUPDESTCONNS = "1"
+        USEEXISTINGPATHS = "1"
+        SEARCHCRITERION = "Impedance"
+        WEIGHTING = "Route Vol Avg"
+        SELECTODRELATIONTYPE = "All">
+        <SINGLESKIMMATRIXPARA
+          NAME = "T0"
+          CALCULATE = "1"
+          SAVETOFILE = "0"
+          OPEN = "0"
+        />        
+      </PRTSKIMMATRIXPARA>
+    </OPERATION>
+    <OPERATION
+      NO = "6"
+      CODE = ""
+      OPERATIONTYPE = "PrTSkimMatrixCalculation"
+      ACTIVE = "1"
+      COMMENT = "Calculate skims Car"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:43"
+      ENDTIME = "2018-07-27 15:09:43"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <PRTSKIMMATRIXPARA
+        DSEG = "C"
+        FILENAME = ""
+        VISEMMODE = "4"
+        CONFIRMOVERWRITE = "1"
+        USEVISEMMODE = "1"
+        SEPARATOR = "Blank"
+        FORMAT = "V"
+        ONLYRELATIONSWITHDEMAND = "0"
+        SUMUPLINKS = "1"
+        SUMUPTURNS = "1"
+        SUMUPORIGCONNS = "0"
+        SUMUPDESTCONNS = "0"
+        USEEXISTINGPATHS = "1"
+        SEARCHCRITERION = "Impedance"
+        WEIGHTING = "Route Vol Avg"
+        SELECTODRELATIONTYPE = "All">
+        <SINGLESKIMMATRIXPARA
+          NAME = "TCUR"
+          CALCULATE = "1"
+          SAVETOFILE = "0"
+          OPEN = "0"
+        />        
+        <SINGLESKIMMATRIXPARA
+          NAME = "TRIPDIST"
+          CALCULATE = "1"
+          SAVETOFILE = "0"
+          OPEN = "0"
+        />        
+      </PRTSKIMMATRIXPARA>
+    </OPERATION>
+    <OPERATION
+      NO = "7"
+      CODE = ""
+      OPERATIONTYPE = "CombinationOfMatrices"
+      ACTIVE = "1"
+      COMMENT = "Initialize TTC weighted wih TTC"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:43"
+      ENDTIME = "2018-07-27 15:09:43"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <MATRIXFORMULAPARA        FORMULA = "Matrix([CODE] = &quot;TTC weighted&quot; &amp; [MATRIXTYPE]=4) &#xA;:= Matrix ([DSEGCODE]=&quot;C&quot; &amp; [CODE]=&quot;TTC&quot; &amp; [MATRIXTYPE]=4)&#xA;"      />      
+    </OPERATION>
+    <OPERATION
+      NO = "8"
+      CODE = ""
+      OPERATIONTYPE = "Group"
+      ACTIVE = "1"
+      COMMENT = "Loop Car"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:43"
+      ENDTIME = "2018-07-27 15:09:43"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <GROUPPARA        ISEXPANDED = "1"      />      
+    </OPERATION>
+    <OPERATION
+      NO = "9"
+      CODE = ""
+      OPERATIONTYPE = "CombinationOfMatrices"
+      ACTIVE = "1"
+      COMMENT = "Calculate utility for trip distribution"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:56"
+      ENDTIME = "2018-07-27 15:09:56"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <MATRIXFORMULAPARA        FORMULA = "Matrix([CODE]=&quot;TripDistImpedance&quot; &amp; [MATRIXTYPE]=4) := Matrix ([CODE]=&quot;TTC weighted&quot;)&#xA;"      />      
+    </OPERATION>
+    <OPERATION
+      NO = "10"
+      CODE = ""
+      OPERATIONTYPE = "TripDistribution"
+      ACTIVE = "1"
+      COMMENT = "Trip distribution all demand strata"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:56"
+      ENDTIME = "2018-07-27 15:09:56"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = "Summe Matrix 13  nach der Verteilung aller Nachfrageschichten: 38844.524&#xA;Summe Matrix 42  nach der Verteilung aller Nachfrageschichten: 1461.600&#xA;Summe Matrix 14  nach der Verteilung aller Nachfrageschichten: 80077.912&#xA;Summe Matrix 15  nach der Verteilung aller Nachfrageschichten: 21339.638&#xA;Summe Matrix 16  nach der Verteilung aller Nachfrageschichten: 27255.800&#xA;Summe Matrix 17  nach der Verteilung aller Nachfrageschichten: 17153.237"
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <TRIPDISTRIBUTIONPARA
+        RESETMATRICES = "1"
+        ACTIVEODPAIRSONLY = "0"
+        EXCLUDEODPAIRSOFPASSIVEZONES = "0"
+        USEESTIMATEDPARAMETERS = "0"
+        DSTRATSET = "HS,HUc,HWc,HWnC,OO,WS">
+        <TRIPDISTRIBUTIONDSTRATPARA
+          DEMANDSTRATUMCODE = "HS"
+          UTILITYFUNCTION = "Matrix([CODE]=&quot;TripDistImpedance&quot; &amp; [MATRIXTYPE]=4)"
+          DISTRIBUTIONMATRIX = "Matrix ([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <GRAVITATIONPARAMETERS
+            FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+            PARA_A = "1"
+            PARA_B = "1"
+            PARA_C = "-0.3"
+            DISTRIBUTIONDIRECTION = "DISTRIBUTIONDIRECTION_PRODUCTION"
+            DOUBLYCONSTRAINED = "0"
+            MATRIXBALANCING = "MATRIXBALANCING_PRODUCTIONTOTALS"
+            NUMITERATIONS = "10"
+            QUALITYFACTOR = "3"
+          />          
+        </TRIPDISTRIBUTIONDSTRATPARA>
+        <TRIPDISTRIBUTIONDSTRATPARA
+          DEMANDSTRATUMCODE = "HUc"
+          UTILITYFUNCTION = "Matrix([CODE]=&quot;TripDistImpedance&quot; &amp; [MATRIXTYPE]=4)"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <GRAVITATIONPARAMETERS
+            FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+            PARA_A = "1"
+            PARA_B = "1"
+            PARA_C = "-0.1"
+            DISTRIBUTIONDIRECTION = "DISTRIBUTIONDIRECTION_PRODUCTION"
+            DOUBLYCONSTRAINED = "0"
+            MATRIXBALANCING = "MATRIXBALANCING_PRODUCTIONTOTALS"
+            NUMITERATIONS = "10"
+            QUALITYFACTOR = "3"
+          />          
+        </TRIPDISTRIBUTIONDSTRATPARA>
+        <TRIPDISTRIBUTIONDSTRATPARA
+          DEMANDSTRATUMCODE = "HWc"
+          UTILITYFUNCTION = "Matrix([CODE]=&quot;TripDistImpedance&quot; &amp; [MATRIXTYPE]=4)"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <GRAVITATIONPARAMETERS
+            FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+            PARA_A = "1"
+            PARA_B = "1"
+            PARA_C = "-0.05"
+            DISTRIBUTIONDIRECTION = "DISTRIBUTIONDIRECTION_PRODUCTION"
+            DOUBLYCONSTRAINED = "1"
+            MATRIXBALANCING = "MATRIXBALANCING_PRODUCTIONTOTALS"
+            NUMITERATIONS = "10"
+            QUALITYFACTOR = "3"
+          />          
+        </TRIPDISTRIBUTIONDSTRATPARA>
+        <TRIPDISTRIBUTIONDSTRATPARA
+          DEMANDSTRATUMCODE = "HWnC"
+          UTILITYFUNCTION = "Matrix([CODE]=&quot;TripDistImpedance&quot; &amp; [MATRIXTYPE]=4)"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <GRAVITATIONPARAMETERS
+            FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+            PARA_A = "1"
+            PARA_B = "1"
+            PARA_C = "-0.05"
+            DISTRIBUTIONDIRECTION = "DISTRIBUTIONDIRECTION_PRODUCTION"
+            DOUBLYCONSTRAINED = "1"
+            MATRIXBALANCING = "MATRIXBALANCING_PRODUCTIONTOTALS"
+            NUMITERATIONS = "10"
+            QUALITYFACTOR = "3"
+          />          
+        </TRIPDISTRIBUTIONDSTRATPARA>
+        <TRIPDISTRIBUTIONDSTRATPARA
+          DEMANDSTRATUMCODE = "OO"
+          UTILITYFUNCTION = "Matrix([CODE]=&quot;TripDistImpedance&quot; &amp; [MATRIXTYPE]=4)"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <GRAVITATIONPARAMETERS
+            FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+            PARA_A = "1"
+            PARA_B = "1"
+            PARA_C = "-0.2"
+            DISTRIBUTIONDIRECTION = "DISTRIBUTIONDIRECTION_PRODUCTION"
+            DOUBLYCONSTRAINED = "0"
+            MATRIXBALANCING = "MATRIXBALANCING_PRODUCTIONTOTALS"
+            NUMITERATIONS = "10"
+            QUALITYFACTOR = "3"
+          />          
+        </TRIPDISTRIBUTIONDSTRATPARA>
+        <TRIPDISTRIBUTIONDSTRATPARA
+          DEMANDSTRATUMCODE = "WS"
+          UTILITYFUNCTION = "Matrix([CODE]=&quot;TripDistImpedance&quot; &amp; [MATRIXTYPE]=4)"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <GRAVITATIONPARAMETERS
+            FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+            PARA_A = "1"
+            PARA_B = "1"
+            PARA_C = "-0.2"
+            DISTRIBUTIONDIRECTION = "DISTRIBUTIONDIRECTION_PRODUCTION"
+            DOUBLYCONSTRAINED = "0"
+            MATRIXBALANCING = "MATRIXBALANCING_PRODUCTIONTOTALS"
+            NUMITERATIONS = "10"
+            QUALITYFACTOR = "3"
+          />          
+        </TRIPDISTRIBUTIONDSTRATPARA>
+      </TRIPDISTRIBUTIONPARA>
+    </OPERATION>
+    <OPERATION
+      NO = "11"
+      CODE = ""
+      OPERATIONTYPE = "ModeChoice"
+      ACTIVE = "1"
+      COMMENT = "Mode choice all demand strata"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:56"
+      ENDTIME = "2018-07-27 15:09:56"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = "Moduswahl für 6 Nachfrageschichten und 3 Modi erfolgreich gerechnet. Globaler Modal Split:  Bike: 11.68% C: 70.35% PT: 17.97%"
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <MODECHOICEPARA        RESETMATRICES = "1"        DSTRATSET = "HS,HUc,HWc,HWnC,OO,WS">
+        <MODECHOICEDSTRATPARA
+          DEMANDSTRATUMCODE = "HS"
+          FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+          PARA_A = "1"
+          PARA_B = "1"
+          PARA_C = "1"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HS"
+            MODECODE = "Bike"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TT0&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;Bike&quot;) * CONTEXT[DEMANDSTRATUM\BIKE_TT0COEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\BIKE_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HS"
+            MODECODE = "C"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TTC&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;C&quot;) * CONTEXT[DEMANDSTRATUM\C_TTCCOEFF]&#xA;  + FROM[ACCESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]&#xA;  + TO[EGRESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\C_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HS"
+            MODECODE = "PT"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;WKT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;   + Matrix([CODE] = &quot;ACT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;   + Matrix([CODE] = &quot;EGT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;  + Matrix([CODE] = &quot;OWTA&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]&#xA;  + Matrix([CODE] = &quot;TWT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]&#xA;  + Matrix([CODE] = &quot;IVT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_IVTCOEFF]&#xA;  + Matrix([CODE] = &quot;NTR&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_NTRCOEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\PT_CONST]"
+          />          
+        </MODECHOICEDSTRATPARA>
+        <MODECHOICEDSTRATPARA
+          DEMANDSTRATUMCODE = "HUc"
+          FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+          PARA_A = "1"
+          PARA_B = "1"
+          PARA_C = "1"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HUc"
+            MODECODE = "Bike"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TT0&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;Bike&quot;) * CONTEXT[DEMANDSTRATUM\BIKE_TT0COEFF]   + CONTEXT[DEMANDSTRATUM\BIKE_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HUc"
+            MODECODE = "C"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TTC&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;C&quot;) * CONTEXT[DEMANDSTRATUM\C_TTCCOEFF]   + FROM[ACCESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]   + TO[EGRESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]   + CONTEXT[DEMANDSTRATUM\C_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HUc"
+            MODECODE = "PT"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;WKT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]    + Matrix([CODE] = &quot;ACT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]    + Matrix([CODE] = &quot;EGT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]   + Matrix([CODE] = &quot;OWTA&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]   + Matrix([CODE] = &quot;TWT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]   + Matrix([CODE] = &quot;IVT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_IVTCOEFF]   + Matrix([CODE] = &quot;NTR&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_NTRCOEFF]   + CONTEXT[DEMANDSTRATUM\PT_CONST]"
+          />          
+        </MODECHOICEDSTRATPARA>
+        <MODECHOICEDSTRATPARA
+          DEMANDSTRATUMCODE = "HWc"
+          FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+          PARA_A = "1"
+          PARA_B = "1"
+          PARA_C = "1"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HWc"
+            MODECODE = "Bike"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TT0&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;Bike&quot;) * CONTEXT[DEMANDSTRATUM\BIKE_TT0COEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\BIKE_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HWc"
+            MODECODE = "C"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TTC&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;C&quot;) * CONTEXT[DEMANDSTRATUM\C_TTCCOEFF]&#xA;  + FROM[ACCESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]&#xA;  + TO[EGRESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\C_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HWc"
+            MODECODE = "PT"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;WKT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;   + Matrix([CODE] = &quot;ACT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;   + Matrix([CODE] = &quot;EGT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;  + Matrix([CODE] = &quot;OWTA&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]&#xA;  + Matrix([CODE] = &quot;TWT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]&#xA;  + Matrix([CODE] = &quot;IVT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_IVTCOEFF]&#xA;  + Matrix([CODE] = &quot;NTR&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_NTRCOEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\PT_CONST]"
+          />          
+        </MODECHOICEDSTRATPARA>
+        <MODECHOICEDSTRATPARA
+          DEMANDSTRATUMCODE = "HWnC"
+          FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+          PARA_A = "1"
+          PARA_B = "1"
+          PARA_C = "1"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HWnC"
+            MODECODE = "Bike"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TT0&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;Bike&quot;) * CONTEXT[DEMANDSTRATUM\BIKE_TT0COEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\BIKE_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HWnC"
+            MODECODE = "C"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TTC&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;C&quot;) * CONTEXT[DEMANDSTRATUM\C_TTCCOEFF]&#xA;  + FROM[ACCESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]&#xA;  + TO[EGRESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\C_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "HWnC"
+            MODECODE = "PT"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;WKT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;   + Matrix([CODE] = &quot;ACT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;   + Matrix([CODE] = &quot;EGT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;  + Matrix([CODE] = &quot;OWTA&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]&#xA;  + Matrix([CODE] = &quot;TWT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]&#xA;  + Matrix([CODE] = &quot;IVT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_IVTCOEFF]&#xA;  + Matrix([CODE] = &quot;NTR&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_NTRCOEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\PT_CONST]"
+          />          
+        </MODECHOICEDSTRATPARA>
+        <MODECHOICEDSTRATPARA
+          DEMANDSTRATUMCODE = "OO"
+          FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+          PARA_A = "1"
+          PARA_B = "1"
+          PARA_C = "1"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "OO"
+            MODECODE = "Bike"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TT0&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;Bike&quot;) * CONTEXT[DEMANDSTRATUM\BIKE_TT0COEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\BIKE_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "OO"
+            MODECODE = "C"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TTC&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;C&quot;) * CONTEXT[DEMANDSTRATUM\C_TTCCOEFF]&#xA;  + FROM[ACCESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]&#xA;  + TO[EGRESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\C_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "OO"
+            MODECODE = "PT"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;WKT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;   + Matrix([CODE] = &quot;ACT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;   + Matrix([CODE] = &quot;EGT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;  + Matrix([CODE] = &quot;OWTA&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]&#xA;  + Matrix([CODE] = &quot;TWT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]&#xA;  + Matrix([CODE] = &quot;IVT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_IVTCOEFF]&#xA;  + Matrix([CODE] = &quot;NTR&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_NTRCOEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\PT_CONST]"
+          />          
+        </MODECHOICEDSTRATPARA>
+        <MODECHOICEDSTRATPARA
+          DEMANDSTRATUMCODE = "WS"
+          FUNCTIONTYPE = "UTILITYFUNCTIONTYPE_LOGIT"
+          PARA_A = "1"
+          PARA_B = "1"
+          PARA_C = "1"
+          DISTRIBUTIONMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = &quot;&quot;)">
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "WS"
+            MODECODE = "Bike"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TT0&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;Bike&quot;) * CONTEXT[DEMANDSTRATUM\BIKE_TT0COEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\BIKE_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "WS"
+            MODECODE = "C"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;TTC&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;C&quot;) * CONTEXT[DEMANDSTRATUM\C_TTCCOEFF]&#xA;  + FROM[ACCESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]&#xA;  + TO[EGRESSTIMECAR]  * CONTEXT[DEMANDSTRATUM\C_ACCEGRCOEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\C_CONST]"
+          />          
+          <MODECHOICEDSTRATMODEPARA
+            DEMANDSTRATUMCODE = "WS"
+            MODECODE = "PT"
+            MODECHOICEMATRIX = "Matrix([DModelCode] = CONTEXT[DModelCode] &#xA; &amp; [DStratCode] = CONTEXT[DStratCode] &#xA; &amp; [ModeCode] = CONTEXT[ModeCode])"
+            UTILITYFUNCTION = "Matrix([CODE] = &quot;WKT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;   + Matrix([CODE] = &quot;ACT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;   + Matrix([CODE] = &quot;EGT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WALKCOEFF]&#xA;  + Matrix([CODE] = &quot;OWTA&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]&#xA;  + Matrix([CODE] = &quot;TWT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE] = &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_WAITCOEFF]&#xA;  + Matrix([CODE] = &quot;IVT&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_IVTCOEFF]&#xA;  + Matrix([CODE] = &quot;NTR&quot; &amp; [MATRIXTYPE] = 4 &amp; [DSEGCODE]= &quot;PT&quot;) * CONTEXT[DEMANDSTRATUM\PT_NTRCOEFF]&#xA;  + CONTEXT[DEMANDSTRATUM\PT_CONST]"
+          />          
+        </MODECHOICEDSTRATPARA>
+      </MODECHOICEPARA>
+    </OPERATION>
+    <OPERATION
+      NO = "12"
+      CODE = ""
+      OPERATIONTYPE = "CombinationOfMatrices"
+      ACTIVE = "1"
+      COMMENT = "Sum up demand all home-based trips Car, Bike, PT"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:56"
+      ENDTIME = "2018-07-27 15:09:56"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <MATRIXFORMULAPARA        FORMULA = "ForEach(MODE M)&#xA;  Matrix([CODE] = &quot;TotalHomebased&quot; &amp; [MATRIXTYPE] = 3 &amp; [MODECODE] = M[CODE])&#xA;    :=  SUM(MatrixList([DMODELCODE] = &quot;M01&quot; &amp; [MODECODE] = M[CODE] &amp; [MATRIXTYPE] = 3 &amp; [DEMANDSTRATUM\ISHOMEBASED] = 1))"      />      
+    </OPERATION>
+    <OPERATION
+      NO = "13"
+      CODE = ""
+      OPERATIONTYPE = "CombinationOfMatrices"
+      ACTIVE = "1"
+      COMMENT = "Sum up demand all non home-based trips Car, Bike, PT"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:56"
+      ENDTIME = "2018-07-27 15:09:56"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <MATRIXFORMULAPARA        FORMULA = "ForEach (MODE M)&#xA;  Matrix([CODE] = &quot;TotalNonHomebased&quot; &amp; [MATRIXTYPE] = 3 &amp; [MODECODE] = M[CODE]) &#xA;    :=  SUM(MatrixList([DMODELCODE] = &quot;M01&quot; &amp; [MODECODE] = M[CODE] &amp; [MATRIXTYPE] = 3 &amp; [DEMANDSTRATUM\ISHOMEBASED] = 0))"      />      
+    </OPERATION>
+    <OPERATION
+      NO = "14"
+      CODE = ""
+      OPERATIONTYPE = "CombinationOfMatrices"
+      ACTIVE = "1"
+      COMMENT = "Assignment Matrix Car: Home-based trips in both directions plus non home-based * Occupancy rate "
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:57"
+      ENDTIME = "2018-07-27 15:09:57"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <MATRIXFORMULAPARA        FORMULA = "Matrix([CODE] = &quot;C&quot; &amp; [NAME] = &quot;Car&quot; &amp; [DSEGCODE]=&quot;C&quot; &amp; [MATRIXTYPE] = 3)&#xA;:=  Matrix ([CODE] = &quot;TotalHomebased&quot; &amp; [MODECODE] =  &quot;C&quot;) / CONTEXT[DEMANDSEGMENT\MODE\OCCRATE]&#xA;+ Transpose(Matrix ([CODE] = &quot;TotalHomebased&quot; &amp; [MODECODE] =  &quot;C&quot;))  / CONTEXT[DEMANDSEGMENT\MODE\OCCRATE]&#xA;+ Matrix ([CODE] = &quot;TotalNonHomebased&quot; &amp; [MODECODE] =  &quot;C&quot;) / CONTEXT[DEMANDSEGMENT\MODE\OCCRATE]&#xA;"      />      
+    </OPERATION>
+    <OPERATION
+      NO = "15"
+      CODE = ""
+      OPERATIONTYPE = "PrTAssignment"
+      ACTIVE = "1"
+      COMMENT = "Assignment Car"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:57"
+      ENDTIME = "2018-07-27 15:09:58"
+      DURATION = "1s"
+      MESSAGES = ""
+      RESULTMESSAGE = "Die Umlegung konvergierte nach 10 von max. 100 Iterationen mit einem GAP von 4.70709865e-06."
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <PRTASSIGNMENTPARA        PRTASSIGNMENTVARIANT = "LUCE"        DSEGSET = "C">
+        <LUCEPARA
+          MAXITERATIONS = "100"
+          USECURRENTSOLUTION = "0"
+          MESHPROPORTIONALITYOPTIMIZATIONMODE = "DONOTOPTIMIZE"
+          NUMPARALLELTASKS = "1"
+          USEEXTENDEDSTABILITYCRITERIA = "0">
+          <EXTENDEDSTABILITYCRITERIAPARA
+            MAXGAP = "0.00001"
+            NUMCHECKEDSUBSEQUENTITERATIONS = "4"
+            IGNOREVOLUMESMALLERTHAN = "1"
+            MAXRELDIFFLINKVOL = "0.01"
+            FRACTIONMAXRELDIFFLINKVOL = "0.98"
+            MAXRELDIFFTURNVOL = "0.01"
+            FRACTIONMAXRELDIFFTURNVOL = "0.98"
+            MAXRELDIFFLINKIMP = "0.01"
+            FRACTIONMAXRELDIFFLINKIMP = "0.98"
+            MAXRELDIFFTURNIMP = "0.01"
+            FRACTIONMAXRELDIFFTURNIMP = "0.98"
+            ONLYACTIVENETOBJECTS = "0"
+          />          
+        </LUCEPARA>
+      </PRTASSIGNMENTPARA>
+    </OPERATION>
+    <OPERATION
+      NO = "16"
+      CODE = ""
+      OPERATIONTYPE = "PrTSkimMatrixCalculation"
+      ACTIVE = "1"
+      COMMENT = "Calculate skims Car"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:58"
+      ENDTIME = "2018-07-27 15:09:58"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <PRTSKIMMATRIXPARA
+        DSEG = "C"
+        FILENAME = ""
+        VISEMMODE = "4"
+        CONFIRMOVERWRITE = "1"
+        USEVISEMMODE = "1"
+        SEPARATOR = "Blank"
+        FORMAT = "V"
+        ONLYRELATIONSWITHDEMAND = "0"
+        SUMUPLINKS = "1"
+        SUMUPTURNS = "1"
+        SUMUPORIGCONNS = "0"
+        SUMUPDESTCONNS = "0"
+        USEEXISTINGPATHS = "1"
+        SEARCHCRITERION = "Impedance"
+        WEIGHTING = "Route Vol Avg"
+        SELECTODRELATIONTYPE = "All">
+        <SINGLESKIMMATRIXPARA
+          NAME = "TCUR"
+          CALCULATE = "1"
+          SAVETOFILE = "0"
+          OPEN = "0"
+        />        
+        <SINGLESKIMMATRIXPARA
+          NAME = "TRIPDIST"
+          CALCULATE = "1"
+          SAVETOFILE = "0"
+          OPEN = "0"
+        />        
+      </PRTSKIMMATRIXPARA>
+    </OPERATION>
+    <OPERATION
+      NO = "17"
+      CODE = ""
+      OPERATIONTYPE = "CombinationOfMatrices"
+      ACTIVE = "1"
+      COMMENT = "Exponential Smoothing of TTC"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:58"
+      ENDTIME = "2018-07-27 15:09:58"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <MATRIXFORMULAPARA        FORMULA = "Matrix([CODE] = &quot;TTC weighted&quot; &amp; [MATRIXTYPE]=4)&#xA; := Matrix([CODE] = &quot;TTC&quot; &amp; [MATRIXTYPE]=4 &amp; [DSEGCODE]=&quot;C&quot;) * 0.75&#xA;+ Matrix([CODE] = &quot;TTC weighted&quot; &amp; [MATRIXTYPE]=4) * 0.25&#xA;"      />      
+    </OPERATION>
+    <OPERATION
+      NO = "18"
+      CODE = ""
+      OPERATIONTYPE = "Goto"
+      ACTIVE = "1"
+      COMMENT = "Iteration loop"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:58"
+      ENDTIME = "2018-07-27 15:09:58"
+      DURATION = "0min"
+      MESSAGES = "Bedingter Rücksprung: Konvergenzkriterium nicht erfüllt  Attribut VOLVEHPRT(AP), max Differenz 25958.95328843 auf Strecke-Nr 5115, Summe der Abweichungen: 5018355.40743835&#xA;&#xA;Bedingter Rücksprung: Keine Konvergenz eingetreten - Start Iteration 1 von 5&#xA;&#xA;Bedingter Rücksprung: Konvergenzkriterium nicht erfüllt  Attribut VOLVEHPRT(AP), max Differenz 2020.99047280 auf Strecke-Nr 5115, Summe der Abweichungen: 214726.92215146&#xA;&#xA;Bedingter Rücksprung: Keine Konvergenz eingetreten - Start Iteration 2 von 5&#xA;&#xA;Bedingter Rücksprung: Konvergenzkriterium nicht erfüllt  Attribut VOLVEHPRT(AP), max Differenz 236.35526277 auf Strecke-Nr 19, Summe der Abweichungen: 32308.33880704&#xA;&#xA;Bedingter Rücksprung: Keine Konvergenz eingetreten - Start Iteration 3 von 5&#xA;&#xA;Bedingter Rücksprung: Konvergenzkriterium nicht erfüllt  Attribut VOLVEHPRT(AP), max Differenz 180.02176052 auf Strecke-Nr 19, Summe der Abweichungen: 21743.99620584&#xA;&#xA;Bedingter Rücksprung: Keine Konvergenz eingetreten - Start Iteration 4 von 5&#xA;&#xA;Bedingter Rücksprung: Konvergenzkriterium nicht erfüllt  Attribut VOLVEHPRT(AP), max Differenz 66.42669142 auf Strecke-Nr 3877, Summe der Abweichungen: 5671.50939317&#xA;&#xA;Bedingter Rücksprung: Keine Konvergenz eingetreten - Start Iteration 5 von 5&#xA;&#xA;Bedingter Rücksprung: Konvergenzkriterium nicht erfüllt  Attribut VOLVEHPRT(AP), max Differenz 34.01280605 auf Strecke-Nr 156, Summe der Abweichungen: 1520.20806267&#xA;&#xA;Bedingter Rücksprung: Keine Konvergenz eingetreten - Maximale Anzahl Iterationen (5) erreicht - Kein Rücksprung&#xA;&#xA;"
+      RESULTMESSAGE = "Iteration 5: Maximale Anzahl Iterationen erreicht, keine Konvergenz. Kein Rücksprung - Iteration 4: Rücksprung zu Verfahren 9 - Iteration 3: Rücksprung zu Verfahren 9 - Iteration 2: Rücksprung zu Verfahren 9 - Iteration 1: Rücksprung zu Verfahren 9 - Iteration 0: Rücksprung zu Verfahren 9"
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "12"
+      OPERATIONVARIABLECOUNT = "">
+      <JUMPBACKPARA
+        CONVERGENCECRITERIONTYPE = "DIFFERENCE"
+        MAXCOUNTER = "5"
+        MINCOUNTER = "0"
+        JUMPTO = "9"
+        A = "0.01"
+        B = "5"
+        C = "10"
+        DIFFERENCEATTID = "VOLVEHPRT(AP)"
+        DIFFERENCEMATRIX = ""
+        DIFFERENCENETOBJTYPE = "ATTR"
+        NETATTID = ""
+        THRESHOLDVALUE = "1"
+      />      
+    </OPERATION>
+    <OPERATION
+      NO = "19"
+      CODE = ""
+      OPERATIONTYPE = "Group"
+      ACTIVE = "1"
+      COMMENT = "PT Assignment"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:58"
+      ENDTIME = "2018-07-27 15:09:58"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <GROUPPARA        ISEXPANDED = "1"      />      
+    </OPERATION>
+    <OPERATION
+      NO = "20"
+      CODE = ""
+      OPERATIONTYPE = "CombinationOfMatrices"
+      ACTIVE = "1"
+      COMMENT = "Assignment matrices PT, Biike: Home-based trips in both directions plus non home-based"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:58"
+      ENDTIME = "2018-07-27 15:09:58"
+      DURATION = "0min"
+      MESSAGES = ""
+      RESULTMESSAGE = ""
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "0"
+      OPERATIONVARIABLECOUNT = "">
+      <MATRIXFORMULAPARA        FORMULA = "ForEach (DEMANDSEGMENT D , D[CODE] in {&quot;PT&quot;, &quot;Bike&quot;})&#xA;Matrix([CODE] = D[CODE] &amp; [NAME] = D[NAME] &amp; [DSEGCODE]=D[CODE] &amp; [MATRIXTYPE] = 3)&#xA;    :=  Matrix ([CODE] = &quot;TotalHomebased&quot; &amp; [MODECODE] =D[CODE]) &#xA;+ Transpose(Matrix ([CODE] = &quot;TotalHomebased&quot; &amp; [MODECODE] =  D[CODE]))  &#xA;+ Matrix ([CODE] = &quot;TotalNonHomebased&quot; &amp; [MODECODE] =  D[CODE]) "      />      
+    </OPERATION>
+    <OPERATION
+      NO = "21"
+      CODE = ""
+      OPERATIONTYPE = "PuTAssignment"
+      ACTIVE = "1"
+      COMMENT = "Assignment PT"
+      EXECUTED = "1"
+      STARTTIME = "2018-07-27 15:09:59"
+      ENDTIME = "2018-07-27 15:10:01"
+      DURATION = "3s"
+      MESSAGES = "Es wurden Strecken gefunden, für die keine Geschwindigkeit definiert ist. Stattdessen wurde eine Standard-Geschwindigkeit von 50 km/h angenommen.&#xA;Für genauere Informationen bitte die Netz prüfen Funktion &quot;Strecken mit ÖV-Fahrzeit 0&quot; nutzen.&#xA;&#xA;"
+      RESULTMESSAGE = "Die Umlegung wurde erfolgreich beendet. Es wurden 81 Quellbezirke umgelegt."
+      SUCCESS = "1"
+      COMPUTENODES = ""
+      WARNINGCOUNT = "0"
+      ERRORCOUNT = "0"
+      INFORMATIONCOUNT = "1"
+      OPERATIONVARIABLECOUNT = "">
+      <PUTASSIGNMENTPARABASE        PUTASSIGNMENTVARIANT = "Timetable-based"        DSEGSET = "PT">
+        <TTBASEDASSIGNMENTPARAMETERS>
+          <TIMETABLEBASEDBASEPARA
+            CALCULATEASSIGNMENT = "1"
+            CALCULATESKIMMATRICES = "0"
+            ANALYZERISKOFDELAY = "0"
+            USEFAILTOBOARD = "0"
+            MPAISACTIVE = "0"
+            SAVEDETAILLEDTRACEFILE = "0"
+            CONNEXPORT = "0"
+            FROMORIGZONENO = ""
+            TOORIGZONENO = ""
+            SELECTODRELATIONTYPE = "All"
+            TIMEINTERVALSTARTTIME = "00:00:00"
+            TIMEINTERVALSTARTDAYINDEX = "1"
+            TIMEINTERVALENDTIME = "24:00:00"
+            TIMEINTERVALENDDAYINDEX = "1"
+            POSTASSIGNPERIOD = "24h"
+            PREASSIGNPERIOD = "0h"
+            CONNECTIONSOURCETYPE = "ConnCalculated"
+            CONNECTIONSFROMDSEG = ""
+            CONNIMPORTFILENAME = ""
+            USEMAXINTERVALSIZE = "0"
+            MAXINTERVALSIZE = "24h"
+            IMPORTFARES = "0"
+            USECAPACITYCONSTRAINTS = "0"
+            USEDRT = "0"
+            CALCULATESERVICEFREQUENCY = "1"
+          />          
+          <TIMETABLEBASEDSEARCHPARA
+            USEFILTER = "0"
+            MAXNUMTRANSFERS = "5"
+            DIJKSTRASEARCHUSEALLDEPS = "1"
+            DIJKSTRASEARCHMAXNUMDEPS = "1440"
+            DIJKSTRASEARCHBACKWARDCORRECTION = "1"
+            DIJKSTRASEARCHMULTISEARCH = "0"
+            DIJKSTRASEARCHIMPJTFACTOR = "1"
+            DIJKSTRASEARCHIMPNTFACTOR = "10"
+            USEBRANCHANDBOUND = "1"
+            BBSEARCHIMPINVEHTIMEFACTOR = "1"
+            BBSEARCHIMPINVEHTIMEWEIGHTATTR = "1.0"
+            BBSEARCHIMPPUTAUXTIMEFACTOR = "1"
+            BBSEARCHIMPPUTAUXTIMEWEIGHTATTR = "1.0"
+            BBSEARCHIMPACCESSTIMEFACTOR = "1"
+            BBSEARCHIMPEGRESSTIMEFACTOR = "1"
+            BBSEARCHIMPWALKTIMEFACTOR = "1"
+            BBSEARCHIMPTRANSFERWAITTIMEFACTOR = "1"
+            BBSEARCHIMPNUMTRANSFERSFACTOR = "10min"
+            BBSEARCHIMPTSYSFACTOR = "0"
+            BBSEARCHWALKIMPDIST = "0"
+            BBSEARCHWALKIMPFIX = "0"
+            BBSEARCHWALKUSEIMPFIXFOREACHLEG = "0"
+            BBSEARCHIMPJOURNEYFACTOR = "0"
+            BBSEARCHJOURNEYBOARDPENALTYATTR = "VEHJOURNEY\ADDVAL1"
+            BBSEARCHJOURNEYRIDEDISCOMFORTAGGREGATETYPE = "SUMMINMAXAVGWHG_AVG"
+            BBSEARCHJOURNEYRIDEDISCOMFORTATTR = "VEHJOURNEY\ADDVAL1"
+            BBSEARCHJOURNEYRIDEDISCOMFORTWEIGHTINGATTR = "TIMEPROFILEITEM\POSTRUNTIME"
+            BBSEARCHVOLDEPIMPDSEG = ""
+            BBSEARCHMAXADDRELIMP = "1.5"
+            BBSEARCHMAXADDABSIMP = "10"
+            BBSEARCHMAXADDRELJT = "1.5"
+            BBSEARCHMAXADDABSJT = "10min"
+            BBSEARCHMAXADDNT = "2"
+            BBSEARCHDOMSEARCHIMPFACTOR = "1"
+            BBSEARCHDOMSEARCHIMPDELTA = "0"
+            BBSEARCHDEACTIVATEDOMINANCEOFDIRECTCONNECTIONS = "0"
+            BBSEARCHALLOWDOMINANCEFOREQUIVALENTCONNECTIONS = "1"
+            BBSEARCHPRIOFOREQUIVALENTCONNECTIONSSTOPAREAATTR = ""
+            BBSEARCHPRIOFOREQUIVALENTCONNECTIONSPLANNEDCONNECTINGJOURNEYATTR = ""
+            BBSEARCHUSELASTSTOPFOREQUIVALENTCONNECTIONS = "0"
+            BBSEARCHUSEADDITIONALWAITTIMEINSEARCHIMPFORDOMINANCE = "0"
+            BBSEARCHIMPSHARINGTIMEFACTOR = "1"
+            BBSEARCHIMPSHARINGTIMEWEIGHTATTR = "1.0"
+            BBSEARCHIMPSHARINGRENTALPROCESSTIMEFACTOR = "0"
+            BBSEARCHIMPSHARINGRETURNPROCESSTIMEFACTOR = "0"
+            BBSEARCHIMPSHARINGSTAYTIMEFACTOR = "0"
+            BBSEARCHIMPSHARINGSTAYTIMEWEIGHTATTR = "1.0"
+            BBSEARCHDRTTIMEBUFFERFACTOR = "0.5"
+            BBSEARCHDRTTIMEBUFFERFIX = "15min"
+            BBSEARCHIMPDRTTIMEFACTOR = "1"
+            BBSEARCHIMPDRTWAITTIMEFACTOR = "2">
+            <ATTRIBUTE              NAME = "BBSEARCHTSYSIMPDIST">
+              <ATTRITEM                SUBATTR1 = "B"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "BIKE"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "C"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "HGV"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "IC"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "LRT"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "R"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "T"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "W"                VALUE = "0"              />              
+            </ATTRIBUTE>
+            <ATTRIBUTE              NAME = "BBSEARCHTSYSIMPFAREPOINT">
+              <ATTRITEM                SUBATTR1 = "B"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "BIKE"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "C"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "HGV"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "IC"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "LRT"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "R"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "T"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "W"                VALUE = "0"              />              
+            </ATTRIBUTE>
+            <ATTRIBUTE              NAME = "BBSEARCHTSYSIMPADDVAL_TSYS">
+              <ATTRITEM                SUBATTR1 = "B"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "BIKE"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "C"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "HGV"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "IC"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "LRT"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "R"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "T"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "W"                VALUE = "0"              />              
+            </ATTRIBUTE>
+            <ATTRIBUTE              NAME = "BBSEARCHTSYSIMPFIX">
+              <ATTRITEM                SUBATTR1 = "B"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "BIKE"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "C"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "HGV"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "IC"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "LRT"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "R"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "T"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "W"                VALUE = "0"              />              
+            </ATTRIBUTE>
+            <ATTRIBUTE              NAME = "BBSEARCHTSYSUSEIMPFIXFOREACHLEG">
+              <ATTRITEM                SUBATTR1 = "B"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "BIKE"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "C"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "HGV"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "IC"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "LRT"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "R"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "T"                VALUE = "0"              />              
+              <ATTRITEM                SUBATTR1 = "W"                VALUE = "0"              />              
+            </ATTRIBUTE>
+          </TIMETABLEBASEDSEARCHPARA>
+          <TIMETABLEBASEDPRESELECTIONPARA
+            DELETEFOUNDCONNECTIONS = "DeleteAllConnectionsWithoutPuT"
+            DELETECONNSOUTSIDEASSIGNMENTPERIOD = "1"
+            MINSEARCHIMPFACTOR = "1.5"
+            MINSEARCHIMPABS = "10s"
+            MINJOURNEYTIMEFACTOR = "1.5"
+            MINJOURNEYTIMEABS = "10min"
+            USEMEANPJT = "0"
+            MEANPJTFACTOR = "1.5"
+            MEANPJTABS = "0h"
+            MINNUMBEROFTRANSFERS = "1"
+            DSEGFORPJTRULE = ""
+            DELETECONNSWITHDEPBEFOREASSPERIODFORDEPBASEDDSEG = "0"
+            DELETECONNSWITHARRAFTERASSPERIODFORARRBASEDDSEG = "0"
+          />          
+          <TIMETABLEBASEDDSEGPARA
+            SAMEIMPPARAMETERS = "1"
+            SAMECHOICEPARAMETERS = "1"
+            DSEGSETFORSKIMMATRICES = ""
+            SAMEVOLDEPIMPPARAMETERS = "1"
+            SAMEVOLDEPIMPSHARINGPARAMETERS = "1"
+            SAMEVOLDEPIMPDRTPARAMETERS = "1"
+          />          
+          <PUTSKIMMATRIXPARA
+            FILENAME = ""
+            FORMAT = "V-Format"
+            SEPARATOR = "Blank"
+            USEVISEMMODE = "1"
+            VISEMMODE = "3"
+            CONFIRMOVERWRITE = "1"
+            FUNCTION = "AggregateMean"
+            VOLUMEWEIGHTED = "1"
+            QUANTILE = "50"
+            LOWIMPCONNSHARE = "50"
+            SELECTODRELATIONTYPE = "All"
+            CALCULATEANALYSISTIMEINTERVALSKIMS = "0">
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "1"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "2"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "3"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "4"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "5"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "6"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "7"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+            <EQUIVALENTJOURNEYTIMELINEPARA
+              LINENO = "8"
+              POSITIVE = "1"
+              ATTRIBUTE = ""
+              EXPONENT = "1"
+              FACTOR = "1"
+              MIN = "0"
+              MAX = "999999"
+            />            
+          </PUTSKIMMATRIXPARA>
+          <TIMETABLEBASEDIMPEDANCEPARA
+            DSEGCODE = ""
+            PJTISACTIVE = "0"
+            PJTLAMBDA = "1"
+            PJTVAL = "1"
+            FAREISACTIVE = "0"
+            FARELAMBDA = "1"
+            FAREVAL = "0"
+            DELTATEARLYISACTIVE = "0"
+            DELTATEARLYLAMBDA = "1"
+            DELTATEARLYVAL = "1"
+            DELTATLATEISACTIVE = "0"
+            DELTATLATELAMBDA = "1"
+            DELTATLATEVAL = "1"
+            VOLDEPIMPISACTIVE = "0"
+            VOLDEPIMPLAMBDA = "1"
+            VOLDEPIMPVAL = "1"
+            CONSIDERCONNSWITHDELTATGREATERZERO = "1"
+            INVEHTIMEISACTIVE = "0"
+            INVEHTIMELAMBDA = "1"
+            INVEHTIMEVAL = "1"
+            INVEHTIMEWEIGHTATTR = ""
+            PUTAUXTIMEWEIGHTATTR = ""
+            PUTAUXTIMECOEFFISACTIVE = "0"
+            PUTAUXTIMECOEFFLAMBDA = "1"
+            PUTAUXTIMECOEFFVAL = "1"
+            ACCESSTIMEISACTIVE = "0"
+            ACCESSTIMELAMBDA = "1"
+            ACCESSTIMEVAL = "2"
+            EGRESSTIMEISACTIVE = "0"
+            EGRESSTIMELAMBDA = "1"
+            EGRESSTIMEVAL = "2"
+            WALKTIMEISACTIVE = "0"
+            WALKTIMELAMBDA = "1"
+            WALKTIMEVAL = "2"
+            ORIGINWAITTIMEISACTIVE = "0"
+            ORIGINWAITTIMELAMBDA = "1"
+            ORIGINWAITTIMEVAL = "2"
+            EXTOWTFACTOR = "0"
+            EXTOWTEXPONENT = "1"
+            EXTOWTMAXOWT = "10min"
+            TRANSFERWAITTIMEISACTIVE = "0"
+            TRANSFERWAITTIMELAMBDA = "1"
+            TRANSFERWAITTIMEVAL = "2"
+            NUMTRANSFERSISACTIVE = "0"
+            NUMTRANSFERSLAMBDA = "1"
+            NUMTRANSFERSVAL = "120"
+            NUMTRANSFERSBYJTFACTOR1 = "1"
+            NUMTRANSFERSBYJTFACTOR2 = "0"
+            NUMOPCHANGESISACTIVE = "0"
+            NUMOPCHANGESLAMBDA = "1"
+            NUMOPCHANGESVAL = "0"
+            OPERATORATTR = "NO"
+            EXTISACTIVE = "0"
+            EXTLAMBDA = "1"
+            EXTVAL = "0"
+            EXTIMPCALCACCESSEGRESSWALKPENALTY = "0"
+            EXTIMPACCESSEGRESSWALKFACTOR1 = "0.15"
+            EXTIMPACCESSEGRESSWALKFACTOR2 = "0.9"
+            EXTIMPCALCINVEHTIMEPENALTY = "0"
+            EXTIMPINVEHTIMEFACTOR1 = "0.1"
+            EXTIMPINVEHTIMEWEIGHTATTR1 = "TIMEPROFILEITEM\TIMEPROFILE\LINEROUTE\ADDVAL1"
+            EXTIMPINVEHTIMEFACTOR2 = "0.01"
+            EXTIMPINVEHTIMEWEIGHTATTR2 = "TIMEPROFILEITEM\TIMEPROFILE\LINEROUTE\ADDVAL1"
+            EXTIMPVJIATTRWEIGHTED = "1"
+            EXTIMPCALCTRANSFERPENALTY = "0"
+            EXTIMPCALCBOARDALIGHTTRANSFERPENALTY = "0"
+            EXTIMPBOARDPENALTYFACTOR = "1"
+            EXTIMPBOARDPENALTYATTR = "TIMEPROFILEITEM\LINEROUTEITEM\STOPPOINT\ADDVAL1"
+            EXTIMPALIGHTPENALTYFACTOR = "1"
+            EXTIMPALIGHTPENALTYATTR = "TIMEPROFILEITEM\LINEROUTEITEM\STOPPOINT\ADDVAL1"
+            EXTIMPTRANSFERPENALTYFACTOR1 = "1"
+            EXTIMPTRANSFERPENALTYFACTOR2 = "1"
+            EXTIMPTRANSFERPENALTYATTR1 = "TIMEPROFILEITEM\LINEROUTEITEM\STOPPOINT\ADDVAL1"
+            EXTIMPTRANSFERPENALTYATTR2 = "TIMEPROFILEITEM\LINEROUTEITEM\STOPPOINT\ADDVAL1"
+            EXTIMPCALCINTERMEDIATESTOPPENALTY = "0"
+            EXTIMPINTERMEDIATESTOPPENALTY = "0h"
+            EXTTWTMAXTWT = "24h"
+            EXTTWTUSEEXTTWT = "0"
+            EXTTWTEXPONENT = "2"
+            EXTTWTCOEFF = "0"
+            EXTTWTDELTA = "5min"
+            EXTTWTUSECONSTTIMEFORPUTAUX = "0"
+            EXTTWTCONSTPUTAUXTIME = "5min"
+            EXTTWTUSEEXTTWTWITHSPECIALWALKTIMES = "0"
+            SHARINGTIMEWEIGHTATTR = ""
+            SHARINGTIMECOEFFISACTIVE = "0"
+            SHARINGTIMECOEFFLAMBDA = "1"
+            SHARINGTIMECOEFFVAL = "1"
+            SHARINGRENTALPROCESSTIMECOEFFISACTIVE = "0"
+            SHARINGRENTALPROCESSTIMECOEFFLAMBDA = "1"
+            SHARINGRENTALPROCESSTIMECOEFFVAL = "1"
+            SHARINGRETURNPROCESSTIMECOEFFISACTIVE = "0"
+            SHARINGRETURNPROCESSTIMECOEFFLAMBDA = "1"
+            SHARINGRETURNPROCESSTIMECOEFFVAL = "1"
+            DRTTIMECOEFFISACTIVE = "0"
+            DRTTIMECOEFFLAMBDA = "1"
+            DRTTIMECOEFFVAL = "1"
+            DRTWAITTIMECOEFFISACTIVE = "0"
+            DRTWAITTIMECOEFFLAMBDA = "1"
+            DRTWAITTIMECOEFFVAL = "1"
+          />          
+          <TIMETABLEBASEDCHOICEPARA
+            DSEGCODE = ""
+            CHOICEMODEL = "Kirchhoff"
+            USEINDEPENDENCE = "1"
+            INDEPMAXDELTA = "1h"
+            INDEPHIGHERQUALITYCOEFF = "0.3"
+            INDEPLOWERQUALITYCOEFF = "0.6"
+            QUALITYWEIGHT = "1"
+            KIRCHHOFFEXP = "4"
+            LOGITEXP = "0.25"
+            LOHSEEXP = "4"
+            BOXCOXEXP = "1"
+            BOXCOXPARA = "0.5"
+          />          
+          <TIMETABLEBASEDCONNECTIONEXPORTPARA
+            CONNEXPORTFILENAME = ""
+            CONNEXPORTMAXFILESIZE = "1000"
+            CONNEXPORTWITHVOL = "0"
+            CONNEXPORTONALLRELATIONS = "0"
+            CONNEXPORTWITHFAREPOINTS = "0"
+            CONNEXPORTFARESTYPE = "StorageFaresNone"
+            DSEGFORFAREEXPORT = ""
+            CONNEXPORTWITHUSERDEFINEDATTRIBUTES = "1"
+            CONNEXPORTWITHALLDSEGFARES = "1"
+          />          
+          <TIMETABLEBASEDITERATIONPARA
+            NUMSEARCHITERATIONS = "2"
+            NUMASSIGNEDDEMANDSLICESAFTERSEARCH = "1"
+            CONVERGENCEMAXITERATIONS = "5"
+            CONVERGENCEVOLUMEDIFFERENCEPARAA = "0.05"
+            CONVERGENCEVOLUMEDIFFERENCEPARAB = "5"
+            SMOOTHINGPARAA = "0.5"
+            SMOOTHINGMODEL = "VolumeMSA"
+            USECONVERGENCETRACE = "0"
+            CONVERGENCETRACEFILE = ""
+          />          
+          <TIMETABLEBASEDVEHICLEJOURNEYVOLDEPIMPEDANCEPARA
+            VOLDEPIMPEDANCEPARAA = "-4.9"
+            VOLDEPIMPEDANCEPARAB = "9.8"
+            VOLDEPIMPEDANCEPARAC = "2"
+            VOLDEPIMPEDANCEPARAL1 = "1"
+            VOLDEPIMPEDANCEPARAL2 = "2"
+            VOLDEPIMPEDANCEMODEL = "DB"
+            DSEGCODE = ""
+            MAXPASSENGERDENSITY = "4/m2"
+            VOLDEPIMPEDANCESITTINGPARAA = "0"
+            VOLDEPIMPEDANCESITTINGPARAB = "0.08"
+            VOLDEPIMPEDANCESTANDINGPARAA = "0.25"
+            VOLDEPIMPEDANCESTANDINGPARAB = "0.09"
+          />          
+          <TIMETABLEBASEDSHARINGVOLDEPIMPEDANCEPARA
+            DSEGCODE = ""
+            AVAILABLEVEHICLESATSTATIONIMPEDANCEPARAA = "60min"
+            AVAILABLEVEHICLESATSTATIONIMPEDANCEPARAB = "1.8"
+            AVAILABLEVEHICLESATSTATIONIMPEDANCEPARAC = ""
+            AVAILABLEPARKINGSPACESIMPEDANCEPARAA = "60min"
+            AVAILABLEPARKINGSPACESIMPEDANCEPARAB = "1.8"
+            AVAILABLEVEHICLESATZONEIMPEDANCEPARAA = "30min"
+            AVAILABLEVEHICLESATZONEIMPEDANCEPARAB = "1"
+            AVAILABLEVEHICLESATZONEIMPEDANCEPARAC = ""
+          />          
+          <TIMETABLEBASEDVEHICLEJOURNEYCAPACITYCONSTRAINTPARA            VEHJOURNEYITEMSEATCAPACITY = "SUM:VEHJOURNEYSECTIONS\VEHCOMB\SEATCAP"            VEHJOURNEYITEMTOTALCAPACITY = "SUM:VEHJOURNEYSECTIONS\VEHCOMB\SEATCAP"          />          
+          <TIMETABLEBASEDSHARINGPARA            UPDATESHARINGTRAVELTIMESBEFOREASSIGNMENT = "1"            IMPEDANCETIMEINTERVALDURATION = "1h">
+            <ATTRIBUTE              NAME = "SHARINGTRAVELTIMEPRTSYS"            />            
+            <ATTRIBUTE              NAME = "INITIALVOLUMECAPACITYRATIO"            />            
+          </TIMETABLEBASEDSHARINGPARA>
+          <TIMETABLEBASEDRISKOFDELAYANALYSISPARA
+            PROBABILITYONTIME = ""
+            DISTRIBUTIONPARALAMBDA = ""
+            MAXANALYZEDDELAY = "2h"
+            DELAYWITHOUTALTERNATIVECONNECTION = "24h"
+            SKIPCALCULATIONOFDELAYWITHPROBABILITY = "0.000001"
+            RELEVANTDELAY = "15min"
+          />          
+          <TIMETABLEBASEDDRTPARA
+            INITIALDETOURFACTOR = "2"
+            INITIALWAITTIME = "10min"
+            NODEAGGREGATIONAREAATTR = ""
+            FLEETSIZE = "100"
+            SEATCAPACITY = "4"
+            EXCLUSIVEUSAGE = "0"
+            MAXDETOURFACTOR = "1.5"
+            MAXDETOURTIME = "30min"
+            MINDETOURTIME = "10min"
+            PICKUPDROPOFFONLYACTIVENODES = "0"
+            MAXWAITTIME = "15min"
+            PREBOOKINGTIME = "5min"
+            RANDOMSEED = "1"
+            MINIMIZENUMBEROFVEHICLESFACTOR = "0.3"
+            HOLDINGAREANODEATTR = ""
+            USEHOLDINGAREASFORRELOCATION = "1"
+            MAXIDLETIMEBEFORERELOCATION = "15min"
+            USEHOLDINGAREASFORINITIALPOS = "1"
+            HOLDINGAREAINITIALPOSWEIGHTATTR = "1.0"
+            TOURPLANEXPORTFOLDER = ""
+            TRAVELTIMEPRTSYS = " "
+            CHARGINGAREANODEATTR = ""
+            MAXRANGE = "150km"
+            CHARGINGDURATIONUNTIL80PERCENT = "30min"
+            CHARGINGDURATIONFROM80TO100PERCENT = "30min"
+            UNCERTAINTRAVELTIMEMINIMPEDANCEFACTOR = "0.7"
+            UNCERTAINTRAVELTIMEMAXIMPEDANCEFACTOR = "1.3"
+            WRITEDRTSKIMSTOMAINZONEMATRICES = "0"
+            USEDRTSKIMMATRICESFORINITIALVALUES = "0"
+          />          
+          <TIMETABLEBASEDDRTIMPEDANCEPARA
+            DRTIMPEDANCEPARAA = "2"
+            DRTIMPEDANCEPARAB = "4"
+            DRTIMPEDANCEPARAC = "1"
+            DSEGCODE = ""
+          />          
+          <TIMETABLEBASEDFAILTOBOARDPARA
+            DELAYWITHOUTALTERNATIVECONNECTION = "24h"
+            SKIPCALCULATIONOFALTERNATIVEWITHVOLUME = "0.01"
+            MAXNUMMISSEDCONNECTINGJOURNEYS = "20"
+            BBSEARCHMAXADDRELIMP = "1"
+            BBSEARCHMAXADDABSIMP = "3"
+            BBSEARCHMAXADDRELJT = "1"
+            BBSEARCHMAXADDABSJT = "3min"
+            BBSEARCHMAXADDNT = "1"
+          />          
+        </TTBASEDASSIGNMENTPARAMETERS>
+      </PUTASSIGNMENTPARABASE>
+    </OPERATION>
+  </OPERATIONS>
+  <OPERATIONVARIABLES>
+    <DEFINITIONS    />    
+    <VALUES>
+      <OPERATIONVARIABLES      />      
+    </VALUES>
+  </OPERATIONVARIABLES>
+</PROCEDURES>

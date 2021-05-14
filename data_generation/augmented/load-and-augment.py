@@ -11,6 +11,7 @@ import sys
 import json
 sys.path.append("..")
 from network_saver import NetworkSaver
+from zone_generator import ZoneGenerator
 
 
 # Timing
@@ -27,7 +28,9 @@ dataset_path = sys.argv[3]
 Visum = com.Dispatch("Visum.Visum.210")
 
 # Load default network
-Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas.VER")
+# Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas.VER")
+
+Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas-full4SM.VER")
 
 
 class LoadTNTPNetwork:
@@ -112,7 +115,8 @@ class LoadTNTPNetwork:
 
 class NetworkGenerator:
 
-    def __init__(self, loader, number_of_total_nodes, node_to_zone_ratio=0.1, max_population=1000, max_work=1000, nr_buslines_per_zone=1, headway_secs=1200.0):
+    def __init__(self, loader, number_of_total_nodes, node_to_zone_ratio=0.1, max_population=1000, max_work=1000,
+                 nr_buslines_per_zone=1, headway_secs=1200.0):
 
         # Loader
         self._loader = loader
@@ -124,6 +128,7 @@ class NetworkGenerator:
         self.zone_offset_y = 100.0
         self.max_population = max_population
         self.max_work = max_work
+        self.zone_generator = ZoneGenerator(self.nr_zones)
         
         # Stop data
         self.stops = []
@@ -291,22 +296,17 @@ class NetworkGenerator:
 
         # add zones to selected nodes and their links
         for node_zone, zone_id in zip(self.zones_nodes, range(len(self.zones_nodes))):
-            new_zone = Visum.Net.AddZone(zone_id + 1)
-            new_zone.SetAttValue("NAME", "zone " + str(zone_id + 1))
-            new_zone.SetAttValue("XCOORD", str(self._loader.nodes[node_zone]["x_coord"] + self.zone_offset_x))
-            new_zone.SetAttValue("YCOORD", str(self._loader.nodes[node_zone]["y_coord"] + self.zone_offset_y))
-            Visum.Net.AddConnector(new_zone, self.id_to_visum_node[node_zone])
+
+            # Use zone generator
+            new_zone = self.zone_generator.create_zone(Visum=Visum, zone_id=zone_id + 1,
+                                                       x_coord=self._loader.nodes[node_zone]["x_coord"] + self.zone_offset_x,
+                                                       y_coord=self._loader.nodes[node_zone]["y_coord"] + self.zone_offset_y,
+                                                       connected_node=self.id_to_visum_node[node_zone])
+
             self.visum_zones.append(new_zone)
             new_zone_nodes[node_zone] = new_zone
         
         self.zones_nodes = new_zone_nodes
-
-        # TODO: add more procedural attributes
-        for zone in self.visum_zones:
-            new_population = random.randint(0, self.max_population)
-            new_work = random.randint(0, self.max_work)
-            zone.SetAttValue("WORK", new_work)
-            zone.SetAttValue("POPULATION", new_population)
 
     def generate_stops(self):
 
@@ -333,7 +333,7 @@ class NetworkGenerator:
 
     def _select_random_zone_based_on_prio(self):
 
-        zones_prio = [(zone, zone.AttValue("WORK") + zone.AttValue("POPULATION")) for zone in self.visum_zones]
+        zones_prio = [(zone, self.zone_generator.get_zone_prio(zone)) for zone in self.visum_zones]
         zones_prio = sorted(zones_prio, key=lambda tup: tup[1], reverse=True)
 
         # Generate distribution from priorioty
@@ -438,8 +438,8 @@ class NetworkGenerator:
             tp1 = Visum.Net.AddTimeProfile("timeprofile " + str(2 * idx + 1), lineroute1)
             tp2 = Visum.Net.AddTimeProfile("timeprofile " + str(2 * idx + 2), lineroute2)
 
-            tp1.SetAttValue("HEADWAY", self.headway_secs)
-            tp2.SetAttValue("HEADWAY", self.headway_secs)
+            tp1.SetAttValue("HEADWAY", self.headway_secs/60)  # TODO: this wassn't working!
+            tp2.SetAttValue("HEADWAY", self.headway_secs/60)
 
 
 # Longer term todos
