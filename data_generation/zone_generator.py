@@ -4,27 +4,46 @@ import random
 
 class ZoneGenerator:
 
-    def __init__(self, num_zones, employed_car_bounds=(0, 1400), employed_no_car_bounds=(0, 840),
-                 workplace_bounds=(0, 2000), shopping_bounds=(0, 10000), others_bounds=(0, 3000),
-                 workplace_total_std=100):
+    def __init__(self, num_zones, employed_no_car_proportion_mean=0.25, employed_no_car_proportion_std=0.1,
+                 workplace_and_employee_bounds=(0, 4000), shopping_bounds=(0, 10000), others_bounds=(0, 5000),
+                 workplace_total_per_zone_std=100, work_total_per_zone_mean=2000):
+        # Approach:
+        # Total workplaces = total employees (=residents)
+        # Create distribution of workplaces inverse to total employees for each zone
 
         # Vars
-        self.employed_car_bounds = employed_car_bounds
-        self.employed_no_car_bounds = employed_no_car_bounds
-        self.workplace_bounds = workplace_bounds
+        self.workplace_and_employee_bounds = workplace_and_employee_bounds
         self.shopping_bounds = shopping_bounds
         self.others_bounds = others_bounds
         self.num_zones = num_zones
 
         # create overall development first, then dissect to individual level
-        self.total_workplaces = round(num_zones * random.gauss((self.workplace_bounds[1] - self.workplace_bounds[0]) /
-                                                               2.0, workplace_total_std))
+        self.total_workplaces = round(num_zones * random.gauss(work_total_per_zone_mean, workplace_total_per_zone_std))
 
         self.total_shopping = random.randint(self.shopping_bounds[0], self.shopping_bounds[1]) * num_zones
         self.total_others = random.randint(self.others_bounds[0], self.others_bounds[1]) * num_zones
-        self.total_employees = self.total_workplaces + (
-                    (self.total_shopping + self.total_others) / num_zones) * random.uniform(0, 0.3)
+        self.total_employees = self.total_workplaces
 
+        # Distribution assignment
+        self.workplace_distribution = [random.uniform(self.workplace_and_employee_bounds[0],
+                                                      self.workplace_and_employee_bounds[1]) for x in
+                                       range(self.num_zones)]
+        self.workplace_distribution = [x * (1.0/sum(self.workplace_distribution)) * self.total_workplaces for x in
+                                       self.workplace_distribution]
+
+        self.employee_distribution = [random.uniform(0, max(self.workplace_and_employee_bounds[1] - x, 0)) for x in
+                                      self.workplace_distribution]
+        self.employee_distribution = [x * (1.0 / sum(self.employee_distribution)) * self.total_employees for x in
+                                      self.employee_distribution]
+
+        self.employee_distribution_no_car_ratio = [random.gauss(employed_no_car_proportion_mean,
+                                                                employed_no_car_proportion_std)
+                                                   for x in range(self.num_zones)]
+        self.employee_distribution_no_car = [self.employee_distribution[x] * self.employee_distribution_no_car_ratio[x]
+                                             for x in range(self.num_zones)]
+        self.employee_distribution_car = [self.employee_distribution[x] * (1-self.employee_distribution_no_car_ratio[x])
+                                          for x in range(self.num_zones)]
+        self.internal_zone_id = 0
 
     def create_zone(self, Visum, zone_id, x_coord, y_coord, connected_node):
 
@@ -38,18 +57,9 @@ class ZoneGenerator:
         Visum.Net.AddConnector(new_zone, connected_node)
 
         # Create attributes
-        # First create workplaces and where people live (inversely proportional)
-
-        workplaces_upperboard = int(round(max(0, min(self.total_employees, self.workplace_bounds[1]))))
-        workplaces = random.randint(self.workplace_bounds[0], workplaces_upperboard)
-        self.total_workplaces -= workplaces
-
-        employed_total_upperbound = int(round(max(0, min(max(self.workplace_bounds[1] - workplaces, 0), self.total_employees))))
-        employed_total = random.randint(self.employed_car_bounds[0] + self.employed_no_car_bounds[0],
-                                        employed_total_upperbound)
-        self.total_employees -= employed_total
-        employed_car = random.randint(self.employed_car_bounds[0], min(employed_total, self.employed_car_bounds[1]))
-        employed_no_car = random.randint(self.employed_no_car_bounds[0], employed_car)
+        employed_car = self.employee_distribution_car[self.internal_zone_id]
+        employed_no_car = self.employee_distribution_no_car[self.internal_zone_id]
+        workplaces = self.workplace_distribution[self.internal_zone_id]
 
         # TODO: check if this system makes sense
 
@@ -68,6 +78,9 @@ class ZoneGenerator:
         new_zone.SetAttValue("WP", str(workplaces))
         new_zone.SetAttValue("SHOPPING", str(shopping))
         new_zone.SetAttValue("OTHERS", str(others))
+
+        # Internal
+        self.internal_zone_id += 1
 
         return new_zone
 
