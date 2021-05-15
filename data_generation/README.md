@@ -82,6 +82,10 @@ The approach is the same for both the augmented and synthetic generators, but wi
     - The generation script then uses `NetworkSaver` class to save the json file in the appropriate location
 
 
+## VISUM settings
+
+Generally the VISUM settings are used from the Halle 4-step model example. Details are provided in `/organisation/2. 4SM - Surrogate Model - Input & Output Variables.pptx`.
+
 
 
 
