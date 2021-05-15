@@ -37,11 +37,10 @@ The algorithm works as follows:
 4. Select a `n * node_to_zone_ratio` number of nodes to be zones
     - A simple heuristic algorithm is used where a number of possible zone selections are presented, and the one with highest min distance is selected
 5. Create zones
-    - Zones to the previously selected nodes are created
-    - `Work` and `Population` for each zone unifromly randomly selected between 0 and by default 1000
+    - See `ZoneGenerator` class for details
 6. Create 'len(zones) * nr_buslines_per_zone' bus lines
     - By default `nr_buslines_per_zone` is 1
-    - Select two zones randomly based on `work + population`
+    - Select two zones randomly based on priority as defined in `ZoneGenerator` class
     - Take shortest route between them
 7. Save data as `.VER` and `.json` files
 
@@ -56,9 +55,9 @@ The algorithm works as follows:
     - A simple heuristic algorithm is used where a number of possible zone selections are presented, and the one with highest min distance is selected
 3. Create zones
     - Zones to the previously selected nodes are created
-    - `Work` and `Population` for each zone unifromly randomly selected between 0 and by default 1000
+    - See `ZoneGenerator` class for details
 4. Generate routes
-    - First, create `len(zones)` amount of routes between zones, by randomly selecting two zones (distribution based on `work + population`)
+    - First, create `len(zones)` amount of routes between zones, by randomly selecting two zones (distribution based on priority as defined in `ZoneGenerator` class)
         - Routing works by selecting a node, then from the closest (by default 7) neighbours, select the one which closest to other zone (based on direct distance)
         - Optionally, try to connect to existing network quicker (by default off as creates weird networks)
     - Next create link all zones which don't have a connected yet to an already connected zone
