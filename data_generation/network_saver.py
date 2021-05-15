@@ -23,12 +23,15 @@ class NetworkSaver:
 
         # save zones
         network_dic["zones"] = {}
-        zone_values = list(Visum.Net.Zones.GetMultipleAttributes(['NO', 'POPULATION', 'WORK']))
-        for zone_id, zone_pop, zone_work in zone_values:
+        zone_values = list(Visum.Net.Zones.GetMultipleAttributes(['NO', 'EC', 'ENC', 'WP', 'SHOPPING', 'OTHERS']))
+        for zone_id, employed_car, employed_no_car, workplaces, shopping, others in zone_values:
             network_dic["zones"][int(zone_id)] = {}
             network_dic["zones"][int(zone_id)]["connected_nodes"] = []
-            network_dic["zones"][int(zone_id)]["population"] = zone_pop
-            network_dic["zones"][int(zone_id)]["work"] = zone_work
+            network_dic["zones"][int(zone_id)]["employed_car"] = employed_car
+            network_dic["zones"][int(zone_id)]["employed_no_car"] = employed_no_car
+            network_dic["zones"][int(zone_id)]["workplaces"] = workplaces
+            network_dic["zones"][int(zone_id)]["shopping"] = shopping
+            network_dic["zones"][int(zone_id)]["others"] = others
 
         # save connectors
         connector_values = list(Visum.Net.Connectors.GetMultipleAttributes(['ZONENO', 'NODENO']))
