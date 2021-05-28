@@ -57,19 +57,19 @@ class ZoneGenerator:
         Visum.Net.AddConnector(new_zone, connected_node)
 
         # Create attributes
-        employed_car = self.employee_distribution_car[self.internal_zone_id]
-        employed_no_car = self.employee_distribution_no_car[self.internal_zone_id]
-        workplaces = self.workplace_distribution[self.internal_zone_id]
+        employed_car = max(self.employee_distribution_car[self.internal_zone_id], 0)
+        employed_no_car = max(self.employee_distribution_no_car[self.internal_zone_id], 0)
+        workplaces = max(self.workplace_distribution[self.internal_zone_id], 0)
 
         # TODO: check if this system makes sense
 
         # Do with no interdependence uniform generation of shopping and other
         shopping_bound = max(0, min(self.total_shopping, self.shopping_bounds[1]))
-        shopping = random.randint(self.shopping_bounds[0], shopping_bound)
+        shopping = max(random.randint(self.shopping_bounds[0], shopping_bound), 0)
         self.total_shopping -= shopping
 
         others_bound = max(0, min(self.total_others, self.others_bounds[1]))
-        others = random.randint(self.others_bounds[0], others_bound)
+        others = max(random.randint(self.others_bounds[0], others_bound), 0)
         self.total_others -= others
 
         #  assign

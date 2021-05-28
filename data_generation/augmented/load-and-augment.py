@@ -84,15 +84,16 @@ class LoadTNTPNetwork:
                 node_start = row[1]
                 node_end = row[2]
                 capacity = float(row[3]) * capacity_scaling
+                raw_type = row[10]
                 
                 # TODO: other values often have weird values in data
-                # TODO: which value of capacity?
 
                 # Create new link if node id already there
                 if node_start.isdigit() and node_end.isdigit() and int(node_end) in self.nodes.keys() and int(node_start) in self.nodes.keys():
                     
                     # new link
-                    new_link = {'id' : int(link_id), 'node_start' : int(node_start), 'node_end' : int(node_end), 'capacity' : capacity}
+                    new_link = {'id' : int(link_id), 'node_start' : int(node_start), 'node_end' : int(node_end),
+                                'capacity' : capacity, 'raw_type': raw_type}
 
                     self.links[int(link_id)] = new_link
                     self.nodes[int(node_start)]["outgoing_link_ids"].append(int(link_id))
@@ -155,9 +156,9 @@ class NetworkGenerator:
         self._node_growing_reset_generated_nodes = 0
         self._node_growing_reset_complete = 0
     
-    def generate(self):
+    def generate(self, link_mapping):
         self.select_node_and_grow()
-        self.generate_network_visum()
+        self.generate_network_visum(link_mapping)
         self.generate_zone_nodes()
         self.generate_zones()
         self.generate_stops()
@@ -217,7 +218,7 @@ class NetworkGenerator:
 
             current_edge_nodes.append(self._loader.links[new_edge]["node_end"])
 
-    def generate_network_visum(self):
+    def generate_network_visum(self, link_mapping):
         
         # Remove duplicates
         self.node_ids_to_generate = list(set(self.node_ids_to_generate))
@@ -236,8 +237,16 @@ class NetworkGenerator:
             end = self._loader.links[link_id]["node_end"]
 
             if (start, end) not in self.visum_links_node_pairs and (end, start) not in self.visum_links_node_pairs:
-                
-                new_link = Visum.Net.AddLink(link_id, start, end, 1)
+
+                link_type = link_mapping[self._loader.links[link_id]["raw_type"]]
+
+                new_link = Visum.Net.AddLink(link_id, start, end, link_type)
+                new_link_reverse = Visum.Net.Links.ItemByKey(end, start)
+
+                # Set link type
+                new_link.SetAttValue("RAW_TYPE", self._loader.links[link_id]["raw_type"])
+                new_link_reverse.SetAttValue("RAW_TYPE", self._loader.links[link_id]["raw_type"])
+                # TODO: need to set att on backward link as well
 
                 self.visum_links_node_pairs.append((start, end))
                 self.visum_links.append(new_link)
@@ -472,24 +481,24 @@ loader.load_zones(config["zone_path"])
 
 # Generate network
 generator = NetworkGenerator(loader, number_of_total_nodes=config["nr_nodes"])
-generator.generate()
+generator.generate(config["link_mapping"])
 
 # Run 4SM
 try:
     Visum.Procedures.Execute()
+
+    # Save VISUM file
+    dataset_path_absolute = os.path.abspath(dataset_path)
+    path_to_save = dataset_path_absolute + "\\generated_visum\\" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".VER"
+    Visum.SaveVersion(path_to_save)
+
+    # Save network data to a json file
+    saver = NetworkSaver()
+    path_to_save_json = dataset_path + "generated_json/" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
+    saver.save(generator.headway_secs, path_to_save_json, Visum)
+
+
 except Exception as e:
     print(e)
-
-# Save VISUM file
-dataset_path_absolute = os.path.abspath(dataset_path)
-path_to_save = dataset_path_absolute + "\\generated_visum\\" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".VER"
-Visum.SaveVersion(path_to_save)
-
-
-# Save network data to a json file
-saver = NetworkSaver()
-path_to_save_json = dataset_path + "generated_json/" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
-saver.save(generator.headway_secs, path_to_save_json, Visum)
-
 
 # print("Needed time: " + str(time.time() - init_time))

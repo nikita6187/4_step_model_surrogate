@@ -20,6 +20,12 @@ zone_path = base_path + "ChicagoRegional_trips.tntp"
 
 save_dic = {}
 
+link_mapping = {
+    1: 2,
+    2: 1,
+    3: 1,
+}
+
 for i in range(nr_of_runs):
         
         nr_nodes = (max_nr_nodes - min_nr_nodes) * (i / nr_of_runs) + min_nr_nodes
@@ -29,7 +35,9 @@ for i in range(nr_of_runs):
                        "node_path": node_path,
                        "net_path": net_path,
                        "zone_path": zone_path,
-                       "coordinate_scaling": 0.3}  # TODO: fix coordinate scaling
+                       "coordinate_scaling": 0.3,
+                       "link_mapping" : link_mapping,
+                       }
 
 
 # Save dic
