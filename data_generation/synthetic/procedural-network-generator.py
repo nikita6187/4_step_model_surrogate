@@ -32,8 +32,10 @@ total_visum_time = time.time() - visum_init_time
 
 class GenerateNetwork:
 
-    def __init__(self, nr_nodes_min=50, nr_nodes_max=80, node_to_zone_ratio=0.1, node_generation_range=4000.0, zone_offset_x=100.0, 
-                 zone_offset_y=0.0, max_population=1000, max_work=1000, nr_buslines_per_zone=1, headway_secs=1200.0, route_n_neighbours=7, route_more_varied=False):
+    def __init__(self, nr_nodes_min=50, nr_nodes_max=80, node_to_zone_ratio=0.1, node_generation_range=4000.0,
+                 zone_offset_x=100.0, zone_offset_y=0.0, max_population=1000, max_work=1000, nr_buslines_per_zone=1,
+                 headway_secs=1200.0, route_n_neighbours=7, route_more_varied=False, link_type_major=1,
+                 link_type_minor=2, minor_roads_to_nodes_ratio=0.03):
 
     
         # Init basics
@@ -51,10 +53,13 @@ class GenerateNetwork:
         self.nodes_coordinates = {}
 
         self.link_id = 1
+        self.link_type_major = link_type_major
+        self.link_type_minor = link_type_minor
 
         # Route search data
         self.route_n_neighbours = route_n_neighbours
         self.route_more_varied = route_more_varied
+        self.minor_roads_to_nodes_ratio = minor_roads_to_nodes_ratio
 
         # Nr of nodes to generate
         self.nr_nodes = random.randint(nr_nodes_min, nr_nodes_max)
@@ -87,6 +92,7 @@ class GenerateNetwork:
         self._generate_zones_nodes()
         self._generate_zones()
         self._create_main_routes()
+        self._create_side_routes()
         self._delete_nodes_without_links()
 
         self._create_stops()
@@ -228,9 +234,8 @@ class GenerateNetwork:
                 return True
         return False
 
-    def create_route_between_zones(self, node_of_zoneA, node_of_zoneB, neighbours_to_consider):
-        
-        more_varied_routes = self.route_more_varied
+    def create_route_between_zones(self, node_of_zoneA, node_of_zoneB, neighbours_to_consider, link_type,
+                                   more_varied_routes):
 
 
         nodes_in_route = []
@@ -257,18 +262,25 @@ class GenerateNetwork:
                 target_nodes = [node_of_zoneB]
 
             # Select best neighbour node
-            neighbours = self._get_distances_of_group_to_closest_from_other_group(neighbours, target_nodes)
-            new_neighbour_node = neighbours[0][0]
-            
-            # Create link
-            if self.link_exists_between_two_nodes(currentNode, new_neighbour_node) == False and self.link_exists_between_two_nodes(new_neighbour_node, currentNode) == False:
+            neighbours2 = self._get_distances_of_group_to_closest_from_other_group(neighbours, target_nodes)
 
-                new_link = Visum.Net.AddLink(self.link_id, currentNode, new_neighbour_node, 1)
-                self.link_id += 1
-                self.nodes_connected.append(new_neighbour_node)
-                self.links.append(new_link)
+            if not neighbours2:
+                # If we've gone through all nodes available (which happens sometimes)
+                return None
+            else:
+                # If we still have a neighbour
+                new_neighbour_node = neighbours2[0][0]
 
-            return new_neighbour_node
+                # Create link
+                if self.link_exists_between_two_nodes(currentNode, new_neighbour_node) == False and \
+                        self.link_exists_between_two_nodes(new_neighbour_node, currentNode) == False:
+
+                    new_link = Visum.Net.AddLink(self.link_id, currentNode, new_neighbour_node, link_type)
+                    self.link_id += 1
+                    self.nodes_connected.append(new_neighbour_node)
+                    self.links.append(new_link)
+
+                return new_neighbour_node
         
         # optimize starting point to be from closest from existing network if zone A connected and B not yet
         starting_node = None
@@ -286,6 +298,10 @@ class GenerateNetwork:
         
         while next_node != node_of_zoneB:
             next_node = create_next_link(next_node)
+
+            # In case of going through all nodes (which happens for small networks), break
+            if next_node is None:
+                break
     
     def _select_random_zone_based_on_prio(self):
         zones_prio = [(zone, self.zone_generator.get_zone_prio(zone)) for zone in self.zones]
@@ -363,7 +379,9 @@ class GenerateNetwork:
             
             # check which routes already exist
             if zoneA != zoneB and (zoneA, zoneB) not in self.zones_connected and (zoneB, zoneA) not in self.zones_connected:
-                self.create_route_between_zones(zoneAnode, zoneBnode, neighbours_to_consider=neighbours_to_consider)
+                self.create_route_between_zones(zoneAnode, zoneBnode, neighbours_to_consider=neighbours_to_consider,
+                                                link_type=self.link_type_major,
+                                                more_varied_routes=self.route_more_varied)
 
                 self.zones_connected.append((zoneA, zoneB))
         
@@ -390,9 +408,30 @@ class GenerateNetwork:
                 zoneAnode = self.zones_nodes[str(zoneA)]
                 zoneBnode = self.zones_nodes[str(zoneB)]
 
-                self.create_route_between_zones(zoneAnode, zoneBnode, neighbours_to_consider=neighbours_to_consider)
+                self.create_route_between_zones(zoneAnode, zoneBnode, neighbours_to_consider=neighbours_to_consider,
+                                                link_type=self.link_type_minor, more_varied_routes=True)
 
                 self.zones_connected.append((zoneB, zoneB))
+
+    def _create_side_routes(self):
+
+        # create minor routes in between as well
+        radius = self.get_network_radius()
+
+        for idx in range(round(self.minor_roads_to_nodes_ratio * len(self.nodes))):
+
+            # Select two random nodes and create route between them
+            nodeA = random.choice(self.nodes_connected)
+            nodeB = random.choice(self.nodes_connected)
+
+            # check max distance, so that connecting nodes max 0.35 of radius
+            dist = self.get_distance_between_nodes(nodeA, nodeB)
+
+            if dist < 0.35 * radius:
+                self.create_route_between_zones(nodeA, nodeB,  self.route_n_neighbours,
+                                                link_type=self.link_type_minor, more_varied_routes=True)
+
+
 
     def _delete_nodes_without_links(self):
 
