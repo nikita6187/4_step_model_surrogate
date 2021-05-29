@@ -5,7 +5,7 @@ import random
 class ZoneGenerator:
 
     def __init__(self, num_zones, employed_no_car_proportion_mean=0.25, employed_no_car_proportion_std=0.1,
-                 workplace_and_employee_bounds=(0, 1500), shopping_bounds=(0, 10000), others_bounds=(0, 5000),
+                 workplace_and_employee_bounds=(0, 1500), shopping_bounds=(0, 2000), others_bounds=(0, 2000),
                  workplace_total_per_zone_std=100, work_total_per_zone_mean=1000):
         # Approach:
         # Total workplaces = total employees (=residents)
