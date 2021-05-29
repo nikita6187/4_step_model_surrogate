@@ -5,8 +5,8 @@ import random
 class ZoneGenerator:
 
     def __init__(self, num_zones, employed_no_car_proportion_mean=0.25, employed_no_car_proportion_std=0.1,
-                 workplace_and_employee_bounds=(0, 4000), shopping_bounds=(0, 10000), others_bounds=(0, 5000),
-                 workplace_total_per_zone_std=100, work_total_per_zone_mean=2000):
+                 workplace_and_employee_bounds=(0, 1500), shopping_bounds=(0, 10000), others_bounds=(0, 5000),
+                 workplace_total_per_zone_std=100, work_total_per_zone_mean=1000):
         # Approach:
         # Total workplaces = total employees (=residents)
         # Create distribution of workplaces inverse to total employees for each zone
@@ -25,8 +25,14 @@ class ZoneGenerator:
         self.total_employees = self.total_workplaces
 
         # Distribution assignment
+        # make binary distinction between work/home zones
+        self.work_zones = [0, 1] * round(self.num_zones * 0.6)
+        self.work_zones = random.sample(self.work_zones, self.num_zones)
+
         self.workplace_distribution = [random.uniform(self.workplace_and_employee_bounds[0],
                                                       self.workplace_and_employee_bounds[1]) for x in
+                                       range(self.num_zones)]
+        self.workplace_distribution = [self.workplace_distribution[idx] * self.work_zones[idx] for idx in
                                        range(self.num_zones)]
         self.workplace_distribution = [x * (1.0/sum(self.workplace_distribution)) * self.total_workplaces for x in
                                        self.workplace_distribution]

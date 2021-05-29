@@ -431,8 +431,6 @@ class GenerateNetwork:
                 self.create_route_between_zones(nodeA, nodeB,  self.route_n_neighbours,
                                                 link_type=self.link_type_minor, more_varied_routes=True)
 
-
-
     def _delete_nodes_without_links(self):
 
         # remove isolated nodes
