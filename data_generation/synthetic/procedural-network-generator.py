@@ -32,11 +32,13 @@ total_visum_time = time.time() - visum_init_time
 
 class GenerateNetwork:
 
-    def __init__(self, nr_nodes_min=50, nr_nodes_max=80, node_to_zone_ratio=0.1, node_generation_range=4000.0,
+    def __init__(self, seed, nr_nodes_min=50, nr_nodes_max=80, node_to_zone_ratio=0.1, node_generation_range=4000.0,
                  zone_offset_x=100.0, zone_offset_y=0.0, max_population=1000, max_work=1000, nr_buslines_per_zone=1,
                  headway_secs=1200.0, route_n_neighbours=7, route_more_varied=False, link_type_major=1,
                  link_type_minor=2, minor_roads_to_nodes_ratio=0.03):
-
+        # Env setup
+        random.seed(seed)
+        np.random.seed(seed)
     
         # Init basics
         self.base_x_coord = 1266395.591592
@@ -72,7 +74,7 @@ class GenerateNetwork:
         self.max_population = max_population
         self.max_work = max_work
         self.zones_connected = []
-        self.zone_generator = ZoneGenerator(self.nr_zones)
+        self.zone_generator = ZoneGenerator(self.nr_zones, seed=seed)
 
         # Stop data
         self.stops = []
@@ -573,7 +575,7 @@ with open(path_to_configs, 'r') as outfile:
 # Generate network
 gen_init_time = time.time()
 
-generator = GenerateNetwork(nr_nodes_min=config["nr_nodes"], nr_nodes_max=config["nr_nodes"])
+generator = GenerateNetwork(nr_nodes_min=config["nr_nodes"], nr_nodes_max=config["nr_nodes"], seed=config["seed"])
 generator.generate_network()
 
 total_gen_time = time.time() - gen_init_time

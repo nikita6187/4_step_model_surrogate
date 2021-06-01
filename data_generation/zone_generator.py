@@ -4,12 +4,14 @@ import random
 
 class ZoneGenerator:
 
-    def __init__(self, num_zones, employed_no_car_proportion_mean=0.25, employed_no_car_proportion_std=0.1,
+    def __init__(self, num_zones, seed, employed_no_car_proportion_mean=0.25, employed_no_car_proportion_std=0.1,
                  workplace_and_employee_bounds=(0, 1500), shopping_bounds=(0, 2000), others_bounds=(0, 2000),
                  workplace_total_per_zone_std=100, work_total_per_zone_mean=1000):
         # Approach:
         # Total workplaces = total employees (=residents)
         # Create distribution of workplaces inverse to total employees for each zone
+
+        random.seed(seed)
 
         # Vars
         self.workplace_and_employee_bounds = workplace_and_employee_bounds

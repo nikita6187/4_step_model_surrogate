@@ -1,5 +1,6 @@
 import platform
 import os
+import random
 import time
 import json
 
@@ -20,7 +21,7 @@ for i in range(nr_of_runs):
         nr_nodes = (max_nr_nodes - min_nr_nodes) * (i / nr_of_runs) + min_nr_nodes
         nr_nodes = int(nr_nodes)
 
-        save_dic[i] = {"nr_nodes" : nr_nodes}
+        save_dic[i] = {"nr_nodes" : nr_nodes, "seed": random.randint(1, 100000000)}
 
 
 
