@@ -2,6 +2,7 @@ import platform
 import os
 import time
 import json
+import random
 
 
 # Hyperparameters
@@ -37,6 +38,7 @@ for i in range(nr_of_runs):
                        "zone_path": zone_path,
                        "coordinate_scaling": 0.3,
                        "link_mapping" : link_mapping,
+                       "seed": random.randint(1, 100000000),
                        }
 
 

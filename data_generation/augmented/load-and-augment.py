@@ -114,8 +114,11 @@ class LoadTNTPNetwork:
 
 class NetworkGenerator:
 
-    def __init__(self, loader, number_of_total_nodes, node_to_zone_ratio=0.1, max_population=1000, max_work=1000,
+    def __init__(self, loader, number_of_total_nodes, seed, node_to_zone_ratio=0.1, max_population=1000, max_work=1000,
                  nr_buslines_per_zone=1, headway_secs=1200.0):
+        # Env setup
+        random.seed(seed)
+        np.random.seed(seed)
 
         # Loader
         self._loader = loader
@@ -127,7 +130,7 @@ class NetworkGenerator:
         self.zone_offset_y = 100.0
         self.max_population = max_population
         self.max_work = max_work
-        self.zone_generator = ZoneGenerator(self.nr_zones)
+        self.zone_generator = ZoneGenerator(self.nr_zones, seed=seed)
         
         # Stop data
         self.stops = []
@@ -480,7 +483,7 @@ loader.load_zones(config["zone_path"])
 
 
 # Generate network
-generator = NetworkGenerator(loader, number_of_total_nodes=config["nr_nodes"])
+generator = NetworkGenerator(loader, number_of_total_nodes=config["nr_nodes"], seed=config["seed"])
 generator.generate(config["link_mapping"])
 
 # Run 4SM
