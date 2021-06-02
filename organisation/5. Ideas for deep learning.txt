@@ -1,0 +1,27 @@
+
+
+
+- Use simple MLP with max graph size
+- Use graph attention networks, with attention using spacial dimension/other similarity
+- Apply GCN layer -> recurrently repeated based on graph size
+- Create extra long distance edges to connect different parts of the network
+- Create layers first for interaction between zones, then between the rest of the edges
+- Try lipschitznorm - https://arxiv.org/pdf/2103.04886.pdf
+- Try randomly wired GNNs- https://arxiv.org/pdf/2103.15565.pdf
+- Add in coordinates as input features (scaled to -1, 1)
+- Try adding in "master" node
+- 
+
+
+
+- Try data augmentation data doesn't work
+		- Make permutations of graphs
+		- Change labeling of nodes (change the id of the node in adjacency matrix)
+		- Could be done on the fly
+		- Should make it more robust
+			- Could be implicit ordering
+			- Could be too focused on procedural generation
+
+
+
+
