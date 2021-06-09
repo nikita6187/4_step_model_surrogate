@@ -589,23 +589,19 @@ init_time_4sm = time.time()
 # Run 4SM
 try:
     Visum.Procedures.Execute()
-
     total_time_4sm = time.time() - init_time_4sm
-
-
-    # Save VISUM file
-    dataset_path_absolute = os.path.abspath(dataset_path)
-    path_to_save = dataset_path_absolute + "\\generated_visum\\" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".VER"
-    Visum.SaveVersion(path_to_save)
-
-
-    # Save network data to a json file
-    saver = NetworkSaver()
-    path_to_save_json = dataset_path + "generated_json/" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
-    saver.save(generator.headway_secs, path_to_save_json, Visum)
-
 except Exception as e:
-    print(e)
+    print(str(current_run_index) + " " + str(e))
+
+# Save VISUM file
+dataset_path_absolute = os.path.abspath(dataset_path)
+path_to_save = dataset_path_absolute + "\\generated_visum\\" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".VER"
+Visum.SaveVersion(path_to_save)
+
+# Save network data to a json file
+saver = NetworkSaver()
+path_to_save_json = dataset_path + "generated_json/" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
+saver.save(generator.headway_secs, path_to_save_json, Visum)
 
 
 # Quit VISUM

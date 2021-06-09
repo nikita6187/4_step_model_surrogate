@@ -10,7 +10,9 @@
 - Try randomly wired GNNs- https://arxiv.org/pdf/2103.15565.pdf
 - Add in coordinates as input features (scaled to -1, 1)
 - Try adding in "master" node
-- 
+- Try DropEdge normalization
+- Try MessageNorm
+- Add hierarchy based on zones/main routes
 
 
 
