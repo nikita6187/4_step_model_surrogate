@@ -18,8 +18,7 @@ class DataLoader:
         return data
 
 
-data_loader = DataLoader(path_to_pickle_dataset=r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_importer\data\test.pickle")
-dataset = data_loader.load_data()
+
 
 
 
