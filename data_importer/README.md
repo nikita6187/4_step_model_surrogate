@@ -6,6 +6,7 @@
 0. Data Converter 
     - Run once, after the data has been generated
     - Takes as input the raw json data, and saves it as a pickle object of a list of networkx graphs
+    - Allow to import multiple folders
 
 <br/>
 
