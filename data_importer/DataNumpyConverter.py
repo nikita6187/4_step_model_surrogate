@@ -15,7 +15,7 @@ class DataNumpyConverter:
     def convert_networkx_to_numpy(self, dataset_in):
         """
         Converts the Networkx objects into numpy arrays.
-        NOTE: it discards all edge information, and only takes node information into account. All numerical node
+        NOTE: it discards all edge information, and only takes numeric node information into account. All numerical node
         features are used as input.
         :param dataset_in: List of (index, networkx) digraphs, each a single training sample.
         :return: List of networks, each entry a tuple of
