@@ -1,5 +1,7 @@
 import networkx as nx
 import numpy as np
+import progressbar
+import numbers
 
 
 class DataNumpyConverter:
@@ -13,28 +15,35 @@ class DataNumpyConverter:
     def convert_networkx_to_numpy(self, dataset_in):
         """
         Converts the Networkx objects into numpy arrays.
-        NOTE: it discards all edge information, and only takes node information into account. All node features are used
-        as input.
+        NOTE: it discards all edge information, and only takes node information into account. All numerical node
+        features are used as input.
         :param dataset_in: List of networkx digraphs, each a single training sample.
-        :return: dataset_input_graph, dataset_output #TODO: finish this specification
+        :return: List of networks, each entry a triple of
+        (adjacency_matrix, input_feature_matrix, output_feature_matrix),
+        input_features_names, output_feature_names (both in order of used in input_feature_matrix and
+        output_feature_matrix respectively)
         """
 
-        dataset_input_adjacency = []
-        dataset_input_node_features = []
-        dataset_output_node_targets = []
+        print("Data Numpy Converter: Converting networkx to numpy.")
 
-        for network in dataset_in:
+        dataset = []  # List of networks, each entry a triple of (adjacency_matrix, input_feature, output_feature)
+        prev_used_input_features = None
+        prev_used_output_features = None
+
+        for network in progressbar.progressbar(dataset_in):
 
             # Get order of nodes for adjacency matrix
             node_order = sorted(network.nodes())
 
             # Get adjacency matrix
             curr_adj = nx.convert_matrix.to_numpy_array(network, nodelist=node_order, weight=1)
-            dataset_input_adjacency.append(curr_adj)
 
             # Get node input features
             curr_input_features = []
+            curr_output_features = []
             feature_order = sorted(list(network.nodes[list(network.nodes)[0]].keys()))  # Used for feature order
+            used_input_features = set()
+            used_output_features = set()
 
             for node in network.nodes:
 
@@ -44,11 +53,52 @@ class DataNumpyConverter:
                                                             "Check iteration!"
 
                 # TODO: get node input features in correct order (excluding output features)
+                curr_input_feature = []
+                for feature, idx in zip(feature_order, range(len(feature_order))):
+                    if feature not in self.output_attributes:
+                        feature_val = network.nodes[node][feature]
+                        if isinstance(feature_val, numbers.Number):
+                            curr_input_feature.append(feature_val)
+                            used_input_features.add((feature, idx))
 
                 # TODO: get node output features in correct order
+                curr_output_feature = []
+                for feature, idx in zip(feature_order, range(len(feature_order))):
+                    if feature in self.output_attributes:
+                        feature_val = network.nodes[node][feature]
+                        if isinstance(feature_val, numbers.Number):
+                            curr_output_feature.append(feature_val)
+                            used_output_features.add((feature, idx))
 
                 # TODO: export correctly
+                curr_input_features.append(np.expand_dims(np.asarray(curr_input_feature), axis=0))
+                curr_output_features.append(np.expand_dims(np.asarray(curr_output_feature), axis=0))
 
+            # TODO: convert correctly to matrix
+            curr_input_features = np.concatenate(curr_input_features, axis=0)
+            curr_output_features = np.concatenate(curr_output_features, axis=0)
+
+            # TODO: do assertions
+            assert curr_input_features.shape[0] == curr_output_features.shape[0] == curr_adj.shape[0], \
+                "Data Numpy Converter: incorrect output shapes"
+            used_input_features = sorted(list(used_input_features))
+            if prev_used_input_features is None:
+                prev_used_input_features = used_input_features
+            assert prev_used_input_features == used_input_features, "Data Numpy Converter: inconsistent input features"
+            if prev_used_output_features is None:
+                prev_used_output_features = used_output_features
+            assert prev_used_output_features == used_output_features, \
+                "Data Numpy Converter: inconsistent output features"
+
+            # TODO: add to total list
+            dataset.append((curr_adj, curr_input_features, curr_output_features))
+
+        # TODO: double check values are correct
+
+        prev_used_input_features = [a for a, b in prev_used_input_features]
+        prev_used_output_features = [a for a, b in prev_used_output_features]
+
+        return dataset, prev_used_input_features, prev_used_output_features
 
 
 
