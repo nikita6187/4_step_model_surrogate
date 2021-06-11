@@ -21,6 +21,7 @@ class DataConverter:
     def import_data(self, draw=False):
 
         print("Data Converter: Starting to process JSON data to networkx objects")
+        index = 0
 
         for data_path in self.paths_to_data_folder:
 
@@ -33,6 +34,9 @@ class DataConverter:
 
                 with open(os.path.join(data_path, json_file_path)) as json_file:
                     curr_network = json.load(json_file)
+
+                # set index
+                index +=1
 
                 # Add nodes
                 G = nx.DiGraph()
@@ -80,7 +84,7 @@ class DataConverter:
                         nx.set_node_attributes(G, {node: {"is_stop": False}})
 
                 # save graph in list
-                self.list_of_networkx_graphs.append(G)
+                self.list_of_networkx_graphs.append((index, G))
 
                 # Draw graph
                 if draw:

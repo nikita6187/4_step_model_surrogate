@@ -12,8 +12,8 @@ class DataRawPreProcessorBase:
     def process_data(self, data_in):
         """
         Processes data.
-        :param data_in: List of networkx digraphs. Each item is one sample to be used in training.
-        :return: List of networkx digraphs. Each item is one sample to be used in training.
+        :param data_in: List of tuples (index, networkx digraph). Each item is one sample to be used in training.
+        :return: List of tuples (index, networkx digraph). Each item is one sample to be used in training.
         """
 
         raise NotImplementedError("DataRawPreProcessorBase: Not implemented")
