@@ -1,7 +1,7 @@
 import networkx as nx
 
 
-class DataRawPreProcessorBase:
+class DataRawPreProcessorRemoveAttributes:
     """
     Removes node and edge attributes.
     """
