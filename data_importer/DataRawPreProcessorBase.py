@@ -13,11 +13,8 @@ class DataRawPreProcessorBase:
         """
         Processes final data before sending into training.
 
-        :param data_in: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
-
-        :return: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        :param data_in: List of tuples (index, networkx digraph). Each item is one sample to be used in training.
+        :return: List of tuples (index, networkx digraph). Each item is one sample to be used in training.
         """
 
         raise NotImplementedError("DataRawPreProcessorBase: Not implemented")
