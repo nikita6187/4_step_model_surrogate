@@ -18,7 +18,7 @@ class DataRawPreProcessorVisualize(DataRawPreProcessorBase):
         self.node_attribute_to_visualize = node_attribute_to_visualize
         self.edge_attribute_to_visualize = edge_attribute_to_visualize
 
-    def process_data(self, data_in):
+    def __call__(self, data_in):
         """
         Processes final data before sending into training.
 
@@ -50,8 +50,6 @@ class DataRawPreProcessorVisualize(DataRawPreProcessorBase):
         weights = None
 
         if self.edge_attribute_to_visualize is not None:
-            edge_attributes = nx.get_edge_attributes(G, self.edge_attribute_to_visualize)
-
             norm_col = max([G[u][v][self.edge_attribute_to_visualize] for u, v in G.edges])
             norm_weight = max([G[u][v][self.edge_attribute_to_visualize] for u, v in G.edges]) / 3
 
@@ -61,8 +59,6 @@ class DataRawPreProcessorVisualize(DataRawPreProcessorBase):
         nx.draw(G, pos=pos, font_weight='bold',
                 connectionstyle='arc3, rad = 0.09', labels=node_labels,
                 edge_color=colors, width=weights)
-
-
 
         plt.show()
 

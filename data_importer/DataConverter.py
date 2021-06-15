@@ -18,7 +18,7 @@ class DataConverter:
         self.path_to_save_pickle_object = path_to_save_pickle_object
         self.list_of_networkx_graphs = []
 
-    def import_data(self, draw=False):
+    def __call__(self, draw=False):
 
         print("Data Converter: Starting to process JSON data to networkx objects")
         index = 0

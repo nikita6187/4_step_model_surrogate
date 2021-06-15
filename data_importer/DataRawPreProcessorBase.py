@@ -9,7 +9,7 @@ class DataRawPreProcessorBase:
         - A number of pre-pocessors can be stacked
     """
 
-    def process_data(self, data_in):
+    def __call__(self, data_in):
         """
         Processes final data before sending into training.
 

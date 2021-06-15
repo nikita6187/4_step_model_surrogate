@@ -9,7 +9,7 @@ class DataFinalProcessorBase:
     - Can also be stacked arbitrarily
     """
 
-    def process_data(self, data_in):
+    def __call__(self, data_in):
         """
         Processes data.
 

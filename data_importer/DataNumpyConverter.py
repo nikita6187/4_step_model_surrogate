@@ -12,7 +12,7 @@ class DataNumpyConverter:
     def __init__(self, output_attributes):
         self.output_attributes = output_attributes
 
-    def convert_networkx_to_numpy(self, dataset_in):
+    def __call__(self, dataset_in):
         """
         Converts the Networkx objects into numpy arrays.
         NOTE: it discards all edge information, and only takes numeric node information into account. All numerical node

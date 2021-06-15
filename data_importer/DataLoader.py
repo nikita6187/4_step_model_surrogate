@@ -12,7 +12,7 @@ class DataLoader:
     def __init__(self, path_to_pickle_dataset):
         self.path_to_pickle_dataset = path_to_pickle_dataset
 
-    def load_data(self):
+    def __call__(self):
         with open(self.path_to_pickle_dataset, 'rb') as handle:
             data = pickle.load(handle)
 
