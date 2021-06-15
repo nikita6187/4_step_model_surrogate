@@ -16,13 +16,14 @@ from data_importer.DataRawPreProcessorIdentity import DataRawPreProcessorIdentit
 from data_importer.DataNumpyConverter import DataNumpyConverter
 from data_importer.DataRawPreProcessorVisualize import DataRawPreProcessorVisualize
 from data_importer.DataRawPreProcessorRemoveAttributes import DataRawPreProcessorRemoveAttributes
+from data_importer.DataRawPreProcessorLineGraph import DataRawPreProcessorLineGraph
 data_loader = DataLoader(path_to_pickle_dataset=r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_importer\data\test.pickle")
 
 
 dataset = data_loader()
 dataset = DataRawPreProcessorIdentity()(dataset)
-dataset = DataRawPreProcessorVisualize(id_to_visualize=1, node_attribute_to_visualize="employed_car",
-                                       edge_attribute_to_visualize="link_prt_volume")(dataset)
+dataset = DataRawPreProcessorVisualize(id_to_visualize=1)(dataset)
+#                                       edge_attribute_to_visualize="link_prt_volume")(dataset) node_attribute_to_visualize="employed_car"
 dataset = DataRawPreProcessorRemoveAttributes(node_attributes_to_remove=["num_links", "pax_board", "pax_alight",
                                                                          "connected_nodes"],
                                               edge_attributes_to_remove=["origin_node_id", "destination_node_id",
@@ -30,6 +31,8 @@ dataset = DataRawPreProcessorRemoveAttributes(node_attributes_to_remove=["num_li
                                                                          'link_prt_t0', 'like_prt_tcur',
                                                                          'link_put_tcur_bus', 'link_put_tcur_walk',
                                                                          'headway'])(dataset)
+dataset = DataRawPreProcessorLineGraph()(dataset)
+dataset = DataRawPreProcessorVisualize(id_to_visualize=1, node_attribute_to_visualize="")(dataset)
 dataset = DataNumpyConverter(["num_links"])(dataset)
 dataset = DataFinalProcessorIdentity()(dataset)
 
