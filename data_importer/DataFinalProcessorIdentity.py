@@ -22,8 +22,7 @@ data_loader = DataLoader(path_to_pickle_dataset=r"D:\Dropbox\Dropbox\Documents\T
 
 dataset = data_loader()
 dataset = DataRawPreProcessorIdentity()(dataset)
-dataset = DataRawPreProcessorVisualize(id_to_visualize=1)(dataset)
-#                                       edge_attribute_to_visualize="link_prt_volume")(dataset) node_attribute_to_visualize="employed_car"
+#                                       edge_attribute_to_visualize="link_prt_volume")(dataset)
 dataset = DataRawPreProcessorRemoveAttributes(node_attributes_to_remove=["num_links", "pax_board", "pax_alight",
                                                                          "connected_nodes"],
                                               edge_attributes_to_remove=["origin_node_id", "destination_node_id",
@@ -31,8 +30,9 @@ dataset = DataRawPreProcessorRemoveAttributes(node_attributes_to_remove=["num_li
                                                                          'link_prt_t0', 'like_prt_tcur',
                                                                          'link_put_tcur_bus', 'link_put_tcur_walk',
                                                                          'headway'])(dataset)
+dataset = DataRawPreProcessorVisualize(id_to_visualize=1, node_attribute_to_visualize="is_zone")(dataset)
 dataset = DataRawPreProcessorLineGraph()(dataset)
-dataset = DataRawPreProcessorVisualize(id_to_visualize=1, node_attribute_to_visualize="")(dataset)
+dataset = DataRawPreProcessorVisualize(id_to_visualize=1, node_attribute_to_visualize="is_zone")(dataset)
 dataset = DataNumpyConverter(["num_links"])(dataset)
 dataset = DataFinalProcessorIdentity()(dataset)
 

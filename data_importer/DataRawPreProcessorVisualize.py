@@ -1,6 +1,7 @@
 from data_importer.DataRawPreProcessorBase import DataRawPreProcessorBase
 import networkx as nx
 import matplotlib.pyplot as plt
+import json
 
 
 class DataRawPreProcessorVisualize(DataRawPreProcessorBase):
@@ -12,7 +13,10 @@ class DataRawPreProcessorVisualize(DataRawPreProcessorBase):
         """
         Init to state which graph to visualize.
         :param id_to_visualize: ID of graph. If ID is not found an error is raised.
-        :param node_attribute_to_visualize: Optionally, specify string name of attribute to visualize.
+        :param node_attribute_to_visualize: Optionally, specify string name of attribute to visualize. Set to True to
+        visualize all attributes.
+        edge_attribute_to_visualize: Optionally, specify string name of attribute to visualize. Must be numeric. Will
+        be converted to colour.
         """
         self.id_to_visualize = id_to_visualize
         self.node_attribute_to_visualize = node_attribute_to_visualize
@@ -42,7 +46,14 @@ class DataRawPreProcessorVisualize(DataRawPreProcessorBase):
 
         node_labels = None
         if self.node_attribute_to_visualize is not None:
-            node_labels = nx.get_node_attributes(G, self.node_attribute_to_visualize)
+            if self.node_attribute_to_visualize is True:
+                node_labels = {}
+                for node in G.nodes.keys():
+                    node_labels[node] = json.dumps(G.nodes[node], indent=0)
+            else:
+                node_labels = nx.get_node_attributes(G, self.node_attribute_to_visualize)
+                for node in node_labels.keys():
+                    node_labels[node] = str(node) + " : " + str(node_labels[node])
 
         pos = {i: (pos_x[i], pos_y[i]) for i in pos_x.keys()}
 
@@ -58,7 +69,7 @@ class DataRawPreProcessorVisualize(DataRawPreProcessorBase):
 
         nx.draw(G, pos=pos, font_weight='bold',
                 connectionstyle='arc3, rad = 0.09', labels=node_labels,
-                edge_color=colors, width=weights)
+                edge_color=colors, width=weights, with_labels=True, font_size=6, font_color=(0.3, 0.3, 0.0))
 
         plt.show()
 

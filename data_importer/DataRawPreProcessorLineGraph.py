@@ -10,6 +10,12 @@ class DataRawPreProcessorLineGraph:
     - All node data is propagated to all outgoing edges
     """
 
+    def __init__(self, coord_offset=(200, 200)):
+        """
+        :param coord_offset: How much should parallel nodes be set apart for vis purposes. (x_offset, y_offset)
+        """
+        self.coord_offset = coord_offset
+
     def __call__(self, data_in):
         """
         - Transforms all networks into line graphs (edges become nodes)
@@ -30,17 +36,19 @@ class DataRawPreProcessorLineGraph:
             for node in graph.nodes:
                 outgoing_edges = graph.out_edges(node)
                 for outgoing_edge in outgoing_edges:
-                    new_edge_attributes[outgoing_edge] = graph.nodes[node]
+                    # Pass node attributes to outgoing edge attributes
+                    new_edge_attributes[outgoing_edge] = graph.nodes[node].copy()
 
+                    # Override x_coord and y_coord with middle of the connecting nodes for vis purposes
                     new_x_coord = (graph.nodes[node]["x_coord"] + graph.nodes[outgoing_edge[1]]["x_coord"])/2.0
                     new_y_coord = (graph.nodes[node]["y_coord"] + graph.nodes[outgoing_edge[1]]["y_coord"]) / 2.0
-
-                    # TODO: override x_coord and y_coord with middle of the connecting nodes for vis purposes
-                    # TODO: something wrong here
                     # Add offset to make visualization easier
-                    offset_x = random.uniform(-200, 200)
-                    offset_y = random.uniform(-200, 200)
-
+                    if outgoing_edge[0] > outgoing_edge[1]:
+                        offset_x = -self.coord_offset[0]
+                        offset_y = self.coord_offset[1]
+                    else:
+                        offset_x = self.coord_offset[0]
+                        offset_y = -self.coord_offset[1]
                     new_edge_attributes[outgoing_edge]["x_coord"] = new_x_coord + offset_x
                     new_edge_attributes[outgoing_edge]["y_coord"] = new_y_coord + offset_y
 
@@ -50,8 +58,6 @@ class DataRawPreProcessorLineGraph:
 
             assert set(new_edge_attributes.keys()) == set(graph.edges.keys()), \
                 "DataRawPreProcessorLineGraph: graph attributes not converted"
-
-            # TODO: something is wrong with attribute passing
 
             # Convert to line graph
             new_graph = nx.generators.line_graph(graph, nx.DiGraph)
