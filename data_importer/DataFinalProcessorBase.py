@@ -11,7 +11,7 @@ class DataFinalProcessorBase:
 
     def __call__(self, data_in):
         """
-        Processes data.
+        Processes final data before sending into training.
 
         :param data_in: List of networks, each entry a tuple of
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)

@@ -11,7 +11,7 @@ class DataRawPreProcessorBase:
 
     def __call__(self, data_in):
         """
-        Processes final data before sending into training.
+        Processes data.
 
         :param data_in: List of tuples (index, networkx digraph). Each item is one sample to be used in training.
         :return: List of tuples (index, networkx digraph). Each item is one sample to be used in training.
