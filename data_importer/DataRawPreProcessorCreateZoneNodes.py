@@ -1,5 +1,6 @@
 import networkx as nx
 import progressbar
+import copy
 
 
 class DataRawPreProcessorCreateZoneNodes:
@@ -7,7 +8,7 @@ class DataRawPreProcessorCreateZoneNodes:
     For each zone creates a new node with bi-directional connection to the previously used node.
     """
 
-    def __init__(self, new_node_offset=(-100, -100), default_node_fill_in_data=None, default_edge_fill_in_data=None):
+    def __init__(self, new_node_offset=(-500, -500), default_node_fill_in_data=None, default_edge_fill_in_data=None):
         self.new_node_offset = new_node_offset
 
         if default_node_fill_in_data is None:
@@ -45,13 +46,15 @@ class DataRawPreProcessorCreateZoneNodes:
         :return: List of tuples (index, networkx digraph). Each item is one sample to be used in training.
         """
 
-        print("DataRawPreProcessorLineGraph: Starting line graph conversion")
+        print("DataRawPreProcessorCreateZoneNodes: Creating new zone nodes")
 
         data_out = []
 
         for index, graph in progressbar.progressbar(data_in):
 
-            for node in graph.nodes:
+            old_nodes = copy.deepcopy(graph.nodes)
+
+            for node in old_nodes:
                 if graph.nodes[node]["is_zone"] is True:
                     new_node_id = max(list(graph.nodes.keys())) + 1
 
@@ -62,16 +65,26 @@ class DataRawPreProcessorCreateZoneNodes:
                     # set old attributes appropriately
                     graph.nodes[node].update({**dict(graph.nodes[node]), **self.default_node_fill_in_data})
 
-                    # TODO: set coordinates correctly
+                    # set coordinates correctly
+                    graph.nodes[new_node_id]['x_coord'] += self.new_node_offset[0]
+                    graph.nodes[new_node_id]['y_coord'] += self.new_node_offset[1]
 
-                    # TODO: create edges
+                    # create edges
+                    graph.add_edge(node, new_node_id)
+                    graph.add_edge(new_node_id, node)
 
-                    print("test")
+                    graph.edges[(node, new_node_id)].update(self.default_edge_fill_in_data)
+                    graph.edges[(new_node_id, node)].update(self.default_edge_fill_in_data)
 
+            # Memory cleaning
+            del old_nodes
 
+            # add to output data
+            data_out.append((index, graph))
 
+            # print("test")
 
-        raise NotImplementedError("DataRawPreProcessorBase: Not implemented")
+        return data_out
 
 
 
