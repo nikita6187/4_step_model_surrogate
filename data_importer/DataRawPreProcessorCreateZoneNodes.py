@@ -82,8 +82,6 @@ class DataRawPreProcessorCreateZoneNodes:
             # add to output data
             data_out.append((index, graph))
 
-            # print("test")
-
         return data_out
 
 
