@@ -39,8 +39,10 @@ dataset = DataRawPreProcessorCreateZoneNodes()(dataset)
 dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
 dataset = DataRawPreProcessorLineGraph()(dataset)
 dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
-dataset = DataRawPreProcessorBucket({"link_prt_volume": [0, 10, 500, 10000]}, delete_old_feature=True)(dataset)[0]
-dataset = DataNumpyConverter(["link_prt_volume"])(dataset)[0]
+dataset, outputs = DataRawPreProcessorBucket({"link_prt_volume": [0, 10, 500, 10000], "link_put_volume": [0, 5, 10000]},
+                                             delete_old_feature=True)(dataset)
+outputs = sorted(outputs)
+dataset = DataNumpyConverter(outputs)(dataset)[0]
 dataset = DataFinalProcessorStandardizeInputs()(dataset, plot_data=False)
 
 print("Finished")
