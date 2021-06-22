@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 
 class DataFinalProcessorStandardizeInputs:
@@ -10,8 +11,7 @@ class DataFinalProcessorStandardizeInputs:
         self.mean = None
         self.std = None
 
-
-    def __call__(self, data_in):
+    def __call__(self, data_in, plot_data=False):
         """
         Standardizes data to be 0 mean and 1 std
 
@@ -24,18 +24,23 @@ class DataFinalProcessorStandardizeInputs:
 
         data_in_n = [x[2] for x in data_in]
 
-        # TODO: do not flatten but keep the last dimension
-        data_flat = np.concatenate(data_in_n).flatten()
+        data_flat = np.concatenate(data_in_n, axis=0)
 
-        self.mean = np.mean(data_flat)
-        self.std = np.std(data_flat)
+        self.mean = np.mean(data_flat, axis=0, keepdims=True)
+        self.std = np.std(data_flat, axis=0, keepdims=True)
 
-        data_out = [x - self.mean for x in data_in_n]   # TODO: check that dim is done correctly
-        data_out = [x/self.std for x in data_out]   # TODO: check that dim is done correctly
+        if plot_data:
+            for i in range(data_flat.shape[1]):
+                plt.title("Dimension: " + str(i))
+                plt.hist(data_flat[:, i])
+                plt.show()
+
+        data_out = [x - self.mean for x in data_in_n]
+        data_out = [x/self.std for x in data_out]
 
         data_out = [(data_in[idx][0], data_in[idx][1], data_out[idx], data_in[idx][3]) for idx in range(len(data_in))]
 
-        # TODO: debug this
+
 
         return data_out
 

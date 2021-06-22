@@ -39,7 +39,7 @@ dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visu
 dataset = DataRawPreProcessorLineGraph()(dataset)
 dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
 dataset = DataNumpyConverter(["link_prt_volume"])(dataset)[0]
-dataset = DataFinalProcessorStandardizeInputs()(dataset)
+dataset = DataFinalProcessorStandardizeInputs()(dataset, plot_data=True)
 
 print("Finished")
 
