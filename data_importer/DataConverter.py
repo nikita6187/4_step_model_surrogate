@@ -4,6 +4,7 @@ import json
 import os
 import progressbar
 import matplotlib.pyplot as plt
+import re
 
 
 class DataConverter:
@@ -28,6 +29,7 @@ class DataConverter:
             # Find json files
             json_files = [pos_json for pos_json in os.listdir(data_path) if pos_json.endswith('.json')]
             assert len(json_files) != 0, "Data Converter: No JSON files found in following data path: " + str(data_path)
+            json_files = self._sort_human(json_files)
 
             # Go through each one, load in and convert to networkx object
             for json_file_path in progressbar.progressbar(json_files):
@@ -101,12 +103,17 @@ class DataConverter:
         with open(self.path_to_save_pickle_object, 'wb') as handle:
             pickle.dump(self.list_of_networkx_graphs, handle)
 
+    def _sort_human(self, l):
+        convert = lambda text: float(text) if text.isdigit() else text
+        alphanum = lambda key: [convert(c) for c in re.split('([-+]?[0-9]*\.?[0-9]*)', key)]
+        l.sort(key=alphanum)
+        return l
+
 
 # Testing
 paths_to_data = [r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_generation\synthetic\datasets\linear_node_15_80_10k\\2021_06_04___09_08_04\generated_json\\"]
 path_to_save_pickle_object = r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_importer\data\test.pickle"
-dc = DataConverter(paths_to_data, path_to_save_pickle_object)
-dc.import_data()
+dc = DataConverter(paths_to_data, path_to_save_pickle_object)()
 
 
 

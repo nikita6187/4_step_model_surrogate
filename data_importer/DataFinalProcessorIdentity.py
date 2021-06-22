@@ -21,6 +21,7 @@ from data_importer.DataRawPreProcessorCreateZoneNodes import DataRawPreProcessor
 data_loader = DataLoader(path_to_pickle_dataset=r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_importer\data\test.pickle")
 
 
+
 dataset = data_loader()
 dataset = DataRawPreProcessorIdentity()(dataset)
 #                                       edge_attribute_to_visualize="link_prt_volume")(dataset)
@@ -31,11 +32,11 @@ dataset = DataRawPreProcessorRemoveAttributes(node_attributes_to_remove=["num_li
                                                                          'link_prt_t0', 'like_prt_tcur',
                                                                          'link_put_tcur_bus', 'link_put_tcur_walk',
                                                                          'headway'])(dataset)
-dataset = DataRawPreProcessorVisualize(id_to_visualize=1, node_attribute_to_visualize="is_zone")(dataset)
+dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
 dataset = DataRawPreProcessorCreateZoneNodes()(dataset)
-dataset = DataRawPreProcessorVisualize(id_to_visualize=1, node_attribute_to_visualize="is_zone")(dataset)
+dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
 dataset = DataRawPreProcessorLineGraph()(dataset)
-dataset = DataRawPreProcessorVisualize(id_to_visualize=1, node_attribute_to_visualize="is_zone")(dataset)
+dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
 dataset = DataNumpyConverter(["num_links"])(dataset)
 dataset = DataFinalProcessorIdentity()(dataset)
 
