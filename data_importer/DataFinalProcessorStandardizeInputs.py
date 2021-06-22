@@ -13,10 +13,11 @@ class DataFinalProcessorStandardizeInputs:
 
     def __call__(self, data_in, plot_data=False):
         """
-        Standardizes data to be 0 mean and 1 std
+        Standardizes data to be 0 mean and 1 std.
 
         :param data_in: List of networks, each entry a tuple of
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        :param plot_data: True or false to plot each dimension in a histogram.
 
         :return: List of networks, each entry a tuple of
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
