@@ -20,6 +20,7 @@ from data_importer.DataRawPreProcessorLineGraph import DataRawPreProcessorLineGr
 from data_importer.DataRawPreProcessorCreateZoneNodes import DataRawPreProcessorCreateZoneNodes
 from data_importer.DataFinalProcessorStandardizeInputs import DataFinalProcessorStandardizeInputs
 from data_importer.DataRawPreProcessorBucket import DataRawPreProcessorBucket
+from data_importer.DataFinalProcessorNormalizeOutput import DataFinalProcessorNormalizeOutput
 data_loader = DataLoader(path_to_pickle_dataset=r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_importer\data\test.pickle")
 
 
@@ -39,11 +40,14 @@ dataset = DataRawPreProcessorCreateZoneNodes()(dataset)
 dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
 dataset = DataRawPreProcessorLineGraph()(dataset)
 dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
-dataset, outputs = DataRawPreProcessorBucket({"link_prt_volume": [0, 10, 500, 10000], "link_put_volume": [0, 5, 10000]},
-                                             delete_old_feature=True)(dataset)
-outputs = sorted(outputs)
+
+#dataset, outputs = DataRawPreProcessorBucket({"link_prt_volume": [0, 10, 500, 10000], "link_put_volume": [0, 5, 10000]},
+#                                             delete_old_feature=True)(dataset)
+#outputs = sorted(outputs)
+outputs = ["link_prt_volume"]
 dataset = DataNumpyConverter(outputs)(dataset)[0]
 dataset = DataFinalProcessorStandardizeInputs()(dataset, plot_data=False)
+dataset = DataFinalProcessorNormalizeOutput(dim_to_normalize=0)(dataset)
 
 print("Finished")
 
