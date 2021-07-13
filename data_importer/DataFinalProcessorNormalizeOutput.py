@@ -22,6 +22,8 @@ class DataFinalProcessorNormalizeOutput:
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
         """
 
+        print("Normalizing outputs")
+
         data_in_n = [x[3] for x in data_in]
 
         data_flat = np.concatenate(data_in_n, axis=0)

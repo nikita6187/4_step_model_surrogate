@@ -13,6 +13,9 @@ class DataLoader:
         self.path_to_pickle_dataset = path_to_pickle_dataset
 
     def __call__(self):
+
+        print("Loading data")
+
         with open(self.path_to_pickle_dataset, 'rb') as handle:
             data = pickle.load(handle)
 

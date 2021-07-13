@@ -28,6 +28,8 @@ class DataFinalProcessorStandardizeInputs:
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
         """
 
+        print("Standardizing inputs")
+
         data_in_n = [x[2] for x in data_in]
 
         data_flat = np.concatenate(data_in_n, axis=0)

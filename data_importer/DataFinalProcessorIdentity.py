@@ -23,7 +23,7 @@ from data_importer.DataRawPreProcessorBucket import DataRawPreProcessorBucket
 from data_importer.DataFinalProcessorNormalizeOutput import DataFinalProcessorNormalizeOutput
 from data_importer.DataRawPreProcessorNormalizeAttribute import DataRawPreProcessorNormalizeAttribute
 data_loader = DataLoader(path_to_pickle_dataset=r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_importer\data\test.pickle")
-
+from data_importer.DataSplitter import DataSplitter
 
 
 dataset = data_loader()
@@ -50,6 +50,8 @@ outputs = ["link_prt_volume"]
 dataset, input_feature_names, output_feature_name = DataNumpyConverter(outputs)(dataset)
 dataset = DataFinalProcessorStandardizeInputs(dims_to_use=list(range(0, 14)))(dataset, plot_data=False)
 dataset = DataFinalProcessorNormalizeOutput(dim_to_normalize=0)(dataset)
+dataset_training, dataset_validation, dataset_test = DataSplitter(training_split=0.6, validation_split=0.2,
+                                                                  test_split=0.2, seed=42)(dataset)
 
 print("Finished")
 

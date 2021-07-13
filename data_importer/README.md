@@ -39,4 +39,7 @@
     - Does e.g. normalization
     - Can also be stacked arbitrarily
 
+<br/>
 
+5. Data Splitter
+   - Takes final dataset and splits into training/validation/test sets
