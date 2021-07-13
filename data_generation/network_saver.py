@@ -132,6 +132,6 @@ class NetworkSaver:
                 network_dic["nodes"][node_id]["pax_alight"][line_id] = route_item.AttValue("PASSALIGHT(AP)")
 
         # Save file
-        # path_to_save_json = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\generated_json\\" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
+        # path_to_save_json = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic_10k\\generated_json\\" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
         with open(path_to_save_json, 'w') as outfile:
             json.dump(network_dic, outfile, indent=4)

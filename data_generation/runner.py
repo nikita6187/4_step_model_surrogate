@@ -15,10 +15,10 @@ import sys
 
 
 # Examples:
-# current_run_file = "synthetic/current_run.json"
-# config_file = "synthetic/gen-config-linear-nodes-15-80.json"
+# current_run_file = "synthetic_10k/current_run.json"
+# config_file = "synthetic_10k/gen-config-linear-nodes-15-80.json"
 # generation_script_file = "D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\
-# 4_step_model_surrogate\\data_generation\\synthetic\\procedural-network-generator.py"
+# 4_step_model_surrogate\\data_generation\\synthetic_10k\\procedural-network-generator.py"
 # dataset_path = TODO
 
 

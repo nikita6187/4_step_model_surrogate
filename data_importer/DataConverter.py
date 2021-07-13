@@ -110,13 +110,6 @@ class DataConverter:
         return l
 
 
-# Testing
-paths_to_data = [r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_generation\synthetic\datasets\linear_node_15_80_10k\\2021_06_04___09_08_04\generated_json\\"]
-path_to_save_pickle_object = r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_importer\data\test.pickle"
-dc = DataConverter(paths_to_data, path_to_save_pickle_object)()
-
-
-
 
 
 

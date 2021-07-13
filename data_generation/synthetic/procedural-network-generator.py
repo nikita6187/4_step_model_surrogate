@@ -26,7 +26,7 @@ Visum = com.Dispatch("Visum.Visum.210")
 C = com.constants
 
 # Load default network
-Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas-full4SM.VER")
+Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic_10k\\basic-canvas-full4SM.VER")
 total_visum_time = time.time() - visum_init_time
 
 
