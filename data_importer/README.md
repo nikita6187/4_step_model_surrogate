@@ -1,5 +1,6 @@
 # Data Importer
 
+See `example.py` for an example.
 
 # Structure
 
