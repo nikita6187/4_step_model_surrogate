@@ -1,6 +1,7 @@
 import numpy as np
 from sklearn.model_selection import train_test_split
 import progressbar
+import random
 
 
 class DataSplitter:
@@ -8,14 +9,18 @@ class DataSplitter:
     Splits data into training, validation and test. Stratified on graph size.
     """
 
-    def __init__(self, training_split, validation_split, test_split, seed):
+    def __init__(self, training_split, validation_split, test_split, debug_output=False):
 
         assert training_split + validation_split + test_split == 1, "DataSplitter: Split does not add up to 1"
 
         self.training_split = training_split
         self.validation_split = validation_split
         self.test_split = test_split
-        self.seed = seed
+        self.debug_output = debug_output
+
+        self.seed = 42   # DO NOT CHANGE THIS
+        random.seed(self.seed)
+        np.random.seed(self.seed)
 
     def __call__(self, data_in):
         """
@@ -40,12 +45,12 @@ class DataSplitter:
             new_group = groups_fine[np.argmin(np.abs(groups_fine - old_group))]
             graph_sizes[graph_sizes == old_group] = new_group
 
-        # TODO: split data and stratify on graph size
+        # Split train+validation and test set
         train_valid_indices, test_indices = train_test_split(data_indices, test_size=self.test_split,
                                                              random_state=self.seed, stratify=graph_sizes,
                                                              shuffle=True)
 
-        # TODO: optimize this!
+        # Preprocess train/valid set graph sizes
         graph_sizes_train_valid = []
         data_indices = np.asarray(data_indices)
 
@@ -53,12 +58,12 @@ class DataSplitter:
             og_index = np.where(data_indices == i)[0][0]
             graph_sizes_train_valid.append(graph_sizes[og_index])  # TODO: use graph sizes from above
 
+        # Split train/validation
         train_indices, valid_indices = train_test_split(train_valid_indices, test_size=self.test_split,
                                                         random_state=self.seed, stratify=graph_sizes_train_valid,
                                                         shuffle=True)
 
-        #  TODO: select correct samples based on indices
-
+        # Select correct samples based on indices
         dataset_train = []
         dataset_validation = []
         dataset_test = []
@@ -74,10 +79,34 @@ class DataSplitter:
             else:
                 raise Exception("DataSplitter: index not in any split: " + str(index))
 
+        # shuffle individual datasets
+        random.shuffle(dataset_train)
+        random.shuffle(dataset_validation)
+        random.shuffle(dataset_test)
 
-        # TODO: shuffle individual datasets?
-        # TODO: clean up
+        # Extra debugs
+        if self.debug_output:
 
-        # TODO: test if it works
+            # Compare histograms, should be similar
+            import matplotlib.pyplot as plt
+            plt.hist([x[1].shape[0] for x in data_in])
+            plt.show()
+            plt.hist([x[1].shape[0] for x in dataset_train])
+            plt.show()
+            plt.hist([x[1].shape[0] for x in dataset_validation])
+            plt.show()
+            plt.hist([x[1].shape[0] for x in dataset_test])
+            plt.show()
+
+        # Do automatic testing for overlaps
+        d1 = [x[0] for x in dataset_train]
+        d2 = [x[0] for x in dataset_validation]
+        d3 = [x[0] for x in dataset_test]
+        d4 = [x[0] for x in data_in]
+
+        assert set(d1).intersection(set(d2)) == set(), "Data Splitter: Train and validation set overlap!"
+        assert set(d2).intersection(set(d3)) == set(), "Data Splitter: Test and validation set overlap!"
+        assert set(d1).intersection(set(d3)) == set(), "Data Splitter: Train and test set overlap!"
+        assert set(d1).union(set(d2)).union(set(d3)) == set(d4), "Data Splitter: Sets do not add up to full dataset!"
 
         return dataset_train, dataset_validation, dataset_test

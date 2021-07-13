@@ -51,7 +51,7 @@ dataset, input_feature_names, output_feature_name = DataNumpyConverter(outputs)(
 dataset = DataFinalProcessorStandardizeInputs(dims_to_use=list(range(0, 14)))(dataset, plot_data=False)
 dataset = DataFinalProcessorNormalizeOutput(dim_to_normalize=0)(dataset)
 dataset_training, dataset_validation, dataset_test = DataSplitter(training_split=0.6, validation_split=0.2,
-                                                                  test_split=0.2, seed=42)(dataset)
+                                                                  test_split=0.2)(dataset)
 
 print("Finished")
 
