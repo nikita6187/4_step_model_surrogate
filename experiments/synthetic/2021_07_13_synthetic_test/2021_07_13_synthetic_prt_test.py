@@ -1,3 +1,4 @@
+from data_importer.DataFinalProcessorFlattenAndPad import DataFinalProcessorFlattenAndPad
 from data_importer.DataFinalProcessorNormalizeOutput import DataFinalProcessorNormalizeOutput
 from data_importer.DataFinalProcessorStandardizeInputs import DataFinalProcessorStandardizeInputs
 from data_importer.DataLoader import DataLoader
@@ -62,8 +63,9 @@ def load_in_data():
     dataset, input_feature_names, output_feature_name = DataNumpyConverter(outputs)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=list(range(0, 14)))(dataset, plot_data=False)
     dataset = DataFinalProcessorNormalizeOutput(dim_to_normalize=0)(dataset)
+    dataset = DataFinalProcessorFlattenAndPad()(dataset)
     dataset_training, dataset_validation, dataset_test = DataSplitter(training_split=0.6, validation_split=0.2,
-                                                                      test_split=0.2)(dataset)
+                                                                      test_split=0.2, debug_output=False)(dataset)
 
     print("Finished Loading data in!")
     return dataset_training, dataset_validation, dataset_test
@@ -72,7 +74,11 @@ def load_in_data():
 dataset_training, dataset_validation, dataset_test = load_in_data()
 # Each dataset of format (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
 
+print("Finished loading in dataset")
+
+# TODO: filter out too large graphs
 
 
+# TODO: add in ML model here
 
 

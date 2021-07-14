@@ -1,7 +1,8 @@
 import numpy as np
+from data_importer.DataFinalProcessorBase import DataFinalProcessorBase
 
 
-class DataFinalProcessorNormalizeOutput:
+class DataFinalProcessorNormalizeOutput(DataFinalProcessorBase):
     """
     Normalizes provided dimension to be between 0 and 1.
     """
