@@ -109,4 +109,9 @@ class DataSplitter:
         assert set(d1).intersection(set(d3)) == set(), "Data Splitter: Train and test set overlap!"
         assert set(d1).union(set(d2)).union(set(d3)) == set(d4), "Data Splitter: Sets do not add up to full dataset!"
 
+        # Do Prints
+        print("Size of train dataset: " + str(len(dataset_train)))
+        print("Size of validation dataset: " + str(len(dataset_validation)))
+        print("Size of test dataset: " + str(len(dataset_test)))
+
         return dataset_train, dataset_validation, dataset_test
