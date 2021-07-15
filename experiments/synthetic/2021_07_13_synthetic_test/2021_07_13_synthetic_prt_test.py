@@ -15,6 +15,7 @@ from data_importer.DataSplitter import DataSplitter
 from experiments.experiment_logger import ExperimentLogger
 import os
 import sys
+from data_importer.DataHelper import DataHelper
 
 
 # Set up logger
@@ -75,9 +76,17 @@ def load_in_data():
 dataset_training, dataset_validation, dataset_test = load_in_data()
 # Each dataset of format (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
 
+data_helper = DataHelper()
+dataset_training = data_helper.merge_adj_and_input(dataset_training)
+training_input, training_target = data_helper.split_inp_out(dataset_training)
+
+
 print("Finished loading in dataset")
 
 
 # TODO: add in ML model here
+
+
+
 
 
