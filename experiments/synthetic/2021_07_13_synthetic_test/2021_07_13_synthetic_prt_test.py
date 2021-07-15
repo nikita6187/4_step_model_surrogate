@@ -16,6 +16,7 @@ from experiments.experiment_logger import ExperimentLogger
 import os
 import sys
 from data_importer.DataHelper import DataHelper
+import numpy as np
 
 
 # Set up logger
@@ -76,17 +77,39 @@ def load_in_data():
 dataset_training, dataset_validation, dataset_test = load_in_data()
 # Each dataset of format (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
 
+# Final data processing
 data_helper = DataHelper()
 dataset_training = data_helper.merge_adj_and_input(dataset_training)
 training_input, training_target = data_helper.split_inp_out(dataset_training)
+dataset_validation = data_helper.merge_adj_and_input(dataset_validation)
+validation_input, validation_target = data_helper.split_inp_out(dataset_validation)
 
 
 print("Finished loading in dataset")
 
 
 # TODO: add in ML model here
+from sklearn.ensemble import RandomForestRegressor
+
+regr = RandomForestRegressor(random_state=0, verbose=2, n_jobs=-1)
+regr.fit(training_input, training_target)
+
+print("Finished training")
+
+print(regr.score(validation_input, validation_target))
+
+from sklearn.metrics import mean_absolute_error as MAE
+print(MAE(validation_target, regr.predict(validation_input)))
+
+print("Finished experiment")
 
 
+from sklearn.ensemble import GradientBoostingRegressor
+reg2 = GradientBoostingRegressor(random_state=0, verbose=1)
+reg2.fit(training_input, training_target)
+print(reg2.score(validation_input, validation_target))
+print(MAE(validation_target, reg2.predict(validation_input)))
 
 
+print("Finished experiment")
 
