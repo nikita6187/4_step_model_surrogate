@@ -64,12 +64,12 @@ def load_in_data():
     dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
     outputs = ["link_prt_volume"]
     dataset, input_feature_names, output_feature_name = DataNumpyConverter(outputs)(dataset)
-    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=200)(dataset)
+    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=30)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=list(range(0, 14)))(dataset, plot_data=False)
     dataset = DataFinalProcessorNormalizeOutput(dim_to_normalize=0)(dataset)
     dataset = DataFinalProcessorFlattenAndPad()(dataset)
     dataset_training, dataset_validation, dataset_test = DataSplitter(training_split=0.6, validation_split=0.2,
-                                                                      test_split=0.2, debug_output=False)(dataset)
+                                                                      test_split=0.2, debug_output=True)(dataset)
     print("Finished Loading data in!")
     return dataset_training, dataset_validation, dataset_test
 
