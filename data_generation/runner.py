@@ -54,7 +54,7 @@ script_path = [sys.executable, sys.argv[3], current_run_file, config_file, sys.a
 init_time = time.time()
 error_messages = ""
 current_processes = []
-max_num_processes = 3   # For 10 scenarios =>  1: 77 seconds, 2: 47 seconds, 3: 44 seconds, 4: 44 seconds, 5: 44 seconds,  10: 42 seconds
+max_num_processes = 1 #TODO: set back to 3   # For 10 scenarios =>  1: 77 seconds, 2: 47 seconds, 3: 44 seconds, 4: 44 seconds, 5: 44 seconds,  10: 42 seconds
 
 
 for i in range(current_run_index, total_number_of_runs):

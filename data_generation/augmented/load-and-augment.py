@@ -12,6 +12,7 @@ import json
 sys.path.append("..")
 from network_saver import NetworkSaver
 from zone_generator import ZoneGenerator
+import pickle
 
 
 # Timing
@@ -28,7 +29,7 @@ dataset_path = sys.argv[3]
 Visum = com.Dispatch("Visum.Visum.210")
 
 # Load default network
-Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic_10k\\basic-canvas-full4SM.VER")
+Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic\\basic-canvas-full4SM.VER")
 
 
 class LoadTNTPNetwork:
@@ -110,6 +111,27 @@ class LoadTNTPNetwork:
 
         s = int(first.split("<NUMBER OF ZONES>")[1].rstrip("\n"))
         self.zones = list(range(s + 1))
+
+
+# TODO: finish XML network
+# TODO: test
+# TODO: add switch
+class LoadXMLNetwork:
+
+    def __init__(self):
+        self.nodes = {}
+        self.links = {}
+        self.zones = []
+
+    def load_nodes(self, path_to_file, coordinate_scaling=1.0):
+        # Load pre-processed pickle file
+        with open(path_to_file, 'rb') as handle:
+            self.nodes = pickle.load(handle)
+
+    def load_links(self, path_to_file):
+        # Load pre-processed pickle file
+        with open(path_to_file, 'rb') as handle:
+            self.links = pickle.load(handle)
 
 
 class NetworkGenerator:
@@ -229,7 +251,10 @@ class NetworkGenerator:
 
         # Generate nodes
         for node_id in self.node_ids_to_generate:
-            new_node = Visum.Net.AddNode(node_id, XCoord=self._loader.nodes[node_id]["x_coord"], YCoord=self._loader.nodes[node_id]["y_coord"])
+            # Add new node, but only use first 11 digits (due to VISUM issues)
+            new_node = Visum.Net.AddNode(node_id, XCoord=float(self._loader.nodes[node_id]["x_coord"]),
+                                         YCoord=float(self._loader.nodes[node_id]["y_coord"]))
+
             self.visum_nodes[node_id] = new_node
             self.id_to_visum_node[node_id] = new_node
 
@@ -241,7 +266,7 @@ class NetworkGenerator:
 
             if (start, end) not in self.visum_links_node_pairs and (end, start) not in self.visum_links_node_pairs:
 
-                link_type = link_mapping[self._loader.links[link_id]["raw_type"]]
+                link_type = link_mapping[str(self._loader.links[link_id]["raw_type"])]
 
                 new_link = Visum.Net.AddLink(link_id, start, end, link_type)
                 new_link_reverse = Visum.Net.Links.ItemByKey(end, start)
@@ -450,13 +475,6 @@ class NetworkGenerator:
             tp2.SetAttValue("HEADWAY", self.headway_secs)
 
 
-# Longer term todos
-# TODO: add augmentation methods
-
-
-init_time = time.time()
-
-
 # Load in parameters
 while os.access(path_to_current_runner, os.W_OK) is False:
     time.sleep(0.05)
@@ -475,11 +493,16 @@ with open(path_to_configs, 'r') as outfile:
 
 
 # Load real network
-loader = LoadTNTPNetwork()
 
-loader.load_nodes(config["node_path"], coordinate_scaling=float(config["coordinate_scaling"]))
-loader.load_links(config["net_path"])
-loader.load_zones(config["zone_path"])
+if "xml_loader" in config.keys():
+    loader = LoadXMLNetwork()
+    loader.load_nodes(config["node_path"], coordinate_scaling=float(config["coordinate_scaling"]))
+    loader.load_links(config["net_path"])
+else:
+    loader = LoadTNTPNetwork()
+    loader.load_nodes(config["node_path"], coordinate_scaling=float(config["coordinate_scaling"]))
+    loader.load_links(config["net_path"])
+    # loader.load_zones(config["zone_path"])
 
 
 # Generate network
