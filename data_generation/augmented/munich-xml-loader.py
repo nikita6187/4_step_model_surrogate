@@ -19,22 +19,21 @@ with open('Transportation Networks/munich/studyNetworkLight.xml', 'rt') as f:
     network_root = tree.getroot()
 
 
-# TODO: node ids are too high
-# TODO: create mapping to lower vals
-
 print("here")
 
 # Parse nodes
 node_root = network_root[0]
 
+coordinate_scaling = 2
+
 nodes_old = {}
 
 for node_child in node_root:
     new_node_id = node_child.get('id')
-    new_node_x = node_child.get('x')
-    new_node_y = node_child.get('y')
+    new_node_x = float(node_child.get('x')) * coordinate_scaling
+    new_node_y = float(node_child.get('y')) * coordinate_scaling
 
-    new_node = {'id': int(new_node_id), 'x_coord': float(new_node_x), 'y_coord': float(new_node_y), 'outgoing_link_ids': [],
+    new_node = {'id': int(new_node_id), 'x_coord': new_node_x, 'y_coord': new_node_y, 'outgoing_link_ids': [],
                 'incoming_link_ids': []}
 
     nodes_old[int(new_node_id)] = new_node
@@ -104,4 +103,30 @@ with open('Transportation Networks/munich/munich_links.pkl', 'rb') as handle:
     t2 = pickle.load(handle)
 
 print("Loading time: " + str(time.time() - init_time_load))
+
+
+graph_time = time.time()
+import networkx as nx
+G = nx.DiGraph()
+
+G.add_nodes_from(list(nodes.keys()))
+
+for edge_id in links.keys():
+    new_edge_id = (links[edge_id]["node_start"], links[edge_id]["node_end"])
+    G.add_edge(links[edge_id]["node_start"], links[edge_id]["node_end"], internal_id=edge_id)
+
+with open('Transportation Networks/munich/munich_networkx.pkl', 'wb') as handle:
+    pickle.dump(G, handle, protocol=pickle.HIGHEST_PROTOCOL)
+
+print("Graph time: " + str(time.time() - graph_time))
+
+graph_load_time = time.time()
+
+with open('Transportation Networks/munich/munich_networkx.pkl', 'rb') as handle:
+    t3 = pickle.load(handle)
+
+print("Graph load time: " + str(time.time() - graph_load_time))
+
+
+
 

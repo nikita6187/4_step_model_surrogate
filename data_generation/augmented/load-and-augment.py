@@ -13,6 +13,7 @@ sys.path.append("..")
 from network_saver import NetworkSaver
 from zone_generator import ZoneGenerator
 import pickle
+import networkx as nx
 
 
 # Timing
@@ -38,6 +39,7 @@ class LoadTNTPNetwork:
         self.nodes = {}
         self.links = {}
         self.zones = []
+        self.networkx = None
 
     def load_nodes(self, path_to_file, max_nr_to_make=np.inf, coordinate_scaling=100000.0):
         # Can be directly imported as CSV
@@ -122,6 +124,7 @@ class LoadXMLNetwork:
         self.nodes = {}
         self.links = {}
         self.zones = []
+        self.networkx = None
 
     def load_nodes(self, path_to_file, coordinate_scaling=1.0):
         # Load pre-processed pickle file
@@ -132,6 +135,11 @@ class LoadXMLNetwork:
         # Load pre-processed pickle file
         with open(path_to_file, 'rb') as handle:
             self.links = pickle.load(handle)
+
+    def load_networkx(self, path_to_file):
+        # Load pre-processed pickle file
+        with open(path_to_file, 'rb') as handle:
+            self.networkx = pickle.load(handle)
 
 
 class NetworkGenerator:
@@ -189,36 +197,53 @@ class NetworkGenerator:
         self.generate_stops()
         self.generate_bus_lines()
 
-    def select_node_and_grow(self, max_iteration_ratio=5):
+    def _select_nodes_random_walk(self, max_iteration_ratio):
         # Note: not very good runtime, useful only for small graphs (~ <=200 nodes)
 
         # Loop breakers
         max_iter = self.number_of_total_nodes * max_iteration_ratio
 
+        print("#nodes to make: " + str(self.number_of_total_nodes))
+
         # Start with random node that has at least 1 outgoing edge
-        current_edge_nodes = [ random.choice([x for x in self._loader.nodes.keys() if len(self._loader.nodes[x]["outgoing_link_ids"]) > 0]) ]
+        current_edge_nodes = [random.choice(
+            [x for x in self._loader.nodes.keys() if len(self._loader.nodes[x]["outgoing_link_ids"]) > 2])]
+
+        if current_edge_nodes is []:
+            current_edge_nodes = [random.choice(
+                [x for x in self._loader.nodes.keys() if len(self._loader.nodes[x]["outgoing_link_ids"]) > 0])]
         self.node_ids_to_generate.extend(current_edge_nodes)
 
         # Add new nodes to subnetwork via a sort of random walk with multiple walking points
         iteration = 0
+        current_node = current_edge_nodes[0]
 
         while len(self.node_ids_to_generate) < self.number_of_total_nodes and iteration < max_iter:
-            
+
+            print("Node ids to gen: " + str(len(self.node_ids_to_generate)))
+
             # Increase iter
             iteration += 1
 
             # Generate potential edge nodes
-            potential_edge_nodes = [x for x in current_edge_nodes if len(self._loader.nodes[x]["outgoing_link_ids"]) > 0]
+            potential_edge_nodes = [x for x in current_edge_nodes if
+                                    len(self._loader.nodes[x]["outgoing_link_ids"]) + len(
+                                        self._loader.nodes[x]["incoming_link_ids"]) > 1]
 
             if len(potential_edge_nodes) == 0:
                 # Try existing nodes if we haven't done that yet
-                potential_edge_nodes = [x for x in self.node_ids_to_generate if len(self._loader.nodes[x]["outgoing_link_ids"]) > 0 and 
-                                                                                len(set(self._loader.nodes[x]["outgoing_link_ids"]) - set(self.link_ids_to_generate)) > 0]
+                potential_edge_nodes = [x for x in self.node_ids_to_generate if
+                                        len(self._loader.nodes[x]["outgoing_link_ids"]) + len(
+                                            self._loader.nodes[x]["incoming_link_ids"]) > 1 and
+                                        len(set(self._loader.nodes[x]["outgoing_link_ids"]).union(
+                                            set(self._loader.nodes[x]["incoming_link_ids"])) - set(
+                                            self.link_ids_to_generate)) > 0]
                 self._node_growing_reset_generated_nodes += 1
 
             if len(potential_edge_nodes) == 0:
                 # Else try selecting a new random edge node from existing nodes
-                potential_edge_nodes = [random.choice([x for x in self._loader.nodes.keys() if len(self._loader.nodes[x]["outgoing_link_ids"]) > 0])]
+                potential_edge_nodes = [random.choice(
+                    [x for x in self._loader.nodes.keys() if len(self._loader.nodes[x]["outgoing_link_ids"]) > 0])]
                 self.node_ids_to_generate.append(current_node)
                 self._node_growing_reset_complete += 1
 
@@ -226,15 +251,17 @@ class NetworkGenerator:
             current_node = random.choice(potential_edge_nodes)
 
             # Select random outgoing link which we haven't created yet
-            new_edge = random.choice( self._loader.nodes[current_node]["outgoing_link_ids"])
+            links_to_use = self._loader.nodes[current_node]["outgoing_link_ids"]
+            links_to_use.extend(self._loader.nodes[current_node]["incoming_link_ids"])
+            new_edge = random.choice(links_to_use)
 
             # Add both to list to generate
             if self._loader.links[new_edge]["node_end"] not in self.node_ids_to_generate:
                 self.node_ids_to_generate.append(self._loader.links[new_edge]["node_end"])
-            
+
             if self._loader.links[new_edge]["node_start"] not in self.node_ids_to_generate:
                 self.node_ids_to_generate.append(self._loader.links[new_edge]["node_start"])
-            
+
             if new_edge not in self.link_ids_to_generate:
                 self.link_ids_to_generate.append(new_edge)
 
@@ -242,6 +269,43 @@ class NetworkGenerator:
             # TODO: check if we should do anything here
 
             current_edge_nodes.append(self._loader.links[new_edge]["node_end"])
+
+    def _select_nodes_dfs(self, max_iteration_ratio, tol=0.9):
+        # do this with networkx
+
+        #  1. do dfs from random node, ensuring number of nodes by cycling max depth
+        start_node = random.choice(
+            [x for x in self._loader.nodes.keys() if len(self._loader.nodes[x]["outgoing_link_ids"]) > 2])
+
+        nodes = []
+        iteration = 0
+
+        # TODO: set upper limit on #nodes
+
+        while iteration < max_iteration_ratio:
+            edges = nx.bfs_edges(self._loader.networkx, start_node, depth_limit=iteration * 2)
+            nodes = [start_node] + [v for u, v in edges]
+
+            if len(nodes) >= self.number_of_total_nodes * tol:
+                break
+
+            iteration += 1
+
+        # 2. extract via subgraph and save appropriately
+        subgraph = self._loader.networkx.subgraph(nodes)
+
+        for node in subgraph.nodes():
+            self.node_ids_to_generate.append(node)
+
+        for edge in subgraph.edges():
+            self.link_ids_to_generate.append(subgraph.edges[edge]['internal_id'])
+
+    def select_node_and_grow(self, max_iteration_ratio=15):
+        if loader.networkx is not None:
+            self._select_nodes_dfs(max_iteration_ratio)
+        else:
+            self._select_nodes_random_walk(max_iteration_ratio)
+
 
     def generate_network_visum(self, link_mapping):
         
@@ -498,6 +562,7 @@ if "xml_loader" in config.keys():
     loader = LoadXMLNetwork()
     loader.load_nodes(config["node_path"], coordinate_scaling=float(config["coordinate_scaling"]))
     loader.load_links(config["net_path"])
+    loader.load_networkx(config["networkx_path"])
 else:
     loader = LoadTNTPNetwork()
     loader.load_nodes(config["node_path"], coordinate_scaling=float(config["coordinate_scaling"]))
