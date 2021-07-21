@@ -33,7 +33,7 @@ class DataRawPreProcessorBucket:
                 for attribute in self.bucket_mapping.keys():
 
                     val = graph.nodes[node][attribute]
-                    bins = np.digitize(val, bins=self.bucket_mapping[attribute]) # Contains only 1 item
+                    bins = np.digitize(val, bins=self.bucket_mapping[attribute])  # Contains only 1 item
 
                     for idx, bin in zip(range(1, len(self.bucket_mapping[attribute])),
                                         self.bucket_mapping[attribute][1:]):
