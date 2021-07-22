@@ -306,7 +306,6 @@ class NetworkGenerator:
         else:
             self._select_nodes_random_walk(max_iteration_ratio)
 
-
     def generate_network_visum(self, link_mapping):
         
         # Remove duplicates
