@@ -81,15 +81,16 @@ dataset_training, dataset_validation, dataset_test = load_in_data()
 # Final data processing
 data_helper = DataHelper()
 dataset_training = data_helper.merge_adj_and_input(dataset_training)
-training_input, training_target = data_helper.split_inp_out(dataset_training)
+training_input, training_target, training_target_mask = data_helper.split_inp_out(dataset_training)
 dataset_validation = data_helper.merge_adj_and_input(dataset_validation)
-validation_input, validation_target = data_helper.split_inp_out(dataset_validation)
+validation_input, validation_target, validation_target_mask = data_helper.split_inp_out(dataset_validation)
 
 
 print("Finished loading in dataset")
 
 
 # TODO: add filtering of 0s from adjacency matrix
+# TODO: add adjacency_mask to RF
 # TODO: add other metrics (F1 score, ...)
 # TODO: do parameter search
 
