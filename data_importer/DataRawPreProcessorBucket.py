@@ -28,8 +28,6 @@ class DataRawPreProcessorBucket:
 
         new_att_names = set()
 
-        # TODO: check that for each bucket a value is created
-
         for index, graph in progressbar.progressbar(data_in):
             for node in graph.nodes:
                 for attribute in self.bucket_mapping.keys():
@@ -37,11 +35,10 @@ class DataRawPreProcessorBucket:
                     val = graph.nodes[node][attribute]
                     bins = np.digitize(val, bins=self.bucket_mapping[attribute])  # Contains only 1 item
 
-                    for idx, bin in zip(range(1, len(self.bucket_mapping[attribute])),
-                                        self.bucket_mapping[attribute][1:]):
+                    for idx, bin in zip(range(0, len(self.bucket_mapping[attribute])),
+                                        self.bucket_mapping[attribute]):
 
-                        new_att_name = str(attribute) + "_" + str(self.bucket_mapping[attribute][idx - 1]) + "_" + \
-                                       str(self.bucket_mapping[attribute][idx])
+                        new_att_name = str(attribute) + "_" + str(self.bucket_mapping[attribute][idx])
                         new_att_names.add(new_att_name)
 
                         if bins == idx:
