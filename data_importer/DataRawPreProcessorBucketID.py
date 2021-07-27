@@ -26,8 +26,6 @@ class DataRawPreProcessorBucketID:
         :return: List of tuples (index, networkx digraph). Each item is one sample to be used in training and a list
         of new attribute names added in.
         """
-        # TODO: update everything
-        # TODO: test everything
 
         print("DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.")
 

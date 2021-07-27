@@ -63,11 +63,6 @@ def load_in_data():
     dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
     dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
-
-    dataset2, outputs = DataRawPreProcessorBucket(
-        {"link_prt_volume": [10, 500, 1000000]},
-        delete_old_feature=True)(dataset)
-
     dataset = DataRawPreProcessorBucketID(
         {"link_prt_volume": [10, 500, 1000000]})(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="link_prt_volume")(dataset)
@@ -114,11 +109,14 @@ print("Validation Acc: " + str(regr.score(np.asarray(validation_input), np.asarr
 
 validation_input_np = np.asarray(validation_input)
 validation_target_np = np.asarray(validation_target)
+validation_target_mask_np = np.asarray(validation_target_mask)
 pred = regr.predict(validation_input_np)
 
 training_input_np = np.asarray(training_input)
 training_target_np = np.asarray(training_target)
+training_target_mask_np = np.asarray(training_target_mask)
 training_pred = regr.predict(training_input_np)
+
 
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import classification_report
