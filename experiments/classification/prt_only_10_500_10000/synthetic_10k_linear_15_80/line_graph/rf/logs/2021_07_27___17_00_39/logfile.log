@@ -1,0 +1,58 @@
+Connected to pydev debugger (build 211.7142.13)
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:16 Time:  0:00:16
+DataRawPreProcessorLineGraph: Starting line graph conversion
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:44 Time:  0:00:44
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:07 Time:  0:00:07
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:08 Time:  0:00:08
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:16 Time:  0:00:16
+Data Numpy Converter: Converting networkx to numpy.
+100% (9994 of 9994) |####################| Elapsed Time: 0:01:14 Time:  0:01:14
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+% Removed: 4.8228937362417446
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+100% (9512 of 9512) |####################| Elapsed Time: 0:00:04 Time:  0:00:04
+Splitting Dataset
+100% (7609 of 7609) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+100% (9512 of 9512) |####################| Elapsed Time: 0:00:01 Time:  0:00:01
+Size of train dataset: 6087
+Size of validation dataset: 1522
+Size of test dataset: 1903
+Finished Loading data in!
+100% (6087 of 6087) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+100% (1522 of 1522) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+Finished loading in dataset
+Finished RF training
+Training Acc: 0.0036142598981435846
+Validation Acc: 0.0
+Overall Training Acc: 0.7394276289834744
+Overall Validation Acc: 0.5435747363004888
+Validation scores:
+              precision    recall  f1-score   support
+
+           0       0.57      0.89      0.69   48180.0
+           1       0.45      0.25      0.32   30162.0
+           2       0.31      0.01      0.02   14946.0
+
+    accuracy                           0.54   93288.0
+   macro avg       0.44      0.38      0.34   93288.0
+weighted avg       0.49      0.54      0.46   93288.0
+
+Training scores:
+              precision    recall  f1-score   support
+
+           0       0.70      0.98      0.82  190796.0
+           1       0.81      0.62      0.70  115946.0
+           2       0.98      0.20      0.33   58266.0
+
+    accuracy                           0.74  365008.0
+   macro avg       0.83      0.60      0.62  365008.0
+weighted avg       0.78      0.74      0.70  365008.0
+
+Finished RF experiment
+
+Process finished with exit code 0

@@ -1,0 +1,95 @@
+"C:\Program Files\Python37\python.exe" "C:\Program Files\JetBrains\PyCharm 2021.1.1\plugins\python\helpers\pydev\pydevd.py" --multiproc --qt-support=auto --client 127.0.0.1 --port 55945 --file "D:/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/synthetic_10k_linear_15_80/line_graph/rf/2021_07_27_class_prt_only_synthetic_lg_rf.py"
+Connected to pydev debugger (build 211.7142.13)
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:16 Time:  0:00:16
+DataRawPreProcessorLineGraph: Starting line graph conversion
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:45 Time:  0:00:45
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:08 Time:  0:00:08
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:07 Time:  0:00:07
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:17 Time:  0:00:17
+Data Numpy Converter: Converting networkx to numpy.
+100% (9994 of 9994) |####################| Elapsed Time: 0:01:15 Time:  0:01:15
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+% Removed: 17.560536321793077
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+100% (8239 of 8239) |####################| Elapsed Time: 0:00:03 Time:  0:00:03
+Splitting Dataset
+100% (6591 of 6591) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+100% (8239 of 8239) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+Size of train dataset: 5272
+Size of validation dataset: 1319
+Size of test dataset: 1648
+Finished Loading data in!
+100% (5272 of 5272) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+100% (1319 of 1319) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+Finished loading in dataset
+Finished RF training
+Training Acc: 0.015364188163884674
+Validation Acc: 0.0
+Overall Training Acc: 0.7853574773649703
+Overall Validation Acc: 0.5416517216642754
+Validation scores:
+              precision    recall  f1-score   support
+           0       0.57      0.87      0.69   34225.0
+           1       0.43      0.30      0.36   21190.0
+           2       0.37      0.02      0.03   11497.0
+    accuracy                           0.54   66912.0
+   macro avg       0.46      0.40      0.36   66912.0
+weighted avg       0.50      0.54      0.47   66912.0
+Training scores:
+              precision    recall  f1-score   support
+           0       0.75      0.98      0.85  138015.0
+           1       0.83      0.73      0.77   84744.0
+           2       0.99      0.32      0.48   46293.0
+    accuracy                           0.79  269052.0
+   macro avg       0.86      0.67      0.70  269052.0
+weighted avg       0.82      0.79      0.76  269052.0
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 17.560536321793077
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+Splitting Dataset
+Size of train dataset: 5272
+Size of validation dataset: 1319
+Size of test dataset: 1648
+Finished Loading data in!
+Finished loading in dataset
+Finished RF training
+Training Acc: 0.015364188163884674
+Validation Acc: 0.0
+Overall Training Acc: 0.7853574773649703
+Overall Validation Acc: 0.5416517216642754
+Validation scores:
+              precision    recall  f1-score   support
+
+           0       0.57      0.87      0.69   34225.0
+           1       0.43      0.30      0.36   21190.0
+           2       0.37      0.02      0.03   11497.0
+
+    accuracy                           0.54   66912.0
+   macro avg       0.46      0.40      0.36   66912.0
+weighted avg       0.50      0.54      0.47   66912.0
+
+Training scores:
+              precision    recall  f1-score   support
+
+           0       0.75      0.98      0.85  138015.0
+           1       0.83      0.73      0.77   84744.0
+           2       0.99      0.32      0.48   46293.0
+
+    accuracy                           0.79  269052.0
+   macro avg       0.86      0.67      0.70  269052.0
+weighted avg       0.82      0.79      0.76  269052.0
+
+Finished RF experiment
+C:\Program Files\Python37\lib\site-packages\joblib\_memmapping_reducer.py:608: UserWarning: Failed to delete temporary folder: C:\Users\nmaka\AppData\Local\Temp\joblib_memmapping_folder_20904_6cbf0df03e1f4d018a5e9d4fd0f7b48e_fed13cfeecd3477e9faeb371823c5b3f
+  .format(pool_subfolder))

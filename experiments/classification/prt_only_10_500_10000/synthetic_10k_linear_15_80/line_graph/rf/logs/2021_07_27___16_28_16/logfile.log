@@ -1,0 +1,46 @@
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:15 Time:  0:00:15
+DataRawPreProcessorLineGraph: Starting line graph conversion
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:44 Time:  0:00:44
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:07 Time:  0:00:07
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:08 Time:  0:00:08
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:16 Time:  0:00:16
+Data Numpy Converter: Converting networkx to numpy.
+100% (9994 of 9994) |####################| Elapsed Time: 0:01:13 Time:  0:01:13
+100% (9994 of 9994) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+% Removed: 1.4208525115069042
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+100% (9852 of 9852) |####################| Elapsed Time: 0:00:05 Time:  0:00:05
+Splitting Dataset
+100% (7881 of 7881) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+100% (9852 of 9852) |####################| Elapsed Time: 0:00:01 Time:  0:00:01
+Size of train dataset: 6304
+Size of validation dataset: 1577
+Size of test dataset: 1971
+Finished Loading data in!
+100% (6304 of 6304) |####################| Elapsed Time: 0:00:01 Time:  0:00:01
+100% (1577 of 1577) |####################| Elapsed Time: 0:00:00 Time:  0:00:00
+Finished loading in dataset
+Finished RF training
+Training Acc: 0.0031725888324873096
+Validation Acc: 0.0
+Overall Training Acc: 0.724058511984831
+Overall Validation Acc: 0.5605301280294429
+Validation scores:
+              precision    recall  f1-score   support
+
+           0       0.58      0.91      0.71   55197.0
+           1       0.44      0.21      0.29   31429.0
+           2       0.33      0.01      0.02   15538.0
+
+    accuracy                           0.56  102164.0
+   macro avg       0.45      0.38      0.34  102164.0
+weighted avg       0.50      0.56      0.48  102164.0
+
+Finished RF experiment
+
+Process finished with exit code 0

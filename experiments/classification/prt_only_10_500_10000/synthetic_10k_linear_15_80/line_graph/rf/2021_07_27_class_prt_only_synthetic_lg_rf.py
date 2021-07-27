@@ -67,8 +67,8 @@ def load_in_data():
         {"link_prt_volume": [10, 500, 1000000]})(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset, input_feature_names, output_feature_name = DataNumpyConverter("link_prt_volume")(dataset)
-    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=30)(dataset)
-    dataset = DataFinalProcessorStandardizeInputs(dims_to_use=list(range(0, 14)))(dataset, plot_data=False)
+    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=100)(dataset)
+    dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 5, 6, 7, 9, 10, 11])(dataset, plot_data=False)
     dataset = DataFinalProcessorFlattenAndPad()(dataset)
     dataset_training, dataset_validation, dataset_test = DataSplitter(training_split=0.6, validation_split=0.2,
                                                                       test_split=0.2, debug_output=False)(dataset)
@@ -89,17 +89,14 @@ validation_input, validation_target, validation_target_mask = data_helper.split_
 
 print("Finished loading in dataset")
 
-
-# TODO: add filtering of 0s from adjacency matrix
-# TODO: add adjacency_mask to RF
-# TODO: add other metrics (F1 score, ...)
 # TODO: do parameter search
 
 # ML model here
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.multioutput import MultiOutputClassifier
 
-regr = MultiOutputClassifier(RandomForestClassifier(max_depth=20, max_samples=1000, n_estimators=50, random_state=0, verbose=0, n_jobs=-1))
+regr = MultiOutputClassifier(RandomForestClassifier(max_depth=50, max_samples=3000, n_estimators=100,
+                                                    random_state=0, verbose=0, n_jobs=-1))
 regr.fit(training_input, training_target)
 
 print("Finished RF training")
@@ -120,11 +117,19 @@ training_pred = regr.predict(training_input_np)
 
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import classification_report
-print("Overall Validation Acc: " + str(accuracy_score(validation_target_np.flatten(), pred.flatten())))
-print("Overall Training Acc: " + str(accuracy_score(training_target_np.flatten(), training_pred.flatten())))
-print("Overall Validation Acc on first 5 cols: " + str(classification_report(validation_target_np.flatten(), pred.flatten())))
+print("Overall Training Acc: " + str(accuracy_score(training_target_np.flatten(), training_pred.flatten(),
+                                                    sample_weight=training_target_mask_np.flatten())))
 
-print("Overall Validation Acc: " + str(accuracy_score(validation_target_np.flatten(), pred.flatten())))
+print("Overall Validation Acc: " + str(accuracy_score(validation_target_np.flatten(), pred.flatten(),
+                                                      sample_weight=validation_target_mask_np.flatten())))
+
+print("Validation scores:")
+print(classification_report(validation_target_np.flatten(), pred.flatten(),
+                            sample_weight=validation_target_mask_np.flatten()))
+
+print("Training scores:")
+print(classification_report(training_target_np.flatten(), training_pred.flatten(),
+                            sample_weight=training_target_mask_np.flatten()))
 
 
 print("Finished RF experiment")

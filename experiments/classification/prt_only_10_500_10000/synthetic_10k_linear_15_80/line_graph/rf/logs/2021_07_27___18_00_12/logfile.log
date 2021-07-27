@@ -1,0 +1,43 @@
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 17.560536321793077
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+Splitting Dataset
+Size of train dataset: 5272
+Size of validation dataset: 1319
+Size of test dataset: 1648
+Finished Loading data in!
+Finished loading in dataset
+Finished RF training
+Training Acc: 0.015933232169954476
+Validation Acc: 0.0
+Overall Training Acc: 0.7851902234512288
+Overall Validation Acc: 0.5415919416547107
+Validation scores:
+              precision    recall  f1-score   support
+
+           0       0.57      0.87      0.69   34225.0
+           1       0.43      0.30      0.36   21190.0
+           2       0.38      0.02      0.03   11497.0
+
+    accuracy                           0.54   66912.0
+   macro avg       0.46      0.40      0.36   66912.0
+weighted avg       0.50      0.54      0.47   66912.0
+
+Training scores:
+              precision    recall  f1-score   support
+
+           0       0.75      0.98      0.85  138015.0
+           1       0.83      0.73      0.77   84744.0
+           2       0.99      0.32      0.48   46293.0
+
+    accuracy                           0.79  269052.0
+   macro avg       0.86      0.67      0.70  269052.0
+weighted avg       0.82      0.79      0.76  269052.0
+
+Finished RF experiment
