@@ -28,6 +28,8 @@ class DataRawPreProcessorBucket:
 
         new_att_names = set()
 
+        # TODO: check that for each bucket a value is created
+
         for index, graph in progressbar.progressbar(data_in):
             for node in graph.nodes:
                 for attribute in self.bucket_mapping.keys():

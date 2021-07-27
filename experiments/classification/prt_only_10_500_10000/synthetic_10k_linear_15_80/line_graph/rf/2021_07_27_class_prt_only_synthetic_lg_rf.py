@@ -12,6 +12,7 @@ from data_importer.DataRawPreProcessorNormalizeAttribute import DataRawPreProces
 from data_importer.DataRawPreProcessorRemoveAttributes import DataRawPreProcessorRemoveAttributes
 from data_importer.DataRawPreProcessorVisualize import DataRawPreProcessorVisualize
 from data_importer.DataSplitter import DataSplitter
+from data_importer.DataRawPreProcessorBucketID import DataRawPreProcessorBucketID
 from experiments.experiment_logger import ExperimentLogger
 import os
 import sys
@@ -62,10 +63,15 @@ def load_in_data():
     dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
     dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
-    dataset, outputs = DataRawPreProcessorBucket(
+
+    dataset2, outputs = DataRawPreProcessorBucket(
         {"link_prt_volume": [10, 500, 1000000]},
         delete_old_feature=True)(dataset)
-    dataset, input_feature_names, output_feature_name = DataNumpyConverter(outputs)(dataset)
+
+    dataset = DataRawPreProcessorBucketID(
+        {"link_prt_volume": [10, 500, 1000000]})(dataset)
+    dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="link_prt_volume")(dataset)
+    dataset, input_feature_names, output_feature_name = DataNumpyConverter("link_prt_volume")(dataset)
     dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=30)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=list(range(0, 14)))(dataset, plot_data=False)
     dataset = DataFinalProcessorFlattenAndPad()(dataset)
