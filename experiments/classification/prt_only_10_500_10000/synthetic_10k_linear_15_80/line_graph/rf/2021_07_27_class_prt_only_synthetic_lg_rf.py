@@ -43,7 +43,7 @@ def load_in_data():
     }
 
     # Load in Data
-    dataset = DataLoader(path_to_pickle_dataset=r"/experiments/data/synthetic_10k/2021_07_13/2021_07_13_10k_synthetic.pickle")()
+    dataset = DataLoader(path_to_pickle_dataset=r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\experiments\data\synthetic_10k\2021_07_13\2021_07_13_10k_synthetic.pickle")()
     dataset = DataRawPreProcessorIdentity()(dataset)
     #                                       edge_attribute_to_visualize="link_prt_volume")(dataset)
     dataset = DataRawPreProcessorRemoveAttributes(node_attributes_to_remove=["num_links", "pax_board", "pax_alight",
@@ -63,7 +63,7 @@ def load_in_data():
     dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="is_zone")(dataset)
     dataset, outputs = DataRawPreProcessorBucket(
-        {"link_prt_volume": [0, 10, 500, 2000, 1000000]},
+        {"link_prt_volume": [10, 500, 1000000]},
         delete_old_feature=True)(dataset)
     dataset, input_feature_names, output_feature_name = DataNumpyConverter(outputs)(dataset)
     dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=30)(dataset)
@@ -73,6 +73,7 @@ def load_in_data():
                                                                       test_split=0.2, debug_output=False)(dataset)
     print("Finished Loading data in!")
     return dataset_training, dataset_validation, dataset_test
+
 
 dataset_training, dataset_validation, dataset_test = load_in_data()
 # Each dataset of format (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
@@ -113,9 +114,13 @@ training_target_np = np.asarray(training_target)
 training_pred = regr.predict(training_input_np)
 
 from sklearn.metrics import accuracy_score
+from sklearn.metrics import classification_report
 print("Overall Validation Acc: " + str(accuracy_score(validation_target_np.flatten(), pred.flatten())))
 print("Overall Training Acc: " + str(accuracy_score(training_target_np.flatten(), training_pred.flatten())))
-print("Overall Validation Acc on first 5 cols: " + str(accuracy_score(validation_target_np[:,0:5].flatten(), pred[:,0:5].flatten())))
+print("Overall Validation Acc on first 5 cols: " + str(classification_report(validation_target_np.flatten(), pred.flatten())))
+
+print("Overall Validation Acc: " + str(accuracy_score(validation_target_np.flatten(), pred.flatten())))
+
 
 print("Finished RF experiment")
 

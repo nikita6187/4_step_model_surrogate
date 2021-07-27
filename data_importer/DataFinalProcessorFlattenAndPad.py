@@ -15,7 +15,8 @@ class DataFinalProcessorFlattenAndPad(DataFinalProcessorBase):
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
 
         :return: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, (adjacency_matrix, mask), input_feature_matrix, output_feature_matrix), with mask being ones for valid
+        nodes and 0 for invalid.
         """
 
         print("DataFinalProcessorFlattenAndPad starting")
@@ -41,12 +42,17 @@ class DataFinalProcessorFlattenAndPad(DataFinalProcessorBase):
             inpu_out = np.pad(inpu, ((0, pad_inp[0]), (0, pad_inp[1])), 'constant', constant_values=0)
             outp_out = np.pad(outp, ((0, pad_out[0]), (0, pad_out[1])), 'constant', constant_values=0)
 
+            # Add mask for adjacency matrix
+            adj_mask_out = np.ones(adj.shape)
+            adj_mask_out = np.pad(adj_mask_out, ((0, pad_adj[0]), (0, pad_adj[1])), 'constant', constant_values=0)
+
             # then flatten
             adj_out = adj_out.flatten()
             inpu_out = inpu_out.flatten()
             outp_out = outp_out.flatten()
+            adj_mask_out = adj_mask_out.flatten()
 
-            data_out.append((index, adj_out, inpu_out, outp_out))
+            data_out.append((index, (adj_out, adj_mask_out), inpu_out, outp_out))
 
         return data_out
 
