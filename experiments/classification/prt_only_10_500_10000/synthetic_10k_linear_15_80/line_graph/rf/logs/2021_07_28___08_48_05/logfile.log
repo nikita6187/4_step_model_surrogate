@@ -1,0 +1,21 @@
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 17.560536321793077
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+Splitting Dataset
+Size of train dataset: 5272
+Size of validation dataset: 1319
+Size of test dataset: 1648
+Finished Loading data in!
+Finished loading in dataset
+Starting majority class experiment
+Traceback (most recent call last):
+  File "D:/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/synthetic_10k_linear_15_80/line_graph/rf/2021_07_27_class_prt_only_synthetic_lg_rf.py", line 145, in <module>
+    most_common_class = np.argmax(np.bincount(training_target_np))
+  File "<__array_function__ internals>", line 6, in bincount
+ValueError: object too deep for desired array

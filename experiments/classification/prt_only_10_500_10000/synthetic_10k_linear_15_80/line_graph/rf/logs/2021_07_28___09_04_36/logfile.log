@@ -1,0 +1,28 @@
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 0.0
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+Splitting Dataset
+Size of train dataset: 6396
+Size of validation dataset: 1599
+Size of test dataset: 1999
+Finished Loading data in!
+Finished loading in dataset
+Finished RF training
+Traceback (most recent call last):
+  File "D:/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/synthetic_10k_linear_15_80/line_graph/rf/2021_07_27_class_prt_only_synthetic_lg_rf.py", line 114, in <module>
+    print("Training Acc: " + str(regr.score(np.asarray(training_input), np.asarray(training_target))))
+  File "C:\Program Files\Python37\lib\site-packages\sklearn\base.py", line 500, in score
+    return accuracy_score(y, self.predict(X), sample_weight=sample_weight)
+  File "C:\Program Files\Python37\lib\site-packages\sklearn\utils\validation.py", line 63, in inner_f
+    return f(*args, **kwargs)
+  File "C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py", line 202, in accuracy_score
+    y_type, y_true, y_pred = _check_targets(y_true, y_pred)
+  File "C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py", line 100, in _check_targets
+    raise ValueError("{0} is not supported".format(y_type))
+ValueError: multiclass-multioutput is not supported
