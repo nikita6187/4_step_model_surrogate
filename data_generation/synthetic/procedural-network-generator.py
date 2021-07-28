@@ -26,7 +26,7 @@ Visum = com.Dispatch("Visum.Visum.210")
 C = com.constants
 
 # Load default network
-Visum.LoadVersion("D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\data_generation\\synthetic_10k\\basic-canvas-full4SM.VER")
+Visum.LoadVersion(r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_generation\synthetic\basic-canvas-full4SM.VER")
 total_visum_time = time.time() - visum_init_time
 
 
@@ -35,7 +35,7 @@ class GenerateNetwork:
     def __init__(self, seed, nr_nodes_min=50, nr_nodes_max=80, node_to_zone_ratio=0.1, node_generation_range=4000.0,
                  zone_offset_x=100.0, zone_offset_y=0.0, max_population=1000, max_work=1000, nr_buslines_per_zone=1,
                  headway_secs=1200.0, route_n_neighbours=7, route_more_varied=False, link_type_major=1,
-                 link_type_minor=2, minor_roads_to_nodes_ratio=0.03):
+                 link_type_minor=2, minor_roads_to_nodes_ratio=0.03, minor_non_connected_roads_to_nodes_ratio=0.45):
         # Env setup
         random.seed(seed)
         np.random.seed(seed)
@@ -62,6 +62,7 @@ class GenerateNetwork:
         self.route_n_neighbours = route_n_neighbours
         self.route_more_varied = route_more_varied
         self.minor_roads_to_nodes_ratio = minor_roads_to_nodes_ratio
+        self.minor_non_connected_roads_to_nodes_ratio = minor_non_connected_roads_to_nodes_ratio
 
         # Nr of nodes to generate
         self.nr_nodes = random.randint(nr_nodes_min, nr_nodes_max)
@@ -95,7 +96,9 @@ class GenerateNetwork:
         self._generate_zones()
         self._create_main_routes()
         self._create_side_routes()
+        self._create_side_routes_non_connected()
         self._delete_nodes_without_links()
+        self._split_links()
 
         self._create_stops()
         self._create_bus_lines()
@@ -237,7 +240,6 @@ class GenerateNetwork:
 
     def create_route_between_zones(self, node_of_zoneA, node_of_zoneB, neighbours_to_consider, link_type,
                                    more_varied_routes):
-
 
         nodes_in_route = []
 
@@ -414,7 +416,7 @@ class GenerateNetwork:
 
                 self.zones_connected.append((zoneB, zoneB))
 
-    def _create_side_routes(self):
+    def _create_side_routes(self, max_dist_radius=0.35):
 
         # create minor routes in between as well
         radius = self.get_network_radius()
@@ -428,19 +430,63 @@ class GenerateNetwork:
             # check max distance, so that connecting nodes max 0.35 of radius
             dist = self.get_distance_between_nodes(nodeA, nodeB)
 
-            if dist < 0.35 * radius:
+            if dist < max_dist_radius * radius:
                 self.create_route_between_zones(nodeA, nodeB,  self.route_n_neighbours,
                                                 link_type=self.link_type_minor, more_varied_routes=True)
 
-    def _delete_nodes_without_links(self):
+    def _create_side_routes_non_connected(self, max_dist_radius=0.35):
+
+        # create minor routes in between as well
+        radius = self.get_network_radius()
+
+        for idx in range(round(self.minor_non_connected_roads_to_nodes_ratio * len(self.nodes))):
+
+            # Select two random nodes and create route between them
+            isolated_nodes = [x for x in self.nodes if x not in self.nodes_connected]
+
+            if len(isolated_nodes) > 0:
+                nodeA = random.choice(isolated_nodes)
+                nodeB = random.choice(self.nodes_connected)
+
+                # check max distance, so that connecting nodes max 0.35 of radius
+                dist = self.get_distance_between_nodes(nodeA, nodeB)
+
+                if dist < max_dist_radius * radius:
+                    self.create_route_between_zones(nodeA, nodeB, self.route_n_neighbours,
+                                                    link_type=self.link_type_minor, more_varied_routes=False)
+
+    def _delete_nodes_without_links(self, max_dist_radius=0.05):
 
         # remove isolated nodes
-        isolated_nodes = list(Visum.Net.Nodes.GetFilteredSet("[NUMLINKS] = 0").GetAll)
+        # isolated_nodes = list(Visum.Net.Nodes.GetFilteredSet("[NUMLINKS] = 0").GetAll)
+
+        isolated_nodes = [x for x in self.nodes if x not in self.nodes_connected]
 
         for node in isolated_nodes:
-            Visum.Net.RemoveNode(node)
-            if node in self.nodes:
-                self.nodes.remove(node)
+
+            # TODO: instead try linking to next connected node if within some radius
+            dist = self._get_distances_of_group_to_node(self.nodes_connected, node)
+
+            closest_node, closest_dist = dist[0]
+
+            # TODO: get closest connected node
+            if closest_dist <= self.get_network_radius() * max_dist_radius:
+
+                # TODO: connect if within radius
+                new_link = Visum.Net.AddLink(self.link_id, node, closest_node, self.link_type_minor)
+                self.link_id += 1
+                self.nodes_connected.append(closest_node)
+                self.links.append(new_link)
+
+            else:
+                Visum.Net.RemoveNode(node)
+                if node in self.nodes:
+                    self.nodes.remove(node)
+
+    # TODO: split links until enough nodes
+    def _split_links(self):
+        # TODO: check SplitAtPosition method of links from VISUM
+
 
     def _create_stops(self):
 
@@ -600,7 +646,7 @@ Visum.SaveVersion(path_to_save)
 # Save network data to a json file
 saver = NetworkSaver()
 path_to_save_json = dataset_path + "generated_json/" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
-saver.save(generator.headway_secs, path_to_save_json, Visum)
+saver.save(generator.headway_secs, path_to_save_json, Visum, generator=generator, verbose=True)
 
 
 # Quit VISUM

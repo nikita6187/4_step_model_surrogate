@@ -3,7 +3,7 @@ import json
 
 class NetworkSaver:
 
-    def save(self, headway_secs, path_to_save_json, Visum):
+    def save(self, headway_secs, path_to_save_json, Visum, generator=None, verbose=False):
 
         network_dic = {}
 
@@ -12,6 +12,11 @@ class NetworkSaver:
         # add in all nodes
         network_dic["nodes"] = {}
         node_values = list(Visum.Net.Nodes.GetMultipleAttributes(['NO', 'XCOORD', 'YCOORD', 'NUMLINKS']))
+
+        if verbose:
+            print("Number of nodes actually generated: " + str(len(node_values)))
+            if generator is not None:
+                print("Number of nodes aimed: " + str(generator.nr_nodes))
 
         for node_id, node_xcoord, node_ycoord, node_numlinks in node_values:
             network_dic["nodes"][int(node_id)] = {}
