@@ -35,7 +35,7 @@ class GenerateNetwork:
     def __init__(self, seed, nr_nodes_min=50, nr_nodes_max=80, node_to_zone_ratio=0.1, node_generation_range=4000.0,
                  zone_offset_x=100.0, zone_offset_y=0.0, max_population=1000, max_work=1000, nr_buslines_per_zone=1,
                  headway_secs=1200.0, route_n_neighbours=7, route_more_varied=False, link_type_major=1,
-                 link_type_minor=2, minor_roads_to_nodes_ratio=0.03, minor_non_connected_roads_to_nodes_ratio=0.45):
+                 link_type_minor=2, minor_roads_to_nodes_ratio=0.02, minor_non_connected_roads_to_nodes_ratio=0.1):
         # Env setup
         random.seed(seed)
         np.random.seed(seed)
@@ -55,6 +55,7 @@ class GenerateNetwork:
         self.nodes_coordinates = {}
 
         self.link_id = 1
+        self.node_id = 1
         self.link_type_major = link_type_major
         self.link_type_minor = link_type_minor
 
@@ -110,6 +111,7 @@ class GenerateNetwork:
             new_node = Visum.Net.AddNode(i + 1, XCoord=xcoord, YCoord=ycoord)
             self.nodes.append(new_node)
             self.nodes_coordinates[str(new_node)] = np.asarray([xcoord, ycoord])
+            self.node_id += 1
 
         self.radius = self.get_network_radius()
 
@@ -416,7 +418,7 @@ class GenerateNetwork:
 
                 self.zones_connected.append((zoneB, zoneB))
 
-    def _create_side_routes(self, max_dist_radius=0.35):
+    def _create_side_routes(self, max_dist_radius=0.2):
 
         # create minor routes in between as well
         radius = self.get_network_radius()
@@ -483,10 +485,56 @@ class GenerateNetwork:
                 if node in self.nodes:
                     self.nodes.remove(node)
 
-    # TODO: split links until enough nodes
     def _split_links(self):
-        # TODO: check SplitAtPosition method of links from VISUM
+        # Takes roughly 2 seconds max for large networks
+        # Set env vars correctly
+        self.node_id = max([x.AttValue("NO") for x in self.nodes])
 
+        def split_link_middle(link):
+
+            new_coord_x = link.GetXCoordAtRelPos(0.5)
+            new_coord_y = link.GetYCoordAtRelPos(0.5)
+
+            link.SplitAtPosition(new_coord_x, new_coord_y)
+
+            # manage deleting old links from local storage and updating numbers
+            self.links.remove(link)
+            self.link_id += 2
+            self.node_id += 1
+            new_node = Visum.Net.Nodes.ItemByKey(self.node_id)
+
+            new_node_x = new_node.AttValue("XCOORD")
+            new_node_y = new_node.AttValue("YCOORD")
+
+            self.nodes.append(new_node)
+            self.nodes_connected.append(new_node)
+            self.nodes_coordinates[str(new_node)] = np.asarray([new_node_x, new_node_y])
+
+        # get links by length and sort
+        link_lengths = [(link.AttValue("LENGTH"), link) for link in self.links]
+        link_lengths = sorted(link_lengths, key=lambda tup: tup[0], reverse=True)
+
+        # split starting with the longest until enough nodes
+        iteration = 0
+        true_iteration = 0
+        while iteration < len(link_lengths) and true_iteration < 3:
+
+            # manage if enough nodes
+            if len(self.nodes) >= self.nr_nodes:
+                return
+
+            # split
+            split_link_middle(link_lengths[iteration][1])
+
+            #  manage iteration
+            iteration += 1
+
+            # reshuffle if at the end at still not enough
+            if iteration >= len(link_lengths) and len(self.nodes) < self.nr_nodes:
+                link_lengths = [(link.AttValue("LENGTH"), link) for link in self.links]
+                link_lengths = sorted(link_lengths, key=lambda tup: tup[0], reverse=False)
+                iteration = 0
+                true_iteration += 1
 
     def _create_stops(self):
 
