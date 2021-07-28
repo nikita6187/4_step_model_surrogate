@@ -17,7 +17,7 @@ class DataRawPreProcessorGraphSizeHistogram:
         graph_sizes = [x[1].number_of_nodes() for x in data_in]
 
         plt.title("DataRawPreProcessorBase: Graph #Nodes Histogram")
-        plt.hist(graph_sizes, bins=list(range(0, 300, 10)))
+        plt.hist(graph_sizes, bins=list(range(0, 100, 5)))
         plt.show()
 
         return data_in
