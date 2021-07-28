@@ -108,7 +108,6 @@ class GenerateNetwork:
             self.nodes.append(new_node)
             self.nodes_coordinates[str(new_node)] = np.asarray([xcoord, ycoord])
 
-        
         self.radius = self.get_network_radius()
 
     def get_distance_between_nodes(self, nodeA, nodeB):
