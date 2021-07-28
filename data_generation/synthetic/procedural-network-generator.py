@@ -35,7 +35,7 @@ class GenerateNetwork:
     def __init__(self, seed, nr_nodes_min=50, nr_nodes_max=80, node_to_zone_ratio=0.1, node_generation_range=4000.0,
                  zone_offset_x=100.0, zone_offset_y=0.0, max_population=1000, max_work=1000, nr_buslines_per_zone=1,
                  headway_secs=1200.0, route_n_neighbours=7, route_more_varied=False, link_type_major=1,
-                 link_type_minor=2, minor_roads_to_nodes_ratio=0.02, minor_non_connected_roads_to_nodes_ratio=0.1):
+                 link_type_minor=2, minor_roads_to_nodes_ratio=0.0, minor_non_connected_roads_to_nodes_ratio=0.1):
         # Env setup
         random.seed(seed)
         np.random.seed(seed)
@@ -499,9 +499,18 @@ class GenerateNetwork:
 
             # manage deleting old links from local storage and updating numbers
             self.links.remove(link)
-            self.link_id += 2
+            self.link_id += 1
             self.node_id += 1
             new_node = Visum.Net.Nodes.ItemByKey(self.node_id)
+
+            from_node_1 = link.AttValue("FROMNODENO")
+            from_node_2 = link.AttValue("TONODENO")
+            to_node_1 = new_node.AttValue("NO")
+
+            new_link_1 = Visum.Net.Links.ItemByKey(from_node_1, to_node_1)
+            self.links.append(new_link_1)
+            new_link_3 = Visum.Net.Links.ItemByKey(from_node_2, to_node_1)
+            self.links.append(new_link_3)
 
             new_node_x = new_node.AttValue("XCOORD")
             new_node_y = new_node.AttValue("YCOORD")
@@ -517,7 +526,7 @@ class GenerateNetwork:
         # split starting with the longest until enough nodes
         iteration = 0
         true_iteration = 0
-        while iteration < len(link_lengths) and true_iteration < 3:
+        while iteration < len(link_lengths) and true_iteration < 2:
 
             # manage if enough nodes
             if len(self.nodes) >= self.nr_nodes:
@@ -694,7 +703,7 @@ Visum.SaveVersion(path_to_save)
 # Save network data to a json file
 saver = NetworkSaver()
 path_to_save_json = dataset_path + "generated_json/" + str(current_run_index) + "_" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + ".json"
-saver.save(generator.headway_secs, path_to_save_json, Visum, generator=generator, verbose=True)
+saver.save(generator.headway_secs, path_to_save_json, Visum, generator=generator, verbose=False)
 
 
 # Quit VISUM
