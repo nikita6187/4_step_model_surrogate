@@ -30,6 +30,9 @@ class DataFinalProcessorFlattenAndPad(DataFinalProcessorBase):
         target_output_shape = (max_adj_size, output_size)
 
         data_out = []
+        adj_out = None
+        inpu_out = None
+        outp_out = None
 
         for index, adj, inpu, outp in progressbar.progressbar(data_in):
 
@@ -55,6 +58,9 @@ class DataFinalProcessorFlattenAndPad(DataFinalProcessorBase):
             assert outp_out.shape == out_mask_out.shape, "DataFinalProcessorFlattenAndPad: wrong output and mask shapes"
 
             data_out.append((index, adj_out, inpu_out, (outp_out, out_mask_out)))
+
+        print("Output shapes - Adj shape: " + str(adj_out.shape) + " input shape: " + str(inpu_out.shape) +
+              " output shape: " + str(outp_out))
 
         return data_out
 
