@@ -1,0 +1,9 @@
+Loading data
+Traceback (most recent call last):
+  File "D:/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/rf/2021_07_29_class_prt_only_synthetic_lg_rf.py", line 78, in <module>
+    dataset_training, dataset_validation, dataset_test = load_in_data()
+  File "D:/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/rf/2021_07_29_class_prt_only_synthetic_lg_rf.py", line 49, in load_in_data
+    dataset = DataLoader(path_to_pickle_dataset=r"/experiments/data/munich_10k_linear_15_80/2021_07_28/2021_07_28_10k_munich.pickle")()
+  File "D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_importer\DataLoader.py", line 19, in __call__
+    with open(self.path_to_pickle_dataset, 'rb') as handle:
+FileNotFoundError: [Errno 2] No such file or directory: '/experiments/data/munich_10k_linear_15_80/2021_07_28/2021_07_28_10k_munich.pickle'

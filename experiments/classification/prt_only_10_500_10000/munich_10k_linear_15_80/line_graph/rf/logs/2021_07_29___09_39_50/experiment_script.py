@@ -1,5 +1,4 @@
 from data_importer.DataFinalProcessorFlattenAndPad import DataFinalProcessorFlattenAndPad
-from data_importer.DataFinalProcessorGraphHistogram import DataFinalProcessorGraphHistogram
 from data_importer.DataFinalProcessorNormalizeOutput import DataFinalProcessorNormalizeOutput
 from data_importer.DataFinalProcessorRemoveTooLarge import DataFinalProcessorRemoveTooLargeGraphs
 from data_importer.DataFinalProcessorStandardizeInputs import DataFinalProcessorStandardizeInputs
@@ -7,7 +6,6 @@ from data_importer.DataLoader import DataLoader
 from data_importer.DataNumpyConverter import DataNumpyConverter
 from data_importer.DataRawPreProcessorBucket import DataRawPreProcessorBucket
 from data_importer.DataRawPreProcessorCreateZoneNodes import DataRawPreProcessorCreateZoneNodes
-from data_importer.DataRawPreProcessorGraphSizeHistogram import DataRawPreProcessorGraphSizeHistogram
 from data_importer.DataRawPreProcessorIdentity import DataRawPreProcessorIdentity
 from data_importer.DataRawPreProcessorLineGraph import DataRawPreProcessorLineGraph
 from data_importer.DataRawPreProcessorNormalizeAttribute import DataRawPreProcessorNormalizeAttribute
@@ -15,6 +13,8 @@ from data_importer.DataRawPreProcessorRemoveAttributes import DataRawPreProcesso
 from data_importer.DataRawPreProcessorVisualize import DataRawPreProcessorVisualize
 from data_importer.DataSplitter import DataSplitter
 from data_importer.DataRawPreProcessorBucketID import DataRawPreProcessorBucketID
+from data_importer.DataFinalProcessorGraphHistogram import DataFinalProcessorGraphHistogram
+from data_importer.DataRawPreProcessorGraphSizeHistogram import DataRawPreProcessorGraphSizeHistogram
 from experiments.experiment_logger import ExperimentLogger
 import os
 import sys
@@ -62,10 +62,10 @@ def load_in_data():
     dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
     dataset = DataRawPreProcessorBucketID(
         {"link_prt_volume": [10, 500, 1000000]})(dataset)
-    dataset = DataRawPreProcessorVisualize(id_to_visualize=2, node_attribute_to_visualize="link_prt_volume")(dataset)
+    dataset = DataRawPreProcessorVisualize(id_to_visualize=3, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset, input_feature_names, output_feature_name = DataNumpyConverter("link_prt_volume")(dataset)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
-    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=100000)(dataset)
+    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=150)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 5, 6, 7, 9, 10, 11])(dataset, plot_data=False)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset = DataFinalProcessorFlattenAndPad()(dataset)
@@ -95,5 +95,64 @@ validation_target_np = np.asarray(validation_target)
 validation_target_mask_np = np.asarray(validation_target_mask)
 
 print("Finished loading in dataset")
+
+
+# ML model here
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.multioutput import MultiOutputClassifier
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import classification_report
+
+regr = MultiOutputClassifier(RandomForestClassifier(max_depth=50, max_samples=2000, n_estimators=50,
+                                                    random_state=0, verbose=0, n_jobs=-1))
+# regr = RandomForestClassifier(random_state=0, verbose=0, n_jobs=-1)
+regr.fit(training_input, training_target)
+
+print("Finished RF training")
+
+#print("Training Acc: " + str(regr.score(np.asarray(training_input), np.asarray(training_target))))
+#print("Validation Acc: " + str(regr.score(np.asarray(validation_input), np.asarray(validation_target))))
+
+
+pred = regr.predict(validation_input_np)
+training_pred = regr.predict(training_input_np)
+
+
+print("Overall Training Acc: " + str(accuracy_score(training_target_np.flatten(), training_pred.flatten(),
+                                                    sample_weight=training_target_mask_np.flatten())))
+
+print("Overall Validation Acc: " + str(accuracy_score(validation_target_np.flatten(), pred.flatten(),
+                                                      sample_weight=validation_target_mask_np.flatten())))
+
+print("Validation scores:")
+print(classification_report(validation_target_np.flatten(), pred.flatten(),
+                            sample_weight=validation_target_mask_np.flatten()))
+
+print("Training scores:")
+print(classification_report(training_target_np.flatten(), training_pred.flatten(),
+                            sample_weight=training_target_mask_np.flatten()))
+
+
+print("Finished RF experiment")
+
+print("Starting majority class experiment")
+
+most_common_class = np.argmax(np.bincount(training_target_np.flatten()))
+majority_training_pred = np.ones(training_target_np.shape) * most_common_class
+majority_val_pred = np.ones(validation_target_np.shape) * most_common_class
+
+
+print("Majority Validation scores:")
+print(classification_report(validation_target_np.flatten(), majority_val_pred.flatten(),
+                            sample_weight=validation_target_mask_np.flatten()))
+
+print("Majority Training scores:")
+print(classification_report(training_target_np.flatten(), majority_training_pred.flatten(),
+                            sample_weight=training_target_mask_np.flatten()))
+
+print("Finished majority class experiment")
+
+
+
 
 
