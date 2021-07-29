@@ -60,7 +60,7 @@ class DataFinalProcessorFlattenAndPad(DataFinalProcessorBase):
             data_out.append((index, adj_out, inpu_out, (outp_out, out_mask_out)))
 
         print("Output shapes - Adj shape: " + str(adj_out.shape) + " input shape: " + str(inpu_out.shape) +
-              " output shape: " + str(outp_out))
+              " output shape: " + str(outp_out.shape))
 
         return data_out
 

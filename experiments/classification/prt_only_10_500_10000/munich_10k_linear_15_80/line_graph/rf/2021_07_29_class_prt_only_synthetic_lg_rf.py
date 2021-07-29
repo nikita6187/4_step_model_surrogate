@@ -65,7 +65,7 @@ def load_in_data():
     dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset, input_feature_names, output_feature_name = DataNumpyConverter("link_prt_volume")(dataset)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
-    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=100)(dataset)
+    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=100000)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 5, 6, 7, 9, 10, 11])(dataset, plot_data=False)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset = DataFinalProcessorFlattenAndPad()(dataset)
@@ -103,9 +103,10 @@ from sklearn.multioutput import MultiOutputClassifier
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import classification_report
 
-regr = MultiOutputClassifier(RandomForestClassifier(max_depth=50, max_samples=2000, n_estimators=50,
-                                                    random_state=0, verbose=0, n_jobs=-1))
-# regr = RandomForestClassifier(random_state=0, verbose=0, n_jobs=-1)
+
+#regr = MultiOutputClassifier(RandomForestClassifier(max_depth=50, max_samples=2000, n_estimators=50,
+#                                                    random_state=0, verbose=0, n_jobs=-1))
+regr = RandomForestClassifier(max_depth=50, max_samples=2000, n_estimators=50, random_state=0, verbose=0, n_jobs=-1)
 regr.fit(training_input, training_target)
 
 print("Finished RF training")

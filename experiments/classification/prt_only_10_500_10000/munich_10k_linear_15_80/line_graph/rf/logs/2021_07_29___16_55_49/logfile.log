@@ -1,0 +1,78 @@
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 0.0
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+Output shapes - Adj shape: (108900,) input shape: (4620,) output shape: (330,)
+Splitting Dataset
+Size of train dataset: 6398
+Size of validation dataset: 1600
+Size of test dataset: 2000
+Finished Loading data in!
+Finished loading in dataset
+Finished RF training
+Overall Training Acc: 0.7504067410035479
+Overall Validation Acc: 0.6232185212966529
+Validation scores:
+              precision    recall  f1-score   support
+
+           0       0.62      1.00      0.77  123002.0
+           1       0.29      0.00      0.00   40711.0
+           2       0.26      0.00      0.00   33595.0
+
+    accuracy                           0.62  197308.0
+   macro avg       0.39      0.33      0.26  197308.0
+weighted avg       0.49      0.62      0.48  197308.0
+
+Training scores:
+              precision    recall  f1-score   support
+
+           0       0.71      1.00      0.83  488617.0
+           1       1.00      0.37      0.54  164185.0
+           2       1.00      0.32      0.48  136398.0
+
+    accuracy                           0.75  789200.0
+   macro avg       0.90      0.56      0.62  789200.0
+weighted avg       0.82      0.75      0.71  789200.0
+
+Finished RF experiment
+Starting majority class experiment
+Majority Validation scores:
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           0       0.62      1.00      0.77  123002.0
+           1       0.00      0.00      0.00   40711.0
+           2       0.00      0.00      0.00   33595.0
+
+    accuracy                           0.62  197308.0
+   macro avg       0.21      0.33      0.26  197308.0
+weighted avg       0.39      0.62      0.48  197308.0
+
+Majority Training scores:
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           0       0.62      1.00      0.76  488617.0
+           1       0.00      0.00      0.00  164185.0
+           2       0.00      0.00      0.00  136398.0
+
+    accuracy                           0.62  789200.0
+   macro avg       0.21      0.33      0.25  789200.0
+weighted avg       0.38      0.62      0.47  789200.0
+
+Finished majority class experiment
