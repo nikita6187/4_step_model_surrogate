@@ -1,3 +1,4 @@
+import bz2
 import datetime
 import os
 import shutil
@@ -43,7 +44,8 @@ class ExperimentLogger:
         Saves the model as pickle file.
         :param model: Model python object
         """
-        with open(self.logs_folder + "model.pkl", 'wb') as handle:
+        print("Logger: Compressing and saving model")
+        with bz2.BZ2File(self.logs_folder + "model.pbz2", 'wb') as handle:
             pickle.dump(model, handle)
 
 
