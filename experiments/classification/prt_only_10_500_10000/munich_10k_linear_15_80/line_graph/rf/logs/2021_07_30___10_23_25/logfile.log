@@ -1,0 +1,85 @@
+Cache Manager: data loading fresh
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 64.04280856171233
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+Output shapes - Adj shape: (10000,) input shape: (1400,) output shape: (100,)
+Splitting Dataset
+Size of train dataset: 2300
+Size of validation dataset: 576
+Size of test dataset: 719
+Finished Loading data in!
+Finished loading in dataset
+Finished RF training
+Overall Training Acc: 0.9982339819060603
+Overall Validation Acc: 0.670395264847512
+Validation scores:
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           0       0.67      1.00      0.80   26731.0
+           1       0.40      0.00      0.00    7283.0
+           2       0.00      0.00      0.00    5858.0
+
+    accuracy                           0.67   39872.0
+   macro avg       0.36      0.33      0.27   39872.0
+weighted avg       0.52      0.67      0.54   39872.0
+
+Training scores:
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00  107805.0
+           1       1.00      1.00      1.00   30350.0
+           2       1.00      0.99      1.00   23225.0
+
+    accuracy                           1.00  161380.0
+   macro avg       1.00      1.00      1.00  161380.0
+weighted avg       1.00      1.00      1.00  161380.0
+
+Finished RF experiment
+Starting majority class experiment
+Majority Validation scores:
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           0       0.67      1.00      0.80   26731.0
+           1       0.00      0.00      0.00    7283.0
+           2       0.00      0.00      0.00    5858.0
+
+    accuracy                           0.67   39872.0
+   macro avg       0.22      0.33      0.27   39872.0
+weighted avg       0.45      0.67      0.54   39872.0
+
+Majority Training scores:
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Program Files\Python37\lib\site-packages\sklearn\metrics\_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           0       0.67      1.00      0.80  107805.0
+           1       0.00      0.00      0.00   30350.0
+           2       0.00      0.00      0.00   23225.0
+
+    accuracy                           0.67  161380.0
+   macro avg       0.22      0.33      0.27  161380.0
+weighted avg       0.45      0.67      0.54  161380.0
+
+Finished majority class experiment

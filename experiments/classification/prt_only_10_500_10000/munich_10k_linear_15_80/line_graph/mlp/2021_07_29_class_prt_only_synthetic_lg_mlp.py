@@ -15,6 +15,7 @@ from data_importer.DataSplitter import DataSplitter
 from data_importer.DataRawPreProcessorBucketID import DataRawPreProcessorBucketID
 from data_importer.DataFinalProcessorGraphHistogram import DataFinalProcessorGraphHistogram
 from data_importer.DataRawPreProcessorGraphSizeHistogram import DataRawPreProcessorGraphSizeHistogram
+from experiments.dataset_cache.cache_manager import CacheManager
 from experiments.experiment_logger import ExperimentLogger
 import os
 import sys
@@ -75,7 +76,7 @@ def load_in_data():
     return dataset_training, dataset_validation, dataset_test
 
 
-dataset_training, dataset_validation, dataset_test = load_in_data()
+dataset_training, dataset_validation, dataset_test = CacheManager()(load_in_data)
 # Each dataset of format (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
 
 # Final data processing

@@ -1,0 +1,24 @@
+Cache Manager: data loading fresh
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 64.04280856171233
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+Output shapes - Adj shape: (10000,) input shape: (1400,) output shape: (100,)
+Splitting Dataset
+Size of train dataset: 2300
+Size of validation dataset: 576
+Size of test dataset: 719
+Finished Loading data in!
+Traceback (most recent call last):
+  File "D:/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/rf/2021_07_29_class_prt_only_synthetic_lg_rf.py", line 79, in <module>
+    dataset_training, dataset_validation, dataset_test = CacheManager()(load_in_data)
+  File "D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\experiments\dataset_cache\cache_manager.py", line 45, in __call__
+    with bz2.BZ2File(os.path.join(self.dataset_cache_folder_path, function_hash, self.data_name)) as handle:
+  File "C:\Program Files\Python37\lib\bz2.py", line 92, in __init__
+    self._fp = _builtin_open(filename, mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Dropbox\\Dropbox\\Documents\\Transportation Systems Engineering\\Thesis\\repo\\4_step_model_surrogate\\experiments\\dataset_cache\\cache\\ca4f314f2bf8037249f87ca4d58a1d16aa0e15f5adaa5b0b8b88b639\\data.pbz2'
