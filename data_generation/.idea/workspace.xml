@@ -2,10 +2,12 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="fe8cf6ab-4bb9-4f07-89f1-1a05f5628542" name="Default Changelist" comment="">
+      <change afterPath="$PROJECT_DIR$/../experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/mlp/logs/2021_07_30___09_44_12/test.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../organisation/6. Experiment Plan.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/../organisation/6. Experiment Plan.xlsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../organisation/7. Thesis plan.docx" beforeDir="false" afterPath="$PROJECT_DIR$/../organisation/7. Thesis plan.docx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../organisation/~$ Thesis plan.docx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/mlp/2021_07_29_class_prt_only_synthetic_lg_mlp.py" beforeDir="false" afterPath="$PROJECT_DIR$/../experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/mlp/2021_07_29_class_prt_only_synthetic_lg_mlp.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/rf/2021_07_29_class_prt_only_synthetic_lg_rf.py" beforeDir="false" afterPath="$PROJECT_DIR$/../experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/rf/2021_07_29_class_prt_only_synthetic_lg_rf.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiments/experiment_logger.py" beforeDir="false" afterPath="$PROJECT_DIR$/../experiments/experiment_logger.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -231,7 +233,8 @@
       <workItem from="1627463312110" duration="4483000" />
       <workItem from="1627477738533" duration="5899000" />
       <workItem from="1627541055846" duration="3618000" />
-      <workItem from="1627570434634" duration="1134000" />
+      <workItem from="1627570434634" duration="2200000" />
+      <workItem from="1627627492580" duration="1876000" />
     </task>
     <servers />
   </component>
@@ -275,7 +278,7 @@
     <SUITE FILE_PATH="coverage/zone_generator_py$munich_xml_loader.coverage" NAME="munich-xml-loader Coverage Results" MODIFIED="1626943935569" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/augmented" />
     <SUITE FILE_PATH="coverage/data_generation$runner_instance_node_15_80.coverage" NAME="runner_instance_node_15_80 Coverage Results" MODIFIED="1621005685801" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/synthetic/datasets/linear_node_15_80" />
     <SUITE FILE_PATH="coverage/zone_generator_py$generate_config_files_augment_munich.coverage" NAME="generate-config-files-augment-munich Coverage Results" MODIFIED="1626942623718" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/augmented" />
-    <SUITE FILE_PATH="coverage/zone_generator_py$runner_instance_node_15_80_10k.coverage" NAME="runner_instance_node_15_80_10k Coverage Results" MODIFIED="1627570441390" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/synthetic/datasets/linear_node_15_80_10k" />
+    <SUITE FILE_PATH="coverage/zone_generator_py$runner_instance_node_15_80_10k.coverage" NAME="runner_instance_node_15_80_10k Coverage Results" MODIFIED="1627628212131" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/synthetic/datasets/linear_node_15_80_10k" />
     <SUITE FILE_PATH="coverage/zone_generator_py$generate_config_files_augment.coverage" NAME="generate-config-files-augment Coverage Results" MODIFIED="1622698004617" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/augmented" />
     <SUITE FILE_PATH="coverage/zone_generator_py$minor_tests.coverage" NAME="minor_tests Coverage Results" MODIFIED="1622698149798" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/augmented/datasets/linear_node_15_80_chicago_10k" />
     <SUITE FILE_PATH="coverage/zone_generator_py$generate_config_files.coverage" NAME="generate-config-files Coverage Results" MODIFIED="1622789965318" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/synthetic" />

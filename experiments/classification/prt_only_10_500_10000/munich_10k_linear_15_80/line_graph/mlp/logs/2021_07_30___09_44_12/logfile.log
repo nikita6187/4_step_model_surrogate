@@ -1,0 +1,44 @@
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 98.16963392678537
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+Output shapes - Adj shape: (1600,) input shape: (560,) output shape: (40,)
+Splitting Dataset
+Size of train dataset: 116
+Size of validation dataset: 30
+Size of test dataset: 37
+Finished Loading data in!
+Finished loading in dataset
+Finished MLP training
+Training Acc: 1.0
+Validation Acc: 0.0
+Overall Training Acc: 1.0
+Overall Validation Acc: 0.5956678700361011
+Validation scores:
+              precision    recall  f1-score   support
+
+           0       0.65      0.89      0.75     706.0
+           1       0.15      0.06      0.09     200.0
+           2       0.34      0.09      0.15     202.0
+
+    accuracy                           0.60    1108.0
+   macro avg       0.38      0.35      0.33    1108.0
+weighted avg       0.50      0.60      0.52    1108.0
+
+Training scores:
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00    2849.0
+           1       1.00      1.00      1.00     809.0
+           2       1.00      1.00      1.00     716.0
+
+    accuracy                           1.00    4374.0
+   macro avg       1.00      1.00      1.00    4374.0
+weighted avg       1.00      1.00      1.00    4374.0
+
+Finished MLP experiment

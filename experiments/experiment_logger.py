@@ -2,6 +2,7 @@ import datetime
 import os
 import shutil
 import sys
+import pickle
 
 
 class ExperimentLogger:
@@ -37,6 +38,13 @@ class ExperimentLogger:
         # you might want to specify some extra behavior here.
         pass
 
+    def save_model_pickle(self, model):
+        """
+        Saves the model as pickle file.
+        :param model: Model python object
+        """
+        with open(self.logs_folder + "model.pkl", 'wb') as handle:
+            pickle.dump(model, handle)
 
 
 

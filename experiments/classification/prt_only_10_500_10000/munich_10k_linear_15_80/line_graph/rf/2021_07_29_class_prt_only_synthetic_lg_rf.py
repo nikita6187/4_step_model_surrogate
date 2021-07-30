@@ -153,7 +153,8 @@ print(classification_report(training_target_np.flatten(), majority_training_pred
 
 print("Finished majority class experiment")
 
-
+# Save model
+logger.save_model_pickle(regr)
 
 
 

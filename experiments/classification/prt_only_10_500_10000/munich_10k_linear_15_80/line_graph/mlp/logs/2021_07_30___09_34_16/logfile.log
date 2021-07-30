@@ -1,0 +1,28 @@
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 93.498699739948
+Standardizing inputs
+DataFinalProcessorFlattenAndPad starting
+Output shapes - Adj shape: (2500,) input shape: (700,) output shape: (50,)
+Splitting Dataset
+Size of train dataset: 416
+Size of validation dataset: 104
+Size of test dataset: 130
+Finished Loading data in!
+Finished loading in dataset
+Traceback (most recent call last):
+  File "D:/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/mlp/2021_07_29_class_prt_only_synthetic_lg_mlp.py", line 111, in <module>
+    regr.fit(training_input, training_target)
+  File "C:\Program Files\Python37\lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py", line 673, in fit
+    return self._fit(X, y, incremental=False)
+  File "C:\Program Files\Python37\lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py", line 364, in _fit
+    X, y = self._validate_input(X, y, incremental, reset=first_pass)
+  File "C:\Program Files\Python37\lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py", line 1001, in _validate_input
+    self._label_binarizer.fit(y)
+  File "C:\Program Files\Python37\lib\site-packages\sklearn\preprocessing\_label.py", line 291, in fit
+    raise ValueError("Multioutput target data is not supported with "
+ValueError: Multioutput target data is not supported with label binarization

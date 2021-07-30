@@ -65,7 +65,7 @@ def load_in_data():
     dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset, input_feature_names, output_feature_name = DataNumpyConverter("link_prt_volume")(dataset)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
-    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=200000)(dataset)
+    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=40)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 5, 6, 7, 9, 10, 11])(dataset, plot_data=False)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset = DataFinalProcessorFlattenAndPad()(dataset)
@@ -105,9 +105,10 @@ from sklearn.neural_network import MLPClassifier
 
 # TODO: do parameter search
 
-#regr = MultiOutputClassifier(MLPClassifier(verbose=True, random_state=0, n_iter_no_change=3,
-#                                           hidden_layer_sizes=(100, 100, 100)), n_jobs=2)
-regr = MLPClassifier(verbose=True, random_state=0, n_iter_no_change=3, hidden_layer_sizes=(100, 100, 100))
+
+regr = MultiOutputClassifier(MLPClassifier(verbose=True, random_state=0, n_iter_no_change=3,
+                                           hidden_layer_sizes=(100, 100, 100)), n_jobs=2)
+#regr = MLPClassifier(verbose=True, random_state=0, n_iter_no_change=3, hidden_layer_sizes=(100, 100, 100))
 regr.fit(training_input, training_target)
 
 print("Finished MLP training")
@@ -137,6 +138,7 @@ print(classification_report(training_target_np.flatten(), training_pred.flatten(
 
 print("Finished MLP experiment")
 
-
+# Save model
+logger.save_model_pickle(regr)
 
 

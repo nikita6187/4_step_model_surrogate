@@ -1,0 +1,17 @@
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 100.0
+Standardizing inputs
+Traceback (most recent call last):
+  File "D:/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/mlp/2021_07_29_class_prt_only_synthetic_lg_mlp.py", line 78, in <module>
+    dataset_training, dataset_validation, dataset_test = load_in_data()
+  File "D:/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/mlp/2021_07_29_class_prt_only_synthetic_lg_mlp.py", line 69, in load_in_data
+    dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 5, 6, 7, 9, 10, 11])(dataset, plot_data=False)
+  File "D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\data_importer\DataFinalProcessorStandardizeInputs.py", line 35, in __call__
+    data_flat = np.concatenate(data_in_n, axis=0)
+  File "<__array_function__ internals>", line 6, in concatenate
+ValueError: need at least one array to concatenate
