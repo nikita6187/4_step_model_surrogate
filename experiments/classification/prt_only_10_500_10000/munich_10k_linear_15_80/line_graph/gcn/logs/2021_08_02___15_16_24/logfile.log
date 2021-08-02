@@ -1,0 +1,36 @@
+Cache Manager: loading from cache
+/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/venv/lib/python3.8/site-packages/torch/cuda/__init__.py:52: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW (Triggered internally at  /pytorch/c10/cuda/CUDAFunctions.cpp:115.)
+  return torch._C._cuda_getDeviceCount() > 0
+[1,     1] loss: 1.128
+[1,     6] loss: 5.395
+[1,    11] loss: 5.081
+[1,    16] loss: 4.814
+[1,    21] loss: 4.686
+[1,    26] loss: 4.658
+[1,    31] loss: 4.666
+[1,    36] loss: 4.543
+[1,    41] loss: 4.443
+[1,    46] loss: 4.476
+[1,    51] loss: 4.363
+[1,    56] loss: 4.376
+[1,    61] loss: 4.461
+[1,    66] loss: 4.242
+[1,    71] loss: 4.222
+[1,    76] loss: 4.233
+[1,    81] loss: 4.260
+[1,    86] loss: 4.074
+[1,    91] loss: 4.077
+[1,    96] loss: 4.096
+[1,   101] loss: 3.960
+Traceback (most recent call last):
+  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn/2021_08_02_class_prt_only_synthetic_lg_gcn.py", line 161, in <module>
+    outputs = gcn(data.to(device))
+  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/venv/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1051, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn/2021_08_02_class_prt_only_synthetic_lg_gcn.py", line 134, in forward
+    x = conv(x, x_1, edge_index, edge_weight)
+  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/venv/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1051, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/venv/lib/python3.8/site-packages/torch_geometric/nn/conv/gcn2_conv.py", line 134, in forward
+    x.mul_(1 - self.alpha)
+KeyboardInterrupt

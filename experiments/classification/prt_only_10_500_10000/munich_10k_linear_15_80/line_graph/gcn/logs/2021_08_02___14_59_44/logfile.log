@@ -1,0 +1,67 @@
+Cache Manager: loading from cache
+/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/venv/lib/python3.8/site-packages/torch/cuda/__init__.py:52: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW (Triggered internally at  /pytorch/c10/cuda/CUDAFunctions.cpp:115.)
+  return torch._C._cuda_getDeviceCount() > 0
+[1,     1] loss: 1.084
+[1,     6] loss: 5.191
+[1,    11] loss: 4.873
+[1,    16] loss: 4.695
+[1,    21] loss: 4.584
+[1,    26] loss: 4.632
+[1,    31] loss: 4.522
+[1,    36] loss: 4.477
+[1,    41] loss: 4.390
+[1,    46] loss: 4.397
+[1,    51] loss: 4.428
+[1,    56] loss: 4.386
+[1,    61] loss: 4.331
+[1,    66] loss: 4.325
+[1,    71] loss: 4.275
+[1,    76] loss: 4.121
+[1,    81] loss: 4.041
+[1,    86] loss: 4.060
+[1,    91] loss: 4.033
+[1,    96] loss: 4.019
+[1,   101] loss: 4.042
+[1,   106] loss: 3.940
+[1,   111] loss: 3.927
+[1,   116] loss: 3.889
+[1,   121] loss: 3.926
+[1,   126] loss: 3.791
+[1,   131] loss: 3.849
+[1,   136] loss: 3.811
+[1,   141] loss: 3.770
+[1,   146] loss: 3.785
+[1,   151] loss: 3.797
+[1,   156] loss: 3.729
+[1,   161] loss: 3.662
+[1,   166] loss: 3.606
+[1,   171] loss: 3.680
+[1,   176] loss: 3.596
+[1,   181] loss: 3.597
+[1,   186] loss: 3.668
+[1,   191] loss: 3.591
+[1,   196] loss: 3.524
+Finished Training
+Logger: Compressing and saving model
+Validation scores:
+              precision    recall  f1-score   support
+
+           0       0.82      0.91      0.86    122999
+           1       0.38      0.07      0.12     40330
+           2       0.45      0.70      0.55     33753
+
+    accuracy                           0.70    197082
+   macro avg       0.55      0.56      0.51    197082
+weighted avg       0.66      0.70      0.66    197082
+
+Training scores:
+              precision    recall  f1-score   support
+
+           0       0.81      0.91      0.86    487767
+           1       0.39      0.07      0.12    165587
+           2       0.45      0.70      0.55    135798
+
+    accuracy                           0.70    789152
+   macro avg       0.55      0.56      0.51    789152
+weighted avg       0.66      0.70      0.65    789152
+

@@ -1,0 +1,5 @@
+Cache Manager: loading from cache
+Traceback (most recent call last):
+  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn/2021_08_02_class_prt_only_synthetic_lg_gcn.py", line 107, in <module>
+    num_input_features = dataset_training[0].num_node_features
+KeyboardInterrupt

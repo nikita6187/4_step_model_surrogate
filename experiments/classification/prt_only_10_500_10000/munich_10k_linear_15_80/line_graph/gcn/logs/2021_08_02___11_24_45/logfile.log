@@ -1,0 +1,28 @@
+Cache Manager: data loading fresh
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorLineGraph: Starting line graph conversion
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID: Creating buckets and transforming IDs for data.
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 0.030006001200240048
+Standardizing inputs
+Splitting Dataset
+Size of train dataset: 6396
+Size of validation dataset: 1600
+Size of test dataset: 1999
+Finished Loading data in!
+Data Helper: Converting to PyTorch Geo objects
+Data Helper: Converting to PyTorch Geo objects
+Finished loading in dataset
+Cache Manager: finished loading data, post processing cache
+Traceback (most recent call last):
+  File "/snap/pycharm-professional/252/plugins/python/helpers/pydev/pydevd.py", line 1483, in _exec
+    pydev_imports.execfile(file, globals, locals)  # execute the script
+  File "/snap/pycharm-professional/252/plugins/python/helpers/pydev/_pydev_imps/_pydev_execfile.py", line 18, in execfile
+    exec(compile(contents+"\n", file, 'exec'), glob, loc)
+  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn/2021_08_02_class_prt_only_synthetic_lg_gcn.py", line 106, in <module>
+    
+  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/venv/lib/python3.8/site-packages/torch_geometric/data/data.py", line 257, in num_node_features
+    return 1 if self.x.dim() == 1 else self.x.size(1)
+AttributeError: 'numpy.ndarray' object has no attribute 'dim'

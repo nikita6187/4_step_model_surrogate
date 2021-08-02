@@ -59,7 +59,39 @@ class DataHelper:
 
         return inp_out, out_out, out_mask
 
+    def convert_to_pytorch_geo(self, data_in):
+        """
+        Converts given dataset to pytroch geo Data list.
 
+        param data_in: List of networks, each entry a tuple of
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+
+        :return: List of pytroch data objects
+        """
+        from torch_geometric.data import Data
+        import scipy.sparse
+        import torch_geometric.utils
+        import torch
+
+        print("Data Helper: Converting to PyTorch Geo objects")
+        output_list = []
+
+        for idx in progressbar.progressbar(range(len(data_in))):
+            # convert adj matrix to sparse matrices
+            sparse_adj_matrix = scipy.sparse.coo_matrix(data_in[idx][1])
+
+            # convert sparse matrix to edge list
+            edge_index, edge_weight = torch_geometric.utils.from_scipy_sparse_matrix(sparse_adj_matrix)
+
+            # reate new data object with appriate values
+            new_data_obj = Data(x=torch.from_numpy(data_in[idx][2]).to(torch.float32), edge_index=edge_index,
+                                edge_weight=edge_weight,
+                                y=torch.from_numpy(data_in[idx][3]).to(torch.long))
+
+            # add data object to output list
+            output_list.append(new_data_obj)
+
+        return output_list
 
 
 

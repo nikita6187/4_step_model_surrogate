@@ -8,8 +8,14 @@ import bz2
 
 class CacheManager:
 
-    def __init__(self):
-        self.dataset_cache_folder_path = r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\experiments\dataset_cache\cache"
+    def __init__(self, dataset_cache_folder_path=None):
+
+        if dataset_cache_folder_path is None:
+            self.dataset_cache_folder_path = r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\experiments\dataset_cache\cache"
+        elif dataset_cache_folder_path == "linux":
+            self.dataset_cache_folder_path = r"/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/dataset_cache/cache"
+        else:
+            self.dataset_cache_folder_path = dataset_cache_folder_path
         self.data_name = "data.pbz2"
 
     def __call__(self, load_function, force_fresh_load=False):
