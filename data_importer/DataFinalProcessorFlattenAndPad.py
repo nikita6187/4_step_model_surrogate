@@ -12,10 +12,10 @@ class DataFinalProcessorFlattenAndPad(DataFinalProcessorBase):
         entry.
 
         :param data_in: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
 
         :return: List of networks, each entry a tuple of
-        (index, (adjacency_matrix, mask), input_feature_matrix, output_feature_matrix), with mask being ones for valid
+        (index, (adjacency_matrix, mask), input_feature_matrix, output_feature_matrix, extras_dic), with mask being ones for valid
         nodes and 0 for invalid.
         """
 
@@ -34,7 +34,7 @@ class DataFinalProcessorFlattenAndPad(DataFinalProcessorBase):
         inpu_out = None
         outp_out = None
 
-        for index, adj, inpu, outp in progressbar.progressbar(data_in):
+        for index, adj, inpu, outp, extras_dic in progressbar.progressbar(data_in):
 
             # first add padding
             pad_adj = np.subtract(target_adj_shape, adj.shape)
@@ -57,7 +57,7 @@ class DataFinalProcessorFlattenAndPad(DataFinalProcessorBase):
 
             assert outp_out.shape == out_mask_out.shape, "DataFinalProcessorFlattenAndPad: wrong output and mask shapes"
 
-            data_out.append((index, adj_out, inpu_out, (outp_out, out_mask_out)))
+            data_out.append((index, adj_out, inpu_out, (outp_out, out_mask_out), extras_dic))
 
         print("Output shapes - Adj shape: " + str(adj_out.shape) + " input shape: " + str(inpu_out.shape) +
               " output shape: " + str(outp_out.shape))

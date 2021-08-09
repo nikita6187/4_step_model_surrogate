@@ -12,10 +12,10 @@ class DataFinalProcessorGraphHistogram:
         Plots histogram of graph sizes that are added as input. Does nothing to the data.
 
         :param data_in: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
 
         :return: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         """
 
         graph_sizes = [x[1].shape[0] for x in data_in]

@@ -1,5 +1,0 @@
-Cache Manager: loading from cache
-Traceback (most recent call last):
-  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn/2021_08_02_class_prt_only_synthetic_lg_gcn.py", line 104, in <module>
-    training_loader = DataLoader(dataset_training, batch_size=batch_size)
-KeyboardInterrupt

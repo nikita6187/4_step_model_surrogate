@@ -17,10 +17,10 @@ class DataFinalProcessorNormalizeOutput(DataFinalProcessorBase):
         Normalizes provided output dimension to be between 0 and 1.
 
         :param data_in: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
 
         :return: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         """
 
         print("Normalizing outputs")
@@ -34,7 +34,8 @@ class DataFinalProcessorNormalizeOutput(DataFinalProcessorBase):
         data_out = [x - self.min for x in data_in_n]
         data_out = [x / (self.max - self.min) for x in data_out]
 
-        data_out = [(data_in[idx][0], data_in[idx][1], data_in[idx][2], data_out[idx]) for idx in range(len(data_in))]
+        data_out = [(data_in[idx][0], data_in[idx][1], data_in[idx][2], data_out[idx], data_in[idx][4])
+                    for idx in range(len(data_in))]
 
         return data_out
 

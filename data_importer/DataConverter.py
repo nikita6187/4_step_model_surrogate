@@ -50,10 +50,21 @@ class DataConverter:
                           int(curr_network["links"][n]["forward"]["destination_node_id"]),
                           curr_network["links"][n]["forward"])
                          for n in curr_network["links"].keys()]
+
+                # Add edge direction information
+                for u, v, info in edges:
+                    info["forward"] = 1
+
                 edges.extend([(int(curr_network["links"][n]["backward"]["origin_node_id"]),
                               int(curr_network["links"][n]["backward"]["destination_node_id"]),
                               curr_network["links"][n]["backward"])
                                 for n in curr_network["links"].keys()])
+
+                # Add edge direction information
+                for u, v, info in edges:
+                    if "forward" not in info.keys():
+                        info["forward"] = 0
+
                 G.add_edges_from(edges)
 
                 # Add zone info to appropriate nodes

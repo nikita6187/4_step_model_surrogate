@@ -26,6 +26,9 @@ class ExperimentLogger:
         self.terminal = sys.stdout
         self.log = open(self.logs_folder + "logfile.log", "a")
 
+        # Rember number of vis
+        self.num_viz = 0
+
     def get_logs_folder(self):
         return self.logs_folder
 
@@ -48,5 +51,7 @@ class ExperimentLogger:
         with bz2.BZ2File(self.logs_folder + "model.pbz2", 'wb') as handle:
             pickle.dump(model, handle)
 
-
+    def visualization_path(self):
+        self.num_viz += 1
+        return self.logs_folder + "viz_" + str(self.num_viz) + ".html"
 

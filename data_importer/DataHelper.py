@@ -9,7 +9,7 @@ class DataHelper:
         Merges previously flattened adjacency and input vectors.
 
         :param data_in: List of networks, each entry a tuple of
-        (index, adjacency_matrix_flattened, input_feature_matrix_flattened, (output_feature_flat, output_feature_mask))
+        (index, adjacency_matrix_flattened, input_feature_matrix_flattened, (output_feature_flat, output_feature_mask), extras_dic)
 
         :return: List of networks, each entry a tuple of
         (index, adj_and_input_merged, output_feature_matrix, output_feature_mask)
@@ -17,7 +17,7 @@ class DataHelper:
 
         data_out = []
 
-        for index, adj, inp, out in progressbar.progressbar(data_in):
+        for index, adj, inp, out, extras_dic in progressbar.progressbar(data_in):
 
             out_val, out_mask = out
 
@@ -32,7 +32,7 @@ class DataHelper:
         Splits into individual
 
         :param data_in: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
 
         :return: [adjacency_matrix], [input_feature_matrix], [output_feature_matrix]
         """
@@ -48,7 +48,7 @@ class DataHelper:
         Splits into individual
 
         :param data_in: List of networks, each entry a tuple of
-        (index, adj_and_input_merged, output_feature_flat, output_feature_mask)
+        (index, adj_and_input_merged, output_feature_flat, output_feature_mask, extras_dic)
 
         :return: [adj_and_input_merged], [output_feature_flat], [output_mask]
         """
@@ -64,7 +64,7 @@ class DataHelper:
         Converts given dataset to pytroch geo Data list.
 
         param data_in: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
 
         :return: List of pytroch data objects
         """
@@ -91,7 +91,10 @@ class DataHelper:
             # add data object to output list
             output_list.append(new_data_obj)
 
-        return output_list
+        # Add extras to output list as well
+        output_list_extras = [x[4] for x in data_in]
+
+        return output_list, output_list_extras
 
 
 

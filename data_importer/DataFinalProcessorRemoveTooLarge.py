@@ -13,10 +13,10 @@ class DataFinalProcessorRemoveTooLargeGraphs(DataFinalProcessorBase):
         Removes graphs which are large than the set value.
 
         :param data_in: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
 
         :return: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         """
 
         # find graphs too large

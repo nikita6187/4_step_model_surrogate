@@ -12,12 +12,14 @@ class DataNumpyConverter:
     def __init__(self, output_attributes):
         self.output_attributes = output_attributes
 
-    def __call__(self, dataset_in):
+    def __call__(self, dataset_in, raw_dataset_as_extra=None):
         """
         Converts the Networkx objects into numpy arrays.
         NOTE: it discards all edge information, and only takes numeric node information into account. All numerical node
         features are used as input.
         :param dataset_in: List of (index, networkx) digraphs, each a single training sample.
+        :param raw_dataset_as_extra: List of (index, networkx) networks, that you want to store in the extra info dic.
+        For example, the graphs before they're converted to linegraphs.
         :return: List of networks, each entry a tuple of
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix),
         input_features_names, output_feature_names (both in order of used in input_feature_matrix and
@@ -26,11 +28,11 @@ class DataNumpyConverter:
 
         print("Data Numpy Converter: Converting networkx to numpy.")
 
-        dataset = []  # List of networks, each entry a triple of (adjacency_matrix, input_feature, output_feature)
+        dataset = []  # List of networks, each entry a tuple of (index, adjacency_matrix, input_feature, output_feature, extras_dic)
         prev_used_input_features = None
         prev_used_output_features = None
 
-        for network_idx, network in progressbar.progressbar(dataset_in):
+        for running_idx, (network_idx, network) in zip(range(len(dataset_in)), progressbar.progressbar(dataset_in)):
 
             # Get order of nodes for adjacency matrix
             node_order = sorted(network.nodes())
@@ -44,8 +46,12 @@ class DataNumpyConverter:
             feature_order = sorted(list(network.nodes[list(network.nodes)[0]].keys()))  # Used for feature order
             used_input_features = set()
             used_output_features = set()
+            node_order = []
 
             for node in network.nodes:
+
+                # First add to order record
+                node_order.append(node)
 
                 # First check feature order
                 curr_feature_order = sorted(list(network.nodes[node].keys()))
@@ -93,8 +99,17 @@ class DataNumpyConverter:
                 assert curr_input_features.shape[1] == dataset[-1][2].shape[1], \
                     "Data Numpy Converter: inconsistent input feature dims"
 
+            # Create extras dic, and put basics in there
+            extras_dic = {
+                "networkx_obj": network,
+                "node_order": node_order,
+                          }
+            if raw_dataset_as_extra is not None:
+                assert network_idx == raw_dataset_as_extra[running_idx][0], "Data Numpy Converter: incorrect indexing"
+                extras_dic["networkx_original"] = raw_dataset_as_extra[running_idx][1]
+
             # add to total list
-            dataset.append((network_idx, curr_adj, curr_input_features, curr_output_features))
+            dataset.append((network_idx, curr_adj, curr_input_features, curr_output_features, extras_dic))
 
         prev_used_input_features = [a for a, b in prev_used_input_features]
         prev_used_output_features = [a for a, b in prev_used_output_features]

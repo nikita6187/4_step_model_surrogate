@@ -26,9 +26,9 @@ class DataSplitter:
         """
         Process data
         :param data_in: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         :return: training_data, validation_data, test_data - each *_data is a tuple of:
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         """
 
         print("Splitting Dataset")
@@ -68,14 +68,14 @@ class DataSplitter:
         dataset_validation = []
         dataset_test = []
 
-        for index, adj, inpu, out in progressbar.progressbar(data_in):
+        for index, adj, inpu, out, extras_dic in progressbar.progressbar(data_in):
 
             if index in train_indices:
-                dataset_train.append((index, adj, inpu, out))
+                dataset_train.append((index, adj, inpu, out, extras_dic))
             elif index in valid_indices:
-                dataset_validation.append((index, adj, inpu, out))
+                dataset_validation.append((index, adj, inpu, out, extras_dic))
             elif index in test_indices:
-                dataset_test.append((index, adj, inpu, out))
+                dataset_test.append((index, adj, inpu, out, extras_dic))
             else:
                 raise Exception("DataSplitter: index not in any split: " + str(index))
 

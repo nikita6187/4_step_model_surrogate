@@ -19,7 +19,7 @@ class DataRawPreProcessorBucketID:
         For certain node features, transform the bucket id that is specified.
 
         Example:
-            - bucket - [10, 500, 1000], val - "8" -> transformed val - "0"
+            - bucket - [10, 500, 1000], val - "56" -> transformed val - "1"
 
 
         :param data_in: List of tuples (index, networkx digraph). Each item is one sample to be used in training.

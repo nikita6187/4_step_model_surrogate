@@ -21,11 +21,11 @@ class DataFinalProcessorStandardizeInputs:
         Standardizes data to be 0 mean and 1 std.
 
         :param data_in: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         :param plot_data: True or false to plot each dimension in a histogram.
 
         :return: List of networks, each entry a tuple of
-        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix)
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         """
 
         print("Standardizing inputs")
@@ -48,7 +48,9 @@ class DataFinalProcessorStandardizeInputs:
             data_out[idx][:, self.dims_to_use] -= self.mean
             data_out[idx][:, self.dims_to_use] = data_out[idx][:, self.dims_to_use]/self.std
 
-        data_out = [(data_in[idx][0], data_in[idx][1], data_out[idx], data_in[idx][3]) for idx in range(len(data_in))]
+        data_out = [(data_in[idx][0], data_in[idx][1], data_out[idx], data_in[idx][3], data_in[idx][4])
+                    for idx in range(len(data_in))]
+
         return data_out
 
 

@@ -1,0 +1,13 @@
+Cache Manager: loading from cache
+Traceback (most recent call last):
+  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn/2021_08_02_class_prt_only_synthetic_lg_gcn.py", line 94, in <module>
+    output_feature_name = CacheManager(dataset_cache_folder_path="linux")(load_in_data)
+  File "/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/dataset_cache/cache_manager.py", line 36, in __call__
+    return_obj = pickle.load(handle)
+  File "/usr/lib/python3.8/bz2.py", line 182, in read
+    return self._buffer.read(size)
+  File "/usr/lib/python3.8/_compression.py", line 68, in readinto
+    data = self.read(len(byte_view))
+  File "/usr/lib/python3.8/_compression.py", line 103, in read
+    data = self._decompressor.decompress(rawblock, size)
+KeyboardInterrupt
