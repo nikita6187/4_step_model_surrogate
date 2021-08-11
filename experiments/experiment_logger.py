@@ -4,20 +4,28 @@ import os
 import shutil
 import sys
 import pickle
+import json
 
 
 class ExperimentLogger:
 
-    def __init__(self, experiment_file_path):
+    def __init__(self, experiment_file_path, grid_search=False):
 
         # Note down paths of experiment file
         self.experiment_file_path = experiment_file_path
         self.experiment_file_folder = os.path.dirname(self.experiment_file_path)
 
         # Create new logs folder
-        new_folder_main = "/logs/" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + "/"
-        self.logs_folder = self.experiment_file_folder + new_folder_main
-        os.makedirs(self.logs_folder)
+        self.logs_folder = None
+        if grid_search:
+            input_run = input("New run (Y) or continue from existing (N)? ").lower()
+            if input_run == "y":
+                self._create_new_logs_folder()
+            else:
+                input_folder = input("Please enter name of log folder to continue running (the date+time name)")
+                self.logs_folder = "logs/" + input_folder + "/"
+        else:
+            self._create_new_logs_folder()
 
         # Copy script over to the logs folder
         shutil.copyfile(self.experiment_file_path, self.logs_folder + "experiment_script.py")
@@ -26,8 +34,13 @@ class ExperimentLogger:
         self.terminal = sys.stdout
         self.log = open(self.logs_folder + "logfile.log", "a")
 
-        # Rember number of vis
+        # Remember number of vis
         self.num_viz = 0
+
+    def _create_new_logs_folder(self):
+        new_folder_main = "/logs/" + str(datetime.datetime.now().strftime("%Y_%m_%d___%H_%M_%S")) + "/"
+        self.logs_folder = self.experiment_file_folder + new_folder_main
+        os.makedirs(self.logs_folder)
 
     def get_logs_folder(self):
         return self.logs_folder
@@ -42,16 +55,46 @@ class ExperimentLogger:
         # you might want to specify some extra behavior here.
         pass
 
-    def save_model_pickle(self, model):
+    def save_model_pickle(self, model, model_appendix=""):
         """
         Saves the model as pickle file.
         :param model: Model python object
+        :param model_appendix: appendix to add to model saving
         """
         print("Logger: Compressing and saving model")
-        with bz2.BZ2File(self.logs_folder + "model.pbz2", 'wb') as handle:
+        with bz2.BZ2File(self.logs_folder + "model_" + str(model_appendix) + ".pbz2", 'wb') as handle:
             pickle.dump(model, handle)
 
     def visualization_path(self):
         self.num_viz += 1
         return self.logs_folder + "viz_" + str(self.num_viz) + ".html"
+
+    def save_dictionary(self, name, data):
+        """
+        Saves a dictionary as JSON with the provided name.
+        :param name: Str name (without json appendix)
+        :param data: Python dictionary.
+        :return:
+        """
+        with open(self.logs_folder + name + '.json', 'w') as outfile:
+            json.dump(data, outfile, indent=4)
+
+    def check_dictionary_exists(self, name):
+        """
+        Checks if given JSON file exists in local folder
+        :param name: Name without json appendix
+        :return: True if exists, else false
+        """
+        return os.path.isfile(self.logs_folder + name + '.json')
+
+    def load_dictionary(self, name):
+        """
+        Loads given dictionary from local folder.
+        :param name: Name without json appendix
+        :return: Python dictionary
+        """
+        with open(self.logs_folder + name + '.json') as f:
+            data = json.load(f)
+        return data
+
 

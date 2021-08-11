@@ -22,11 +22,13 @@ class DataSplitter:
         random.seed(self.seed)
         np.random.seed(self.seed)
 
-    def __call__(self, data_in):
+    def __call__(self, data_in, indices_check=None):
         """
         Process data
         :param data_in: List of networks, each entry a tuple of
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
+        :param indices_check: Tuple of three lists [train_indices, valid_indices, test_indices]. If none, then generates
+        them. Should only be done once, as cache manager then makes sure that indices stay the same.
         :return: training_data, validation_data, test_data - each *_data is a tuple of:
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         """
@@ -46,22 +48,25 @@ class DataSplitter:
             graph_sizes[graph_sizes == old_group] = new_group
 
         # Split train+validation and test set
-        train_valid_indices, test_indices = train_test_split(data_indices, test_size=self.test_split,
-                                                             random_state=self.seed, stratify=graph_sizes,
-                                                             shuffle=True)
+        if indices_check is None:
+            train_valid_indices, test_indices = train_test_split(data_indices, test_size=self.test_split,
+                                                                 random_state=self.seed, stratify=graph_sizes,
+                                                                 shuffle=True)
 
-        # Preprocess train/valid set graph sizes
-        graph_sizes_train_valid = []
-        data_indices = np.asarray(data_indices)
+            # Preprocess train/valid set graph sizes
+            graph_sizes_train_valid = []
+            data_indices = np.asarray(data_indices)
 
-        for i in progressbar.progressbar(train_valid_indices):
-            og_index = np.where(data_indices == i)[0][0]
-            graph_sizes_train_valid.append(graph_sizes[og_index])  # TODO: use graph sizes from above
+            for i in progressbar.progressbar(train_valid_indices):
+                og_index = np.where(data_indices == i)[0][0]
+                graph_sizes_train_valid.append(graph_sizes[og_index])
 
-        # Split train/validation
-        train_indices, valid_indices = train_test_split(train_valid_indices, test_size=self.test_split,
-                                                        random_state=self.seed, stratify=graph_sizes_train_valid,
-                                                        shuffle=True)
+            # Split train/validation
+            train_indices, valid_indices = train_test_split(train_valid_indices, test_size=self.test_split,
+                                                            random_state=self.seed, stratify=graph_sizes_train_valid,
+                                                            shuffle=True)
+        else:
+            train_indices, valid_indices, test_indices = indices_check
 
         # Select correct samples based on indices
         dataset_train = []
@@ -114,4 +119,4 @@ class DataSplitter:
         print("Size of validation dataset: " + str(len(dataset_validation)))
         print("Size of test dataset: " + str(len(dataset_test)))
 
-        return dataset_train, dataset_validation, dataset_test
+        return dataset_train, dataset_validation, dataset_test, (train_indices, valid_indices, test_indices)

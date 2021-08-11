@@ -25,6 +25,9 @@ Preprocessing:
 Deep learning:
 
 - Use simple MLP with max graph size
+
+
+
 - Use graph attention networks, with attention using spacial dimension/other similarity
 - Create layers first for interaction between zones, then between the rest of the edges
 - Try lipschitznorm - https://arxiv.org/pdf/2103.04886.pdf
@@ -32,7 +35,7 @@ Deep learning:
 - Try adding in "master" node
 - Try DropEdge normalization
 - Try MessageNorm
-
+- Try giving higher weights to non-zero classes
 
 
 
