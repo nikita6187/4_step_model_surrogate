@@ -1,0 +1,91 @@
+Cache Manager: loading from cache
+Current iteration: 1 / 6
+Epoch: 0 running_loss: 378.28782773017883
+Current f1 score: 0.28862386229263487
+Epoch: 1 running_loss: 335.06216728687286
+Epoch: 2 running_loss: 333.6209782361984
+Epoch: 3 running_loss: 332.1119259595871
+Epoch: 4 running_loss: 330.36498165130615
+Epoch: 5 running_loss: 327.66536724567413
+Epoch: 6 running_loss: 326.7510975599289
+Epoch: 7 running_loss: 325.61956572532654
+Epoch: 8 running_loss: 324.7550072669983
+Epoch: 9 running_loss: 324.1584726572037
+Epoch: 10 running_loss: 322.5847135782242
+Current f1 score: 0.31618432639500116
+Epoch: 11 running_loss: 321.5220754146576
+Epoch: 12 running_loss: 319.91825783252716
+Epoch: 13 running_loss: 318.5579688549042
+Epoch: 14 running_loss: 317.47683668136597
+Epoch: 15 running_loss: 315.86084270477295
+Epoch: 16 running_loss: 314.71456480026245
+Epoch: 17 running_loss: 313.50180292129517
+Epoch: 18 running_loss: 312.6395454406738
+Epoch: 19 running_loss: 311.7836046218872
+Epoch: 20 running_loss: 310.41539466381073
+Current f1 score: 0.3409596795299419
+Epoch: 21 running_loss: 309.96833634376526
+Epoch: 22 running_loss: 308.56004202365875
+Epoch: 23 running_loss: 307.5330100059509
+Epoch: 24 running_loss: 306.00047063827515
+Epoch: 25 running_loss: 304.83838617801666
+Epoch: 26 running_loss: 303.65634846687317
+Epoch: 27 running_loss: 302.40991973876953
+Epoch: 28 running_loss: 301.57562148571014
+Epoch: 29 running_loss: 300.47192215919495
+Epoch: 30 running_loss: 299.110267162323
+Current f1 score: 0.3616691445079693
+Epoch: 31 running_loss: 298.6067787408829
+Epoch: 32 running_loss: 297.7000118494034
+Epoch: 33 running_loss: 297.00749111175537
+Epoch: 34 running_loss: 296.17439675331116
+Epoch: 35 running_loss: 295.47676956653595
+Epoch: 36 running_loss: 295.1973911523819
+Epoch: 37 running_loss: 294.2376002073288
+Epoch: 38 running_loss: 292.95619916915894
+Epoch: 39 running_loss: 292.6036995649338
+Epoch: 40 running_loss: 291.69230926036835
+Current f1 score: 0.35493890169622905
+Epoch: 41 running_loss: 291.34939336776733
+Epoch: 42 running_loss: 290.75937032699585
+Epoch: 43 running_loss: 289.56850373744965
+Epoch: 44 running_loss: 288.8891398906708
+Epoch: 45 running_loss: 288.77800595760345
+Epoch: 46 running_loss: 288.0168344974518
+Epoch: 47 running_loss: 286.84653902053833
+Epoch: 48 running_loss: 286.2873821258545
+Epoch: 49 running_loss: 285.36296796798706
+Finished Training in minutes: 48.03877697388331
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.68      0.93      0.79    122023
+           1       0.32      0.07      0.12     41210
+           2       0.41      0.26      0.32     34065
+
+    accuracy                           0.64    197298
+   macro avg       0.47      0.42      0.41    197298
+weighted avg       0.56      0.64      0.57    197298
+
+Validation scores PuT:
+              precision    recall  f1-score   support
+
+           0       0.72      0.44      0.55    132480
+           1       0.18      0.46      0.25     33495
+           2       0.23      0.22      0.22     31323
+
+    accuracy                           0.41    197298
+   macro avg       0.38      0.37      0.34    197298
+weighted avg       0.55      0.41      0.45    197298
+
+Validation final F1: 0.37402878515692706
+Logger: Compressing and saving model
+Current iteration: 2 / 6
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_10_500_10000_put_10_300_10000/munich_10k_linear_15_80/line_graph/gcn/2021_08_23_class_prt_put_basic_munich_gcn_grid_search.py", line 249, in <module>
+    optimizer.step()
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/_tensor.py", line 255, in backward
+    torch.autograd.backward(self, gradient, retain_graph, create_graph, inputs=inputs)
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/autograd/__init__.py", line 147, in backward
+    Variable._execution_engine.run_backward(
+KeyboardInterrupt
