@@ -1,0 +1,39 @@
+
+
+
+Problems -> what happens
+
+
+
+
+
+
+1. Baselines have too high scores with weighted F1 (2021_08_12___10_27_42) -> switched to macro average, which gives more priority to the classes with less samples
+					  	        -> Added extra "300" class to PuT basic challenge
+
+
+
+
+2. GCN2 doesn't understand concept of direction in edges -> added direction as input
+
+
+
+3. Deep vanilla GCNs have poor convergence -> Add residual connections 
+
+
+
+4. For vanilla GCNs, graph norm performs consistently better than dropout (2021_08_12___12_46_58)  -> Stop preliminary experiments and go for graph norm only
+
+
+5. For vanilla GCNs, large hidden channels seem to improve performace (2021_08_12___12_46_58)   -> Reconfigure grid search to focus on wider layers  ->  Results show that not 2048 not better than 256 (2021_08_12___16_59_12)
+
+
+
+6. 
+
+
+
+
+
+
+

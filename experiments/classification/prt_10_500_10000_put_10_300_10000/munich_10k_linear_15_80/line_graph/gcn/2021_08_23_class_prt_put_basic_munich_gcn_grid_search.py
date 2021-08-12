@@ -40,7 +40,7 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    "num_layers": [2, 5, 10],
+    "num_layers": [5, 10],
     "hidden_channels": [2048, 1024, 512],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
@@ -232,16 +232,13 @@ for idx in range(grid_search_runner.num_permutations):
     running_losses = []
     num_epochs_no_improvement = 10
 
-    for epoch in range(300):  # loop over the dataset multiple times
+    for epoch in range(50):  # loop over the dataset multiple times
 
         running_loss = 0.0
         for i, data in enumerate(training_loader, 0):
 
             # zero the parameter gradients
             optimizer.zero_grad()
-
-            # TODO: add in prediction for both PrT and PuT
-            # TODO: test
 
             # forward + backward + optimize
             outputs_prt, outputs_put = gcn(data.to(device))
@@ -257,6 +254,12 @@ for idx in range(grid_search_runner.num_permutations):
         running_losses.append(float(running_loss))
         print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
 
+        # Every 10 iterations get validation score
+        if epoch % 10 == 0:
+            rec_f1 = grid_search_runner.do_prt_put_f1_validation_score(validation_loader, model=gcn, device=device,
+                                                                       verbose=False)
+            print("Current f1 score: " + str(rec_f1))
+
         # Early stopping
         if len(running_losses) > num_epochs_no_improvement:
             min_loss = min(running_losses[:num_epochs_no_improvement])
@@ -269,49 +272,8 @@ for idx in range(grid_search_runner.num_permutations):
     print('Finished Training in minutes: ' + str((time.time() - training_init_time)/60.0))
 
     # Validation
-    predicted_outputs_prt = []
-    true_outputs_prt = []
-    predicted_outputs_put = []
-    true_outputs_put = []
-    post_processing = DataPostProcessorPyTorchGeo()
-
-    # First PrT
-    for data, data_extras in zip(validation_loader, dataset_validation_extras):
-        # Do prediction on validation set
-        _, pred = gcn(data.to(device))[0].max(dim=1)
-        pred = pred.cpu()
-        data = data.cpu()
-        predicted_outputs_prt.append(pred)
-        true_outputs_prt.append(data.y[:, 0])
-
-    # Next PuT
-    for data, data_extras in zip(validation_loader, dataset_validation_extras):
-        # Do prediction on validation set
-        _, pred = gcn(data.to(device))[1].max(dim=1)
-        pred = pred.cpu()
-        data = data.cpu()
-        predicted_outputs_put.append(pred)
-        true_outputs_put.append(data.y[:, 1])
-
-    # Calculate scores PrT
-    true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
-    predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
-    print("Validation scores PrT:")
-    print(classification_report(true_outputs_prt, predicted_outputs_prt))
-
-    # Record f1 and save model
-    rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
-
-    # Calculate scores PuT
-    true_outputs_put = np.concatenate(true_outputs_put, axis=0)
-    predicted_outputs_put = np.concatenate(predicted_outputs_put, axis=0)
-    print("Validation scores PuT:")
-    print(classification_report(true_outputs_put, predicted_outputs_put))
-
-    # Record f1 and save model
-    rec_f1_put = f1_score(true_outputs_put, predicted_outputs_put, average='macro')
-
-    rec_f1 = (rec_f1_prt + rec_f1_put)/2.0
+    rec_f1 = grid_search_runner.do_prt_put_f1_validation_score(validation_loader, model=gcn, device=device,
+                                                               verbose=True)
 
     print("Validation final F1: " + str(rec_f1))
 

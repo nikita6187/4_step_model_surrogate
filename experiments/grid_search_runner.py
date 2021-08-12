@@ -1,5 +1,7 @@
 import numpy as np
 import itertools
+from sklearn.metrics import classification_report
+from sklearn.metrics import f1_score
 
 
 class GridSearchRunner:
@@ -71,4 +73,64 @@ class GridSearchRunner:
 
         # save scores locally
         self.logger.save_dictionary(name=self.save_dictionary_name, data=self.save_dictionary)
+
+    def do_prt_put_f1_validation_score(self, validation_loader, model, device, verbose=True):
+        """
+        Evaluates a model on the given validation set.
+
+        :param validation_loader: loader instance with validation data
+        :param model: Assumes that PrT is output[0], PuT output[1]
+        :param device: Pytorch device instance
+        :param verbose: True for more information
+        :return: Returns final macro F1 score.
+        """
+
+        predicted_outputs_prt = []
+        true_outputs_prt = []
+        predicted_outputs_put = []
+        true_outputs_put = []
+
+        # First PrT
+        for data in validation_loader:
+            # Do prediction on validation set
+            _, pred = model(data.to(device))[0].max(dim=1)
+            pred = pred.cpu()
+            data = data.cpu()
+            predicted_outputs_prt.append(pred)
+            true_outputs_prt.append(data.y[:, 0])
+
+        # Next PuT
+        for data in validation_loader:
+            # Do prediction on validation set
+            _, pred = model(data.to(device))[1].max(dim=1)
+            pred = pred.cpu()
+            data = data.cpu()
+            predicted_outputs_put.append(pred)
+            true_outputs_put.append(data.y[:, 1])
+
+        # Calculate scores PrT
+        true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
+        predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
+
+        if verbose:
+            print("Validation scores PrT:")
+            print(classification_report(true_outputs_prt, predicted_outputs_prt))
+
+        # Record f1 and save model
+        rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
+
+        # Calculate scores PuT
+        true_outputs_put = np.concatenate(true_outputs_put, axis=0)
+        predicted_outputs_put = np.concatenate(predicted_outputs_put, axis=0)
+
+        if verbose:
+            print("Validation scores PuT:")
+            print(classification_report(true_outputs_put, predicted_outputs_put))
+
+        # Record f1 and save model
+        rec_f1_put = f1_score(true_outputs_put, predicted_outputs_put, average='macro')
+
+        rec_f1 = (rec_f1_prt + rec_f1_put) / 2.0
+
+        return rec_f1
 
