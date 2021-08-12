@@ -1,3 +1,4 @@
+import math
 import time
 from data_importer.DataFinalProcessorFlattenAndPad import DataFinalProcessorFlattenAndPad
 from data_importer.DataFinalProcessorNormalizeOutput import DataFinalProcessorNormalizeOutput
@@ -39,9 +40,8 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    "num_layers": [5, 10],
-    "hidden_channels": [256, 64],
-    "norm": ["graph_norm", "dropout"]
+    "num_layers": [2, 5, 10],
+    "hidden_channels": [2048, 1024, 512],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -220,7 +220,7 @@ for idx in range(grid_search_runner.num_permutations):
     index, parameters = grid_search_runner.get_next_permutation()
 
     gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
-              norm_to_use=parameters["norm"]).to(device)
+              norm_to_use="graph_norm").to(device)
 
     criterion1 = torch.nn.NLLLoss()
     criterion2 = torch.nn.NLLLoss()
@@ -232,7 +232,7 @@ for idx in range(grid_search_runner.num_permutations):
     running_losses = []
     num_epochs_no_improvement = 10
 
-    for epoch in range(200):  # loop over the dataset multiple times
+    for epoch in range(300):  # loop over the dataset multiple times
 
         running_loss = 0.0
         for i, data in enumerate(training_loader, 0):
@@ -258,34 +258,62 @@ for idx in range(grid_search_runner.num_permutations):
         print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
 
         # Early stopping
-        min_loss = min(running_losses)
-        if min(running_losses[-num_epochs_no_improvement:]) > min_loss:
-            print("Early stopping due to no improvement!")
-            break
+        if len(running_losses) > num_epochs_no_improvement:
+            min_loss = min(running_losses[:num_epochs_no_improvement])
+
+            if min(running_losses[-num_epochs_no_improvement:]) > min_loss or \
+                    math.isclose(min(running_losses[-num_epochs_no_improvement:]), min_loss, abs_tol=0.1):
+                print("Early stopping due to no improvement!")
+                break
 
     print('Finished Training in minutes: ' + str((time.time() - training_init_time)/60.0))
 
     # Validation
-    predicted_outputs = []
-    true_outputs = []
+    predicted_outputs_prt = []
+    true_outputs_prt = []
+    predicted_outputs_put = []
+    true_outputs_put = []
     post_processing = DataPostProcessorPyTorchGeo()
 
+    # First PrT
     for data, data_extras in zip(validation_loader, dataset_validation_extras):
         # Do prediction on validation set
-        _, pred = gcn(data.to(device)).max(dim=1)
+        _, pred = gcn(data.to(device))[0].max(dim=1)
         pred = pred.cpu()
         data = data.cpu()
-        predicted_outputs.append(pred)
-        true_outputs.append(data.y)
+        predicted_outputs_prt.append(pred)
+        true_outputs_prt.append(data.y[:, 0])
 
-    # Calculate scores
-    true_outputs = np.concatenate(true_outputs, axis=0)
-    predicted_outputs = np.concatenate(predicted_outputs, axis=0)
-    print("Validation scores:")
-    print(classification_report(true_outputs, predicted_outputs))
+    # Next PuT
+    for data, data_extras in zip(validation_loader, dataset_validation_extras):
+        # Do prediction on validation set
+        _, pred = gcn(data.to(device))[1].max(dim=1)
+        pred = pred.cpu()
+        data = data.cpu()
+        predicted_outputs_put.append(pred)
+        true_outputs_put.append(data.y[:, 1])
+
+    # Calculate scores PrT
+    true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
+    predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
+    print("Validation scores PrT:")
+    print(classification_report(true_outputs_prt, predicted_outputs_prt))
 
     # Record f1 and save model
-    rec_f1 = f1_score(true_outputs, predicted_outputs, average='macro')
+    rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
+
+    # Calculate scores PuT
+    true_outputs_put = np.concatenate(true_outputs_put, axis=0)
+    predicted_outputs_put = np.concatenate(predicted_outputs_put, axis=0)
+    print("Validation scores PuT:")
+    print(classification_report(true_outputs_put, predicted_outputs_put))
+
+    # Record f1 and save model
+    rec_f1_put = f1_score(true_outputs_put, predicted_outputs_put, average='macro')
+
+    rec_f1 = (rec_f1_prt + rec_f1_put)/2.0
+
+    print("Validation final F1: " + str(rec_f1))
 
     score_dic = {
         "f1_macro": rec_f1,
