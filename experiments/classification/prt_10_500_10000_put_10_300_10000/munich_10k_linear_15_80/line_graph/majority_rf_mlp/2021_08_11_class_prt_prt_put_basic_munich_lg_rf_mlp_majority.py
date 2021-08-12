@@ -1,4 +1,7 @@
 import time
+
+from sklearn.neural_network import MLPClassifier
+
 from data_importer.DataFinalProcessorFlattenAndPad import DataFinalProcessorFlattenAndPad
 from data_importer.DataFinalProcessorNormalizeOutput import DataFinalProcessorNormalizeOutput
 from data_importer.DataFinalProcessorRemoveTooLarge import DataFinalProcessorRemoveTooLargeGraphs
@@ -6,6 +9,7 @@ from data_importer.DataFinalProcessorStandardizeInputs import DataFinalProcessor
 from data_importer.DataLoader import DataLoader
 from data_importer.DataNumpyConverter import DataNumpyConverter
 from data_importer.DataPostProcessorPyTorchGeo import DataPostProcessorPyTorchGeo
+from data_importer.DataRawPreProcessorAddEdgeDirection import DataRawPreProcessorAddEdgeDirection
 from data_importer.DataRawPreProcessorBucket import DataRawPreProcessorBucket
 from data_importer.DataRawPreProcessorBucketIDEdges import DataRawPreProcessorBucketIDEdges
 from data_importer.DataRawPreProcessorCreateZoneNodes import DataRawPreProcessorCreateZoneNodes
@@ -38,7 +42,7 @@ sys.stderr = logger
 # DATA FORMAT:
 # Node attrs to use as input: x_coord, y_coord, is_zone, employed_car, employed_no_car, workplaces,
 #                             shopping, others, is_stop
-# Edge attrs to use as input: bus_line, link_type, link_length, link_prt_capacity, link_prt_v0, forward
+# Edge attrs to use as input: bus_line, link_type, link_length, link_prt_capacity, link_prt_v0, forward, x_dir, y_dir
 # Output: edge atts 'link_prt_volume', 'link_put_volume'
 
 def load_in_data(indices_check=None):
@@ -60,7 +64,7 @@ def load_in_data(indices_check=None):
     }
 
     # Load in Data
-    dataset = DataLoader(path_to_pickle_dataset=r"/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/data/munich_10k_linear_15_80/2021_07_28/2021_07_28_10k_munich.pickle")()
+    dataset = DataLoader(path_to_pickle_dataset=r"/home/nikita/TSE/4_step_model_surrogate/experiments/data/munich_10k_linear_15_80/2021_07_28/2021_07_28_10k_munich.pickle")()
     dataset = DataRawPreProcessorGraphSizeHistogram()(dataset)
     dataset = DataRawPreProcessorRemoveAttributes(node_attributes_to_remove=["num_links", "pax_board", "pax_alight",
                                                                              "connected_nodes"],
@@ -73,119 +77,129 @@ def load_in_data(indices_check=None):
     dataset = DataRawPreProcessorCreateZoneNodes(default_edge_fill_in_data=default_edge_fill_in_data)(dataset)
     dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
     dataset = DataRawPreProcessorBucketIDEdges({"link_prt_volume": [10, 500, 1000000],
-                                                "link_put_volume": [10, 100000]})(dataset)
-    dataset_pre_linegraph = copy.deepcopy(dataset)
+                                                "link_put_volume": [10, 300, 1000000]})(dataset)
+    dataset = DataRawPreProcessorAddEdgeDirection()(dataset)
     dataset = DataRawPreProcessorLineGraph(coord_offset=(0.01, 0.01))(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset, input_feature_names, output_feature_name = DataNumpyConverter(output_attributes=["link_prt_volume",
-                                                                                              "link_put_volume"])\
-        (dataset, raw_dataset_as_extra=dataset_pre_linegraph)
+                                                                                              "link_put_volume"])(dataset)
 
     dataset = DataFinalProcessorGraphHistogram()(dataset)
-    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=200)(dataset)
+    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=200000)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 6, 7, 8, 10, 11, 12])(dataset, plot_data=False)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
-    dataset = DataFinalProcessorFlattenAndPad()(dataset)
     dataset_training, dataset_validation, dataset_test, valid_indices = DataSplitter(
         training_split=0.6, validation_split=0.2, test_split=0.2, debug_output=False)(dataset, indices_check)
     print("Finished Loading data in!")
 
     # Final data processing
     data_helper = DataHelper()
-    dataset_training = data_helper.merge_adj_and_input(dataset_training)
-    training_input, training_target, training_target_mask = data_helper.split_inp_out(dataset_training)
-    dataset_validation = data_helper.merge_adj_and_input(dataset_validation)
-    validation_input, validation_target, validation_target_mask = data_helper.split_inp_out(dataset_validation)
+    training_input, training_target = data_helper.split_nodes(dataset_training)
+    validation_input, validation_target = data_helper.split_nodes(dataset_validation)
 
     print("Finished loading in dataset")
 
-    return training_input, training_target, training_target_mask, validation_input, validation_target, \
-       validation_target_mask, input_feature_names, output_feature_name, valid_indices
+    return training_input, training_target, validation_input, validation_target, input_feature_names, \
+        output_feature_name, valid_indices
 
-
+"""
 cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
                              dataset_cache_folder_path="linux")
 training_input, training_target, training_target_mask, validation_input, validation_target, \
        validation_target_mask, input_feature_names, output_feature_name, valid_indices = cache_manager(load_in_data)
 cache_manager.save_check_indices(valid_indices)
+"""
+cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
+                             dataset_cache_folder_path="linux")
+valid_indices = cache_manager.load_check_indices()
+training_input, training_target, validation_input, validation_target, input_feature_names, \
+       output_feature_name, valid_indices = load_in_data(valid_indices)
 
 
 print("Final preparations")
 
 training_input_np = np.asarray(training_input)
-training_target_np = np.asarray(training_target)
-training_target_mask_np = np.asarray(training_target_mask)
+training_target_np_full = np.asarray(training_target)
 
 validation_input_np = np.asarray(validation_input)
-validation_target_np = np.asarray(validation_target)
-validation_target_mask_np = np.asarray(validation_target_mask)
+validation_target_np_full = np.asarray(validation_target)
 
+
+print("Starting RF experiments")
 
 # ML model here
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.multioutput import MultiOutputClassifier
 from sklearn.metrics import accuracy_score
-from sklearn.metrics import classification_report
+from sklearn.metrics import classification_report, f1_score
 
 
-regr = MultiOutputClassifier(RandomForestClassifier(max_depth=50, max_samples=2000, n_estimators=50,
-                                                    random_state=0, verbose=0, n_jobs=-1))
+def training_run(targets_tr, targets_val):
 
-# regr = RandomForestClassifier(max_depth=50, max_samples=2000, n_estimators=50, random_state=0, verbose=0, n_jobs=-1)
-regr.fit(training_input_np, training_target_np)
+    # Note: multioutput classifier crashes on the dataset
 
-print("Finished RF training")
+    regr = RandomForestClassifier(max_depth=50, max_samples=2000, n_estimators=50, random_state=0, verbose=0, n_jobs=-1)
+    regr.fit(training_input_np, targets_tr)
 
-#print("Training Acc: " + str(regr.score(np.asarray(training_input), np.asarray(training_target))))
-#print("Validation Acc: " + str(regr.score(np.asarray(validation_input), np.asarray(validation_target))))
+    print("Finished RF training")
 
+    pred = regr.predict(validation_input_np)
+    training_pred = regr.predict(training_input_np)
+    val_pred = regr.predict(validation_input_np)
+    rf_f1 = f1_score(targets_val, val_pred, average='macro')
 
-pred = regr.predict(validation_input_np)
-training_pred = regr.predict(training_input_np)
+    print("Validation scores:")
+    print(classification_report(targets_val.flatten(), pred.flatten()))
 
+    # print("Training scores:")
+    # print(classification_report(targets_tr.flatten(), training_pred.flatten()))
 
-print("Overall Training Acc: " + str(accuracy_score(training_target_np.flatten(), training_pred.flatten(),
-                                                    sample_weight=training_target_mask_np.flatten())))
+    print("Finished RF experiment")
 
-print("Overall Validation Acc: " + str(accuracy_score(validation_target_np.flatten(), pred.flatten(),
-                                                      sample_weight=validation_target_mask_np.flatten())))
+    print("Starting MLP experiments")
+    mlp_regr = MLPClassifier(verbose=True, random_state=0, n_iter_no_change=3, hidden_layer_sizes=(100, 100, 100))
+    mlp_regr.fit(training_input_np, targets_tr)
 
-print("Validation scores:")
-print(classification_report(validation_target_np.flatten(), pred.flatten(),
-                            sample_weight=validation_target_mask_np.flatten()))
+    mlp_pred = mlp_regr.predict(validation_input_np)
+    mlp_training_pred = mlp_regr.predict(training_input_np)
+    mlp_val_pred = mlp_regr.predict(validation_input_np)
+    mlp_f1 = f1_score(targets_val, mlp_pred, average='macro')
 
-print("Training scores:")
-print(classification_report(training_target_np.flatten(), training_pred.flatten(),
-                            sample_weight=training_target_mask_np.flatten()))
+    print("Validation scores:")
+    print(classification_report(targets_val.flatten(), mlp_val_pred.flatten()))
 
+    print("Finished MLP experiments")
 
-print("Finished RF experiment")
+    print("Starting majority class experiment")
 
-print("Starting majority class experiment")
+    most_common_class = np.argmax(np.bincount(targets_tr.flatten()))
+    majority_training_pred = np.ones(targets_tr.shape) * most_common_class
+    majority_val_pred = np.ones(targets_val.shape) * most_common_class
+    majority_f1 = f1_score(targets_val, majority_val_pred, average='macro')
 
-most_common_class = np.argmax(np.bincount(training_target_np.flatten()))
-majority_training_pred = np.ones(training_target_np.shape) * most_common_class
-majority_val_pred = np.ones(validation_target_np.shape) * most_common_class
+    print("Majority Validation scores:")
+    print(classification_report(targets_val.flatten(), majority_val_pred.flatten()))
 
+    # print("Majority Training scores:")
+    # print(classification_report(targets_tr.flatten(), majority_training_pred.flatten()))
 
-print("Majority Validation scores:")
-print(classification_report(validation_target_np.flatten(), majority_val_pred.flatten(),
-                            sample_weight=validation_target_mask_np.flatten()))
+    print("Finished majority class experiment")
 
-print("Majority Training scores:")
-print(classification_report(training_target_np.flatten(), majority_training_pred.flatten(),
-                            sample_weight=training_target_mask_np.flatten()))
-
-print("Finished majority class experiment")
-
-# Save model
-logger.save_model_pickle(regr)
-
-
+    return rf_f1, majority_f1, mlp_f1
 
 
+print("==================== PrT =============================")
+prt_rf_f1, prt_majority_f1, prt_mlp_f1 = training_run(training_target_np_full[:, 0], validation_target_np_full[:, 0])
+
+print("==================== PuT =============================")
+put_rf_f1, put_majority_f1, put_mlp_f1 = training_run(training_target_np_full[:, 1], validation_target_np_full[:, 1])
 
 
+print("Final RF F1: " + str((prt_rf_f1 + put_rf_f1)/2.0))
+
+print("Final Majority F1: " + str((prt_majority_f1 + put_majority_f1)/2.0))
+
+print("Final MLP F1: " + str((prt_mlp_f1 + put_mlp_f1)/2.0))
 
 
 

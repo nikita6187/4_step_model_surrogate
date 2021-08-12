@@ -49,6 +49,10 @@ class ExperimentLogger:
         self.terminal.write(message)
         self.log.write(message)
 
+        # seems to work
+        self.log.close()
+        self.log = open(self.logs_folder + "logfile.log", "a")
+
     def flush(self):
         # this flush method is needed for python 3 compatibility.
         # this handles the flush command by doing nothing.

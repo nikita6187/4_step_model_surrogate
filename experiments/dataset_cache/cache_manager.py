@@ -13,7 +13,7 @@ class CacheManager:
         if dataset_cache_folder_path is None:
             self.dataset_cache_folder_path = r"D:\Dropbox\Dropbox\Documents\Transportation Systems Engineering\Thesis\repo\4_step_model_surrogate\experiments\dataset_cache\cache"
         elif dataset_cache_folder_path == "linux":
-            self.dataset_cache_folder_path = r"/media/nikita/Large/Dropbox/Dropbox/Documents/Transportation Systems Engineering/Thesis/repo/4_step_model_surrogate/experiments/dataset_cache/cache"
+            self.dataset_cache_folder_path = r"/home/nikita/TSE/4_step_model_surrogate/experiments/dataset_cache/cache"
         else:
             self.dataset_cache_folder_path = dataset_cache_folder_path
         self.data_name = "data.pbz2"
