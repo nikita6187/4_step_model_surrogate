@@ -47,11 +47,14 @@ Problems -> what happens
 
 
 
-
-
-
 9. GCNs achieve low cost but still not high F1 score -> look at graph data, maybe the line graph is messing it up
 						       -> Check if overfitting on dataset
+
+
+
+
+10. GCNs do not reach baseline scores -> try converting graphs directly, instead of via line graph
+
 
 
 
