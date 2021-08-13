@@ -1,0 +1,119 @@
+Cache Manager: loading from cache
+Current iteration: 1 / 1
+Epoch: 0 running_loss: 0.780878238081932
+Validation scores PrT:
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           0       1.00      0.15      0.26    122023
+           1       0.23      1.00      0.37     41210
+           2       0.00      0.00      0.00     34065
+
+    accuracy                           0.30    197298
+   macro avg       0.41      0.38      0.21    197298
+weighted avg       0.67      0.30      0.24    197298
+
+Current f1 score: 0.212276038628896
+Epoch: 1 running_loss: 0.7219234150648117
+Epoch: 2 running_loss: 0.7184740310907364
+Epoch: 3 running_loss: 0.7142176771163941
+Epoch: 4 running_loss: 0.7105902582406998
+Epoch: 5 running_loss: 0.7076813149452209
+Epoch: 6 running_loss: 0.7067244148254395
+Epoch: 7 running_loss: 0.7063664597272873
+Epoch: 8 running_loss: 0.7059386140108108
+Epoch: 9 running_loss: 0.7055148351192474
+Epoch: 10 running_loss: 0.7047011774778366
+Validation scores PrT:
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           0       0.96      0.29      0.45    122023
+           1       0.25      0.98      0.40     41210
+           2       0.00      0.00      0.00     34065
+
+    accuracy                           0.38    197298
+   macro avg       0.40      0.42      0.28    197298
+weighted avg       0.65      0.38      0.36    197298
+
+Current f1 score: 0.2814216493717602
+Epoch: 11 running_loss: 0.7052379596233368
+Epoch: 12 running_loss: 0.7043426650762558
+Epoch: 13 running_loss: 0.7038995289802551
+Epoch: 14 running_loss: 0.7040225261449814
+Epoch: 15 running_loss: 0.7040345478057861
+Epoch: 16 running_loss: 0.7041170233488083
+Epoch: 17 running_loss: 0.7032737702131271
+Epoch: 18 running_loss: 0.7034363871812821
+Epoch: 19 running_loss: 0.7028946846723556
+Epoch: 20 running_loss: 0.7031362760066986
+Validation scores PrT:
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           0       0.97      0.28      0.44    122023
+           1       0.25      0.98      0.40     41210
+           2       0.00      0.00      0.00     34065
+
+    accuracy                           0.38    197298
+   macro avg       0.41      0.42      0.28    197298
+weighted avg       0.65      0.38      0.35    197298
+
+Current f1 score: 0.27871719474996154
+Epoch: 21 running_loss: 0.7023713529109955
+Epoch: 22 running_loss: 0.7023608434200287
+Epoch: 23 running_loss: 0.7021819013357162
+Epoch: 24 running_loss: 0.7021870982646942
+Epoch: 25 running_loss: 0.7025474971532821
+Epoch: 26 running_loss: 0.702025671005249
+Epoch: 27 running_loss: 0.7018854612112045
+Epoch: 28 running_loss: 0.7018788170814514
+Epoch: 29 running_loss: 0.701680326461792
+Epoch: 30 running_loss: 0.702104987502098
+Validation scores PrT:
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           0       0.96      0.31      0.46    122023
+           1       0.25      0.97      0.40     41210
+           2       0.00      0.00      0.00     34065
+
+    accuracy                           0.39    197298
+   macro avg       0.40      0.43      0.29    197298
+weighted avg       0.65      0.39      0.37    197298
+
+Current f1 score: 0.28848033118868655
+Epoch: 31 running_loss: 0.7019125044345855
+Epoch: 32 running_loss: 0.7023366385698319
+Epoch: 33 running_loss: 0.7015122663974762
+Epoch: 34 running_loss: 0.7016618400812149
+Epoch: 35 running_loss: 0.7009578323364258
+Epoch: 36 running_loss: 0.7016414421796798
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn/2021_08_13_class_prt_basic_munich_gcn_res_graphnorm_rebalance.py", line 220, in <module>
+    loss.backward()
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/_tensor.py", line 255, in backward
+    torch.autograd.backward(self, gradient, retain_graph, create_graph, inputs=inputs)
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/autograd/__init__.py", line 147, in backward
+    Variable._execution_engine.run_backward(
+KeyboardInterrupt

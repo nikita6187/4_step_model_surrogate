@@ -41,7 +41,7 @@ sys.stderr = logger
 
 grid_search_params = {
     "num_layers": [2],
-    "hidden_channels": [64],
+    "hidden_channels": [256],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -193,7 +193,7 @@ for idx in range(grid_search_runner.num_permutations):
     gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"]).to(device)
 
     # Do rebalancing of classes
-    class_weights = torch.tensor([1.0, 1.5, 1.5])
+    class_weights = torch.tensor([0.5, 5.0, 3.0]).to(device)  # TODO: find optimal parameters
     criterion1 = torch.nn.NLLLoss(weight=class_weights)
 
     optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)

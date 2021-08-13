@@ -1,0 +1,45 @@
+Cache Manager: loading from cache
+Current iteration: 1 / 1
+Epoch: 0 running_loss: 0.8639772588014603
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.99      0.16      0.28    122023
+           1       0.23      0.99      0.38     41210
+           2       0.41      0.00      0.00     34065
+
+    accuracy                           0.31    197298
+   macro avg       0.54      0.39      0.22    197298
+weighted avg       0.73      0.31      0.25    197298
+
+Current f1 score: 0.21930042314418094
+Epoch: 1 running_loss: 0.8222534084320068
+Epoch: 2 running_loss: 0.8173910129070282
+Epoch: 3 running_loss: 0.8116444247961044
+Epoch: 4 running_loss: 0.8083340799808503
+Epoch: 5 running_loss: 0.8066788786649703
+Epoch: 6 running_loss: 0.806015111207962
+Epoch: 7 running_loss: 0.8055432379245758
+Epoch: 8 running_loss: 0.8051466780900955
+Epoch: 9 running_loss: 0.8047451740503311
+Epoch: 10 running_loss: 0.8039976477622985
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.94      0.39      0.55    122023
+           1       0.27      0.94      0.41     41210
+           2       0.50      0.00      0.00     34065
+
+    accuracy                           0.44    197298
+   macro avg       0.57      0.45      0.32    197298
+weighted avg       0.72      0.44      0.43    197298
+
+Current f1 score: 0.3229217864435083
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn/2021_08_13_class_prt_basic_munich_gcn_res_graphnorm_rebalance.py", line 220, in <module>
+    loss.backward()
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/_tensor.py", line 255, in backward
+    torch.autograd.backward(self, gradient, retain_graph, create_graph, inputs=inputs)
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/autograd/__init__.py", line 147, in backward
+    Variable._execution_engine.run_backward(
+KeyboardInterrupt

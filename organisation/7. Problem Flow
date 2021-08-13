@@ -31,7 +31,7 @@ Problems -> what happens
 7. Vanilla GCNs have slow convergence -> Try different learning rates -> Nope default Adam (0.001) best for vanilla GCNs (2021_08_13___10_25_51) [x]
 
 
-
+8. Vanilla GCNs have trouble predicting class 1 and 2 (>10 veh/h) -> Try class rebalancing them -> Biases them, but doesn't improve overall performace (2021_08_13___16_28_03 - 2021_08_13___16_37_00) [x]
 
 
 
@@ -45,7 +45,7 @@ Problems -> what happens
 
 
 
-8. Vanilla GCNs have trouble predicting class 1 and 2 (>10 veh/h) -> Try class rebalancing them
+
 
 
 

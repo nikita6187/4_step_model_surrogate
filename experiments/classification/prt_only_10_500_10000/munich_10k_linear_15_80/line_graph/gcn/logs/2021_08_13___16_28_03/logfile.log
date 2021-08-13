@@ -1,0 +1,68 @@
+Cache Manager: loading from cache
+Current iteration: 1 / 1
+Epoch: 0 running_loss: 0.8160850191116333
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.82      0.90      0.86    122023
+           1       0.36      0.08      0.13     41210
+           2       0.45      0.72      0.55     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.54      0.57      0.51    197298
+weighted avg       0.66      0.70      0.66    197298
+
+Current f1 score: 0.5149218665787486
+Epoch: 1 running_loss: 0.7730853414535522
+Epoch: 2 running_loss: 0.7671910399198532
+Epoch: 3 running_loss: 0.7602749186754226
+Epoch: 4 running_loss: 0.7564502602815628
+Epoch: 5 running_loss: 0.7549819910526275
+Epoch: 6 running_loss: 0.7544927513599395
+Epoch: 7 running_loss: 0.7536120462417603
+Epoch: 8 running_loss: 0.7531978237628937
+Epoch: 9 running_loss: 0.7529457324743271
+Epoch: 10 running_loss: 0.7525129610300064
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.83      0.89      0.86    122023
+           1       0.34      0.07      0.11     41210
+           2       0.45      0.76      0.57     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.54      0.57      0.51    197298
+weighted avg       0.66      0.70      0.65    197298
+
+Current f1 score: 0.5128823259504718
+Epoch: 11 running_loss: 0.7530371391773224
+Epoch: 12 running_loss: 0.7526153844594955
+Epoch: 13 running_loss: 0.7514116936922073
+Epoch: 14 running_loss: 0.751532781124115
+Epoch: 15 running_loss: 0.7516323035955429
+Epoch: 16 running_loss: 0.7511551839113235
+Epoch: 17 running_loss: 0.7512781548500062
+Epoch: 18 running_loss: 0.7510010766983032
+Epoch: 19 running_loss: 0.7506552851200103
+Epoch: 20 running_loss: 0.7510423707962036
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.83      0.89      0.86    122023
+           1       0.33      0.06      0.10     41210
+           2       0.45      0.77      0.57     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.54      0.57      0.51    197298
+weighted avg       0.66      0.70      0.65    197298
+
+Current f1 score: 0.5105397285149255
+Epoch: 21 running_loss: 0.7502859079837799
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn/2021_08_13_class_prt_basic_munich_gcn_res_graphnorm_rebalance.py", line 220, in <module>
+    loss.backward()
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/_tensor.py", line 255, in backward
+    torch.autograd.backward(self, gradient, retain_graph, create_graph, inputs=inputs)
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/autograd/__init__.py", line 147, in backward
+    Variable._execution_engine.run_backward(
+KeyboardInterrupt
