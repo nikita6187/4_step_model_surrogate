@@ -191,15 +191,12 @@ def training_run(targets_tr, targets_val):
 print("==================== PrT =============================")
 prt_rf_f1, prt_majority_f1, prt_mlp_f1 = training_run(training_target_np_full[:, 0], validation_target_np_full[:, 0])
 
-print("==================== PuT =============================")
-put_rf_f1, put_majority_f1, put_mlp_f1 = training_run(training_target_np_full[:, 1], validation_target_np_full[:, 1])
 
+print("Final RF F1: " + str(prt_rf_f1))
 
-print("Final RF F1: " + str((prt_rf_f1 + put_rf_f1)/2.0))
+print("Final Majority F1: " + str(prt_majority_f1))
 
-print("Final Majority F1: " + str((prt_majority_f1 + put_majority_f1)/2.0))
-
-print("Final MLP F1: " + str((prt_mlp_f1 + put_mlp_f1)/2.0))
+print("Final MLP F1: " + str(prt_mlp_f1))
 
 
 
