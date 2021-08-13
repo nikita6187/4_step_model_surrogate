@@ -4,12 +4,38 @@
 Problems -> what happens
 
 
-
+============================ Closed Problems/Flow ===========================================
 
 
 
 1. Baselines have too high scores with weighted F1 (2021_08_12___10_27_42) -> switched to macro average, which gives more priority to the classes with less samples
-					  	        -> Added extra "300" class to PuT basic challenge
+					  	        -> Added extra "300" class to PuT basic challenge [x]
+
+
+
+3. Deep vanilla GCNs have poor convergence -> Add residual connections -> Perform better (2021_08_13___12_25_23) [x] 
+
+
+
+4. For vanilla GCNs, graph norm performs consistently better than dropout (2021_08_12___12_46_58)  -> Stop preliminary experiments and go for graph norm only [x]
+
+
+5. For vanilla GCNs, large hidden channels seem to improve performace (2021_08_12___12_46_58)   -> Reconfigure grid search to focus on wider layers  ->  Results show that not 2048 not better than 256 (2021_08_12___16_59_12) [x]
+
+
+
+6. GCNs seem to have problems getting good scores vs baseline -> try out baseline of joint optimization using FF -> Also having poor performance (2021_08_13___07_19_30) -> Try optimizing problems individually -> Better results (e.g. 2021_08_13___12_25_23) [x]
+
+
+
+7. Vanilla GCNs have slow convergence -> Try different learning rates -> Nope default Adam (0.001) best for vanilla GCNs (2021_08_13___10_25_51) [x]
+
+
+
+
+
+
+============================ Open Problems/Flow ===========================================
 
 
 
@@ -18,32 +44,14 @@ Problems -> what happens
 
 
 
-3. Deep vanilla GCNs have poor convergence -> Add residual connections 
 
-
-
-4. For vanilla GCNs, graph norm performs consistently better than dropout (2021_08_12___12_46_58)  -> Stop preliminary experiments and go for graph norm only
-
-
-5. For vanilla GCNs, large hidden channels seem to improve performace (2021_08_12___12_46_58)   -> Reconfigure grid search to focus on wider layers  ->  Results show that not 2048 not better than 256 (2021_08_12___16_59_12)
-
-
-
-6. GCNs seem to have problems getting good scores vs baseline -> try out baseline of joint optimization using FF -> Also having poor performance (2021_08_13___07_19_30) -> Try optimizing problems individually 
-
-
-
-7. Vanilla GCNs have slow convergence -> Try different learning rates -> Nope default Adam (0.001) best for vanilla GCNs
+8. Vanilla GCNs have trouble predicting class 1 and 2 (>10 veh/h) -> Try class rebalancing them
 
 
 
 
-
-
-
-
-
-
+9. GCNs achieve low cost but still not high F1 score -> look at graph data, maybe the line graph is messing it up
+						       -> Check if overfitting on dataset
 
 
 

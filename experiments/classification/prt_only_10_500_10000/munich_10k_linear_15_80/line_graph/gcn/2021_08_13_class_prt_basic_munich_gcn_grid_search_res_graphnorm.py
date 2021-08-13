@@ -120,7 +120,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 32
+batch_size = 64
 
 
 # Next data loading
@@ -169,7 +169,7 @@ class GCN(torch.nn.Module):
 
         x = x_1 = self.lin1(x_0)
 
-        for idx in range(0, len(self.convs), 1):
+        for idx in range(0, len(self.convs), 2):
             norm = self.convs[idx]
             conv = self.convs[idx + 1]
 
