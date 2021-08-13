@@ -146,40 +146,20 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 class GCN(torch.nn.Module):
 
-    def __init__(self, hidden_channels, num_layers, norm_to_use):
+    def __init__(self, hidden_channels, num_layers):
         super(GCN, self).__init__()
-
-        self.norm_to_use = norm_to_use.lower()
 
         self.lin1 = torch.nn.Linear(num_input_features, hidden_channels)
 
         self.convs = torch.nn.ModuleList()
         for layer in range(num_layers):
-
-            if norm_to_use.lower() == "graph_norm":
-
-                self.convs.append(
-                    GCNConv(in_channels=hidden_channels, out_channels=hidden_channels, add_self_loops=True,
-                            normalize=True,
-                            bias=True))
-
-            elif norm_to_use.lower() == "dropout":
-
-                self.convs.append(
-                    GCNConv(in_channels=hidden_channels, out_channels=hidden_channels, add_self_loops=True,
-                            normalize=True,
-                            bias=True))
-
-            else:
-                raise Exception("GCN: unknown norm specified")
+            self.convs.append(
+                GCNConv(in_channels=hidden_channels, out_channels=hidden_channels, add_self_loops=True,
+                        normalize=True,
+                        bias=True))
 
         self.lin_prt_1 = torch.nn.Linear(hidden_channels, hidden_channels)
         self.lin_prt_2 = torch.nn.Linear(hidden_channels, num_output_features_prt)
-
-        self.lin_put_1 = torch.nn.Linear(hidden_channels, hidden_channels)
-        self.lin_put_2 = torch.nn.Linear(hidden_channels, num_output_features_put)
-
-        self.dropout = 0.5
 
     def forward(self, data):
 
@@ -187,17 +167,7 @@ class GCN(torch.nn.Module):
 
         x = x_1 = self.lin1(x_0)
 
-        step_size = 2 if self.norm_to_use == "graph_norm" else 1
-
-        for idx in range(0, len(self.convs), step_size):
-
-            """
-            if self.norm_to_use == "graph_norm":
-                norm = self.convs[idx + 1]
-                x = norm(x)
-            elif self.norm_to_use == "dropout":
-                x = F.dropout(x, self.dropout, training=self.training)
-            """
+        for idx in range(0, len(self.convs), 1):
 
             conv = self.convs[idx]
 
@@ -208,22 +178,16 @@ class GCN(torch.nn.Module):
         prt_x = prt_x.relu()
         prt_x = self.lin_prt_2(prt_x)
 
-        put_x = self.lin_put_1(x)
-        put_x = put_x.relu()
-        put_x = self.lin_put_2(put_x)
-
-        return F.log_softmax(prt_x, dim=1), F.log_softmax(put_x, dim=1)
+        return F.log_softmax(prt_x, dim=1)
 
 
 for idx in range(grid_search_runner.num_permutations):
 
     index, parameters = grid_search_runner.get_next_permutation()
 
-    gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
-              norm_to_use="graph_norm").to(device)
+    gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"]).to(device)
 
     criterion1 = torch.nn.NLLLoss()
-    criterion2 = torch.nn.NLLLoss()
     optimizer = torch.optim.Adam(gcn.parameters())
 
     # Training
@@ -241,10 +205,9 @@ for idx in range(grid_search_runner.num_permutations):
             optimizer.zero_grad()
 
             # forward + backward + optimize
-            outputs_prt, outputs_put = gcn(data.to(device))
+            outputs_prt = gcn(data.to(device))
             loss_prt = criterion1(outputs_prt, torch.reshape(data.y[:, 0], shape=(-1,)))
-            loss_put = criterion2(outputs_prt, torch.reshape(data.y[:, 1], shape=(-1,)))
-            loss = loss_prt + loss_put
+            loss = loss_prt
             loss.backward()
             optimizer.step()
 
@@ -256,8 +219,8 @@ for idx in range(grid_search_runner.num_permutations):
 
         # Every 10 iterations get validation score
         if epoch % 10 == 0:
-            rec_f1 = grid_search_runner.do_prt_put_f1_validation_score(validation_loader, model=gcn, device=device,
-                                                                       verbose=False)
+            rec_f1 = grid_search_runner.do_prt_f1_validation_score(validation_loader, model=gcn, device=device,
+                                                                   verbose=False)
             print("Current f1 score: " + str(rec_f1))
 
         # Early stopping
@@ -272,8 +235,7 @@ for idx in range(grid_search_runner.num_permutations):
     print('Finished Training in minutes: ' + str((time.time() - training_init_time)/60.0))
 
     # Validation
-    rec_f1 = grid_search_runner.do_prt_put_f1_validation_score(validation_loader, model=gcn, device=device,
-                                                               verbose=True)
+    rec_f1 = grid_search_runner.do_prt_f1_validation_score(validation_loader, model=gcn, device=device, verbose=True)
 
     print("Validation final F1: " + str(rec_f1))
 

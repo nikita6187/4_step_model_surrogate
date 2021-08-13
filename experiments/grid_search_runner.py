@@ -134,3 +134,38 @@ class GridSearchRunner:
 
         return rec_f1
 
+    def do_prt_f1_validation_score(self, validation_loader, model, device, verbose=True):
+        """
+        Evaluates a model on the given validation set, looking online at the PrT results (index 0)
+
+        :param validation_loader: loader instance with validation data, contains both PrT (index 0), and PuT (index 1).
+        :param model: Assumes that PrT is output
+        :param device: Pytorch device instance
+        :param verbose: True for more information
+        :return: Returns final macro F1 score.
+        """
+
+        predicted_outputs_prt = []
+        true_outputs_prt = []
+
+        # First PrT
+        for data in validation_loader:
+            # Do prediction on validation set
+            _, pred = model(data.to(device))[0].max(dim=1)
+            pred = pred.cpu()
+            data = data.cpu()
+            predicted_outputs_prt.append(pred)
+            true_outputs_prt.append(data.y[:, 0])
+
+        # Calculate scores PrT
+        true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
+        predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
+
+        if verbose:
+            print("Validation scores PrT:")
+            print(classification_report(true_outputs_prt, predicted_outputs_prt))
+
+        # Record f1 and save model
+        rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
+
+        return rec_f1_prt

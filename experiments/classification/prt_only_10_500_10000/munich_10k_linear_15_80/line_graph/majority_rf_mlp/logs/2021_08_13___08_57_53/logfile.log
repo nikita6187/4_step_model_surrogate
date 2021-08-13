@@ -1,0 +1,95 @@
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID Edges: Creating buckets and transforming IDs for data.
+DataRawPreProcessorAddEdgeDirection: Adding edge directions
+DataRawPreProcessorLineGraph: Starting line graph conversion
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 0.0
+Standardizing inputs
+Splitting Dataset
+Size of train dataset: 6398
+Size of validation dataset: 1600
+Size of test dataset: 2000
+Finished Loading data in!
+DataHelper: splitting nodes
+DataHelper: splitting nodes
+Finished loading in dataset
+Final preparations
+Starting RF experiments
+==================== PrT =============================
+Finished RF training
+Validation scores:
+              precision    recall  f1-score   support
+
+           0       0.82      0.91      0.86    122023
+           1       0.38      0.20      0.26     41210
+           2       0.45      0.54      0.49     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.55      0.55      0.54    197298
+weighted avg       0.66      0.70      0.67    197298
+
+Finished RF experiment
+Starting MLP experiments
+Iteration 1, loss = 0.68093910
+Iteration 2, loss = 0.67372793
+Iteration 3, loss = 0.67277233
+Iteration 4, loss = 0.67211890
+Iteration 5, loss = 0.67167264
+Iteration 6, loss = 0.67142404
+Iteration 7, loss = 0.67119767
+Iteration 8, loss = 0.67097248
+Iteration 9, loss = 0.67078977
+Iteration 10, loss = 0.67060592
+Iteration 11, loss = 0.67046229
+Iteration 12, loss = 0.67036460
+Iteration 13, loss = 0.67026971
+Iteration 14, loss = 0.67007274
+Iteration 15, loss = 0.66994590
+Iteration 16, loss = 0.66993998
+Iteration 17, loss = 0.66982192
+Iteration 18, loss = 0.66970191
+Iteration 19, loss = 0.66965733
+Iteration 20, loss = 0.66961331
+Iteration 21, loss = 0.66952683
+Iteration 22, loss = 0.66938966
+Iteration 23, loss = 0.66936559
+Iteration 24, loss = 0.66932139
+Iteration 25, loss = 0.66922247
+Iteration 26, loss = 0.66917103
+Training loss did not improve more than tol=0.000100 for 3 consecutive epochs. Stopping.
+Validation scores:
+              precision    recall  f1-score   support
+
+           0       0.83      0.90      0.86    122023
+           1       0.43      0.13      0.20     41210
+           2       0.46      0.69      0.55     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.57      0.57      0.54    197298
+weighted avg       0.68      0.70      0.67    197298
+
+Finished MLP experiments
+Starting majority class experiment
+Majority Validation scores:
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           0       0.62      1.00      0.76    122023
+           1       0.00      0.00      0.00     41210
+           2       0.00      0.00      0.00     34065
+
+    accuracy                           0.62    197298
+   macro avg       0.21      0.33      0.25    197298
+weighted avg       0.38      0.62      0.47    197298
+
+Finished majority class experiment
+Final RF F1: 0.5381545487422862
+Final Majority F1: 0.2547551419000525
+Final MLP F1: 0.5368998437773176

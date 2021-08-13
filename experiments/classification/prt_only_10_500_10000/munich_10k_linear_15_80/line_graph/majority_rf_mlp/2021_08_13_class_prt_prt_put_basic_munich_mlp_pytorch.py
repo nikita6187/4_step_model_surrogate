@@ -108,13 +108,7 @@ def load_in_data(indices_check=None):
     return training_input, training_target, validation_input, validation_target, input_feature_names, \
         output_feature_name, valid_indices
 
-"""
-cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
-                             dataset_cache_folder_path="linux")
-training_input, training_target, training_target_mask, validation_input, validation_target, \
-       validation_target_mask, input_feature_names, output_feature_name, valid_indices = cache_manager(load_in_data)
-cache_manager.save_check_indices(valid_indices)
-"""
+
 cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
                              dataset_cache_folder_path="linux")
 training_input, training_target, validation_input, validation_target, input_feature_names, \
@@ -244,7 +238,7 @@ for idx in range(grid_search_runner.num_permutations):
 
     criterion1 = torch.nn.NLLLoss()
     criterion2 = torch.nn.NLLLoss()
-    optimizer = torch.optim.Adam(gcn.parameters(), lr=0.01)   # TODO: try higher LR 0.01
+    optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
 
     # Training
     running_loss = 0.0
@@ -273,6 +267,7 @@ for idx in range(grid_search_runner.num_permutations):
             # print statistics
             running_loss += loss.item()
 
+        running_loss = running_loss / len(training_loader)
         running_losses.append(float(running_loss))
         print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
 
@@ -284,8 +279,7 @@ for idx in range(grid_search_runner.num_permutations):
     print('Finished Training in minutes: ' + str((time.time() - training_init_time)/60.0))
 
     # Validation
-    rec_f1 = do_prt_f1_validation_score(validation_loader, model=gcn, device=device,
-                                                               verbose=True)
+    rec_f1 = do_prt_f1_validation_score(validation_loader, model=gcn, device=device, verbose=True)
 
     print("Validation final F1: " + str(rec_f1))
 
