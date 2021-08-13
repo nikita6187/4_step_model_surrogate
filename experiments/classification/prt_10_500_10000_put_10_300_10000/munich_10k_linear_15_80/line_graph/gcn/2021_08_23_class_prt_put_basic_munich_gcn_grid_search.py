@@ -40,8 +40,8 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    "num_layers": [5, 10],
-    "hidden_channels": [2048, 1024, 512],
+    "num_layers": [2, 5, 10],
+    "hidden_channels": [64, 256, 512],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -204,12 +204,14 @@ class GCN(torch.nn.Module):
             x = conv(x, edge_index, edge_weight)
             x = x.relu()
 
-        # TODO: test
+        # TODO: redo run here, as we forgot relu before
 
         prt_x = self.lin_prt_1(x)
+        prt_x = prt_x.relu()
         prt_x = self.lin_prt_2(prt_x)
 
         put_x = self.lin_put_1(x)
+        put_x = put_x.relu()
         put_x = self.lin_put_2(put_x)
 
         return F.log_softmax(prt_x, dim=1), F.log_softmax(put_x, dim=1)
