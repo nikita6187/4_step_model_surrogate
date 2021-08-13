@@ -72,7 +72,7 @@ def load_in_data(indices_check=None):
 
     # Load in Data
     dataset = DataLoader(
-        path_to_pickle_dataset=r"/home/nikita/TSE/4_step_model_surrogate/experiments/data/munich_10k_linear_15_80/2021_07_28/2021_07_28_10k_munich.pickle")()
+        path_to_pickle_dataset=r"/experiments/data/munich_10k_linear_15_80/2021_07_28/2021_07_28_10k_munich.pickle")()
 
     dataset = DataRawPreProcessorGraphSizeHistogram()(dataset)
     dataset = DataRawPreProcessorRemoveAttributes(node_attributes_to_remove=["num_links", "pax_board", "pax_alight",
