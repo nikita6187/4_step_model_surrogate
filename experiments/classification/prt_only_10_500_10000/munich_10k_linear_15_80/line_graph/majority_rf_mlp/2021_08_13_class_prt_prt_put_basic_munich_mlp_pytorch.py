@@ -163,8 +163,6 @@ num_output_features_put = 3
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 
-# TODO: pytorch model here
-
 class Feedforward(torch.nn.Module):
 
     def __init__(self, hidden_size):
@@ -198,14 +196,10 @@ class Feedforward(torch.nn.Module):
         prt_x = prt_x.relu()
         prt_x = self.lin_prt_2(prt_x)
 
-        put_x = self.lin_put_1(x)
-        put_x = put_x.relu()
-        put_x = self.lin_put_2(put_x)
-
-        return F.log_softmax(prt_x, dim=1), F.log_softmax(put_x, dim=1)
+        return F.log_softmax(prt_x, dim=1)
 
 
-def do_prt_put_f1_validation_score(validation_loader, model, device, verbose=True):
+def do_prt_f1_validation_score(validation_loader, model, device, verbose=True):
     """
     Evaluates a model on the given validation set.
 
@@ -218,26 +212,15 @@ def do_prt_put_f1_validation_score(validation_loader, model, device, verbose=Tru
 
     predicted_outputs_prt = []
     true_outputs_prt = []
-    predicted_outputs_put = []
-    true_outputs_put = []
 
     # First PrT
     for data in validation_loader:
         # Do prediction on validation set
-        _, pred = model(data[0].to(device))[0].max(dim=1)
+        _, pred = model(data[0].to(device)).max(dim=1)
         pred = pred.cpu()
         data = data[1].cpu()
         predicted_outputs_prt.append(pred)
         true_outputs_prt.append(data[:, 0])
-
-    # Next PuT
-    for data in validation_loader:
-        # Do prediction on validation set
-        _, pred = model(data[0].to(device))[1].max(dim=1)
-        pred = pred.cpu()
-        data = data[1].cpu()
-        predicted_outputs_put.append(pred)
-        true_outputs_put.append(data[:, 1])
 
     # Calculate scores PrT
     true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
@@ -250,20 +233,7 @@ def do_prt_put_f1_validation_score(validation_loader, model, device, verbose=Tru
     # Record f1 and save model
     rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
 
-    # Calculate scores PuT
-    true_outputs_put = np.concatenate(true_outputs_put, axis=0)
-    predicted_outputs_put = np.concatenate(predicted_outputs_put, axis=0)
-
-    if verbose:
-        print("Validation scores PuT:")
-        print(classification_report(true_outputs_put, predicted_outputs_put))
-
-    # Record f1 and save model
-    rec_f1_put = f1_score(true_outputs_put, predicted_outputs_put, average='macro')
-
-    rec_f1 = (rec_f1_prt + rec_f1_put) / 2.0
-
-    return rec_f1
+    return rec_f1_prt
 
 
 for idx in range(grid_search_runner.num_permutations):
@@ -294,10 +264,8 @@ for idx in range(grid_search_runner.num_permutations):
             data[1] = data[1].long()
 
             # forward + backward + optimize
-            outputs_prt, outputs_put = gcn(data[0].to(device))
+            outputs_prt = gcn(data[0].to(device))
             loss_prt = criterion1(outputs_prt, torch.reshape(data[1][:, 0].to(device), shape=(-1,)))
-            loss_put = criterion2(outputs_prt, torch.reshape(data[1][:, 1].to(device), shape=(-1,)))
-            # loss = loss_prt + loss_put
             loss = loss_prt
             loss.backward()
             optimizer.step()
@@ -310,13 +278,13 @@ for idx in range(grid_search_runner.num_permutations):
 
         # Every 10 iterations get validation score
         if epoch % 10 == 0:
-            rec_f1 = do_prt_put_f1_validation_score(validation_loader, model=gcn, device=device, verbose=True)
+            rec_f1 = do_prt_f1_validation_score(validation_loader, model=gcn, device=device, verbose=True)
             print("Current f1 score: " + str(rec_f1))
 
     print('Finished Training in minutes: ' + str((time.time() - training_init_time)/60.0))
 
     # Validation
-    rec_f1 = do_prt_put_f1_validation_score(validation_loader, model=gcn, device=device,
+    rec_f1 = do_prt_f1_validation_score(validation_loader, model=gcn, device=device,
                                                                verbose=True)
 
     print("Validation final F1: " + str(rec_f1))
