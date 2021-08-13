@@ -151,7 +151,7 @@ class GridSearchRunner:
         # First PrT
         for data in validation_loader:
             # Do prediction on validation set
-            _, pred = model(data.to(device))[0].max(dim=1)
+            _, pred = model(data.to(device)).max(dim=1)
             pred = pred.cpu()
             data = data.cpu()
             predicted_outputs_prt.append(pred)

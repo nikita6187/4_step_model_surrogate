@@ -1,0 +1,221 @@
+Cache Manager: loading from cache
+Final preparations
+Current iteration: 1 / 3
+Epoch: 0 running_loss: 0.6850534337899389
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+         0.0       0.82      0.90      0.86    122023
+         1.0       0.67      0.00      0.00     41210
+         2.0       0.45      0.84      0.58     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.65      0.58      0.48    197298
+weighted avg       0.73      0.70      0.63    197298
+
+Current f1 score: 0.4817106471990688
+Epoch: 1 running_loss: 0.6744889232230264
+Epoch: 2 running_loss: 0.6731302654269256
+Epoch: 3 running_loss: 0.6723785329601619
+Epoch: 4 running_loss: 0.6719322961081309
+Epoch: 5 running_loss: 0.6717282166116356
+Epoch: 6 running_loss: 0.6714282574065579
+Epoch: 7 running_loss: 0.6711953811236169
+Epoch: 8 running_loss: 0.6710083570381332
+Epoch: 9 running_loss: 0.6708174577224825
+Epoch: 10 running_loss: 0.670634892265173
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+         0.0       0.83      0.90      0.86    122023
+         1.0       0.43      0.12      0.19     41210
+         2.0       0.46      0.70      0.55     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.57      0.57      0.53    197298
+weighted avg       0.68      0.70      0.67    197298
+
+Current f1 score: 0.5345408651665897
+Epoch: 11 running_loss: 0.6704773151231554
+Epoch: 12 running_loss: 0.6704286899739321
+Epoch: 13 running_loss: 0.6702710042258823
+Epoch: 14 running_loss: 0.670072813861489
+Epoch: 15 running_loss: 0.6700375335869774
+Epoch: 16 running_loss: 0.6699721544309337
+Epoch: 17 running_loss: 0.6702353732967473
+Epoch: 18 running_loss: 0.6700895179839459
+Epoch: 19 running_loss: 0.6697877999965859
+Epoch: 20 running_loss: 0.6696861645154453
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+         0.0       0.83      0.90      0.86    122023
+         1.0       0.43      0.16      0.23     41210
+         2.0       0.46      0.65      0.54     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.57      0.57      0.55    197298
+weighted avg       0.68      0.70      0.68    197298
+
+Current f1 score: 0.5454141038077666
+Epoch: 21 running_loss: 0.6696818799391733
+Epoch: 22 running_loss: 0.6695223632840513
+Epoch: 23 running_loss: 0.6694555651857811
+Epoch: 24 running_loss: 0.6694097643292201
+Epoch: 25 running_loss: 0.6692323616922098
+Epoch: 26 running_loss: 0.6693006696867683
+Epoch: 27 running_loss: 0.6692138089654294
+Epoch: 28 running_loss: 0.6691357053950274
+Epoch: 29 running_loss: 0.6690749359541406
+Epoch: 30 running_loss: 0.6690362810665941
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+         0.0       0.83      0.90      0.86    122023
+         1.0       0.43      0.17      0.24     41210
+         2.0       0.46      0.64      0.54     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.57      0.57      0.55    197298
+weighted avg       0.68      0.70      0.68    197298
+
+Current f1 score: 0.5469374124246048
+Epoch: 31 running_loss: 0.6689527724386318
+Epoch: 32 running_loss: 0.6689354943516708
+Epoch: 33 running_loss: 0.6688960556985155
+Epoch: 34 running_loss: 0.6688431995704103
+Epoch: 35 running_loss: 0.668804614234194
+Epoch: 36 running_loss: 0.6687907454755585
+Epoch: 37 running_loss: 0.668691990374915
+Epoch: 38 running_loss: 0.6686354039982622
+Epoch: 39 running_loss: 0.6685467692048195
+Epoch: 40 running_loss: 0.6685289581173974
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+         0.0       0.83      0.90      0.86    122023
+         1.0       0.43      0.09      0.16     41210
+         2.0       0.46      0.73      0.56     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.57      0.58      0.53    197298
+weighted avg       0.68      0.70      0.66    197298
+
+Current f1 score: 0.5260212372386073
+Epoch: 41 running_loss: 0.668438472168812
+Epoch: 42 running_loss: 0.6683743786105448
+Epoch: 43 running_loss: 0.6684007946827285
+Epoch: 44 running_loss: 0.6683128967288778
+Epoch: 45 running_loss: 0.6682920100176355
+Epoch: 46 running_loss: 0.6682368240859968
+Epoch: 47 running_loss: 0.6681397863432377
+Epoch: 48 running_loss: 0.668210428518475
+Epoch: 49 running_loss: 0.6681014861855877
+Finished Training in minutes: 14.553509136041006
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+         0.0       0.82      0.90      0.86    122023
+         1.0       0.43      0.07      0.12     41210
+         2.0       0.45      0.76      0.57     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.57      0.58      0.52    197298
+weighted avg       0.68      0.70      0.66    197298
+
+Validation final F1: 0.5177836812797344
+Logger: Compressing and saving model
+Current iteration: 2 / 3
+Epoch: 0 running_loss: 0.6818699700737579
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+         0.0       0.83      0.90      0.86    122023
+         1.0       0.44      0.04      0.07     41210
+         2.0       0.45      0.80      0.58     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.57      0.58      0.50    197298
+weighted avg       0.68      0.70      0.65    197298
+
+Current f1 score: 0.5033991071457168
+Epoch: 1 running_loss: 0.6740482384930927
+Epoch: 2 running_loss: 0.6728631979636103
+Epoch: 3 running_loss: 0.6720357592814057
+Epoch: 4 running_loss: 0.6716348442073773
+Epoch: 5 running_loss: 0.6713234798670962
+Epoch: 6 running_loss: 0.6710531586980663
+Epoch: 7 running_loss: 0.6707079256220871
+Epoch: 8 running_loss: 0.6705172155047707
+Epoch: 9 running_loss: 0.6703066985104228
+Epoch: 10 running_loss: 0.6703354734866098
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+         0.0       0.83      0.90      0.86    122023
+         1.0       0.42      0.21      0.28     41210
+         2.0       0.46      0.58      0.51     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.57      0.57      0.55    197298
+weighted avg       0.68      0.70      0.68    197298
+
+Current f1 score: 0.5536665796361229
+Epoch: 11 running_loss: 0.6700255555060882
+Epoch: 12 running_loss: 0.6699625247187119
+Epoch: 13 running_loss: 0.6700030757856236
+Epoch: 14 running_loss: 0.6698345249892791
+Epoch: 15 running_loss: 0.6697104935043521
+Epoch: 16 running_loss: 0.6695214695539858
+Epoch: 17 running_loss: 0.669379626928809
+Epoch: 18 running_loss: 0.6691951899550842
+Epoch: 19 running_loss: 0.6692494981407847
+Epoch: 20 running_loss: 0.6691415529970761
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+         0.0       0.83      0.90      0.86    122023
+         1.0       0.43      0.12      0.18     41210
+         2.0       0.46      0.71      0.55     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.57      0.57      0.53    197298
+weighted avg       0.68      0.70      0.67    197298
+
+Current f1 score: 0.5325677603977316
+Epoch: 21 running_loss: 0.6689984692474292
+Epoch: 22 running_loss: 0.6687992891651916
+Epoch: 23 running_loss: 0.6688508059773816
+Epoch: 24 running_loss: 0.6687862654672934
+Epoch: 25 running_loss: 0.668671599820645
+Epoch: 26 running_loss: 0.6687089245390004
+Epoch: 27 running_loss: 0.6684134055252587
+Epoch: 28 running_loss: 0.6684415461776165
+Epoch: 29 running_loss: 0.6683634961970579
+Epoch: 30 running_loss: 0.668302940096726
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+         0.0       0.82      0.90      0.86    122023
+         1.0       0.42      0.10      0.17     41210
+         2.0       0.45      0.72      0.56     34065
+
+    accuracy                           0.70    197298
+   macro avg       0.57      0.57      0.53    197298
+weighted avg       0.68      0.70      0.66    197298
+
+Current f1 score: 0.5280580974044331
+Epoch: 31 running_loss: 0.6682110713475503
+Epoch: 32 running_loss: 0.6681684417101545
+Epoch: 33 running_loss: 0.6679918999217921
+Epoch: 34 running_loss: 0.6681098348658487
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/majority_rf_mlp/2021_08_13_class_prt_prt_put_basic_munich_mlp_pytorch.py", line 267, in <module>
+    # print statistics
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1051, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/majority_rf_mlp/2021_08_13_class_prt_prt_put_basic_munich_mlp_pytorch.py", line 186, in forward
+    x = self.fc4(x)
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1118, in __getattr__
+    if '_parameters' in self.__dict__:
+KeyboardInterrupt

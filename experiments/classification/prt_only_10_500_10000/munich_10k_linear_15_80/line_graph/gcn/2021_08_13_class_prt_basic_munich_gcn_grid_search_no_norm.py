@@ -41,7 +41,8 @@ sys.stderr = logger
 
 grid_search_params = {
     "num_layers": [2, 5, 10],
-    "hidden_channels": [64, 256, 512],
+    "hidden_channels": [64, 256],
+    "learning_rate": [0.001, 0.01]
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -188,15 +189,16 @@ for idx in range(grid_search_runner.num_permutations):
     gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"]).to(device)
 
     criterion1 = torch.nn.NLLLoss()
-    optimizer = torch.optim.Adam(gcn.parameters())
+    optimizer = torch.optim.Adam(gcn.parameters(), lr=parameters["learning_rate"])
 
     # Training
     running_loss = 0.0
     training_init_time = time.time()
     running_losses = []
+    running_f1s = []
     num_epochs_no_improvement = 10
 
-    for epoch in range(50):  # loop over the dataset multiple times
+    for epoch in range(300):  # loop over the dataset multiple times
 
         running_loss = 0.0
         for i, data in enumerate(training_loader, 0):
@@ -214,21 +216,23 @@ for idx in range(grid_search_runner.num_permutations):
             # print statistics
             running_loss += loss.item()
 
+        running_loss = running_loss/len(training_loader)
         running_losses.append(float(running_loss))
         print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
 
         # Every 10 iterations get validation score
         if epoch % 10 == 0:
             rec_f1 = grid_search_runner.do_prt_f1_validation_score(validation_loader, model=gcn, device=device,
-                                                                   verbose=False)
+                                                                   verbose=True)
+            running_f1s.append(rec_f1)
             print("Current f1 score: " + str(rec_f1))
 
         # Early stopping
-        if len(running_losses) > num_epochs_no_improvement:
+        if len(running_losses) > 2 * num_epochs_no_improvement:
             min_loss = min(running_losses[:num_epochs_no_improvement])
 
             if min(running_losses[-num_epochs_no_improvement:]) > min_loss or \
-                    math.isclose(min(running_losses[-num_epochs_no_improvement:]), min_loss, abs_tol=0.1):
+                    math.isclose(min(running_losses[-num_epochs_no_improvement:]), min_loss, abs_tol=0.001):
                 print("Early stopping due to no improvement!")
                 break
 
@@ -242,6 +246,7 @@ for idx in range(grid_search_runner.num_permutations):
     score_dic = {
         "f1_macro": rec_f1,
         "running_losses": running_losses,
+        "running_f1": running_f1s,
     }
     grid_search_runner.save_permutation_score_and_model(index=index, score_dictionary=score_dic, model=gcn)
 
