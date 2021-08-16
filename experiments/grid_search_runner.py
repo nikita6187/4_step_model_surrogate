@@ -3,6 +3,8 @@ import itertools
 from sklearn.metrics import classification_report
 from sklearn.metrics import f1_score
 
+from data_importer.DataPostProcessorPyTorchGeo import DataPostProcessorPyTorchGeo
+
 
 class GridSearchRunner:
 
@@ -134,7 +136,8 @@ class GridSearchRunner:
 
         return rec_f1
 
-    def do_prt_f1_validation_score(self, validation_loader, model, device, verbose=True):
+    def do_prt_f1_validation_score(self, validation_loader, model, device, verbose=True, visualizations=False,
+                                   dataset_validation_extras=None, logger=None):
         """
         Evaluates a model on the given validation set, looking online at the PrT results (index 0)
 
@@ -142,20 +145,56 @@ class GridSearchRunner:
         :param model: Assumes that PrT is output
         :param device: Pytorch device instance
         :param verbose: True for more information
+        :param visualizations: Set to true to visualize after each example.
+        :param dataset_validation_extras: List of dictionaries with extra information, used for visualizations
+        :param logger: experiment_logger instance.
         :return: Returns final macro F1 score.
         """
 
         predicted_outputs_prt = []
         true_outputs_prt = []
 
+        post_processing = DataPostProcessorPyTorchGeo()
+
         # First PrT
-        for data in validation_loader:
+        for idx, data in zip(range(len(validation_loader)), validation_loader):
             # Do prediction on validation set
             _, pred = model(data.to(device)).max(dim=1)
             pred = pred.cpu()
             data = data.cpu()
             predicted_outputs_prt.append(pred)
             true_outputs_prt.append(data.y[:, 0])
+
+            # Do visualizations
+            if visualizations:
+                # Do post processing viz
+                data_extras = dataset_validation_extras[idx]
+                pred_np = pred.numpy().astype(int)
+
+                data_extras["networkx_obj"] = post_processing.apply_values_to_networkx_nodes(
+                    data_extras["networkx_obj"],
+                    data_extras["node_order"],
+                    pred_np, "predicted_output")
+                data_extras["networkx_original"] = post_processing.apply_values_to_networkx_edges(
+                    data_extras["networkx_original"],
+                    data_extras["node_order"],
+                    pred_np, "predicted_output")
+                post_processing.visualize_graph_pyvis(data_extras["networkx_obj"], logger.visualization_path(),
+                                                      node_attribute_to_be_label="is_zone",
+                                                      node_attribute_to_be_group="predicted_output",
+                                                      heading="Validation Set - Prediction on Line Graph")
+
+                post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
+                                                      node_attribute_to_be_label="is_zone",
+                                                      node_attribute_to_be_group="is_zone",
+                                                      edge_attribute_weight="predicted_output",
+                                                      heading="Validation Set - Prediction on True Graph")
+
+                post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
+                                                      node_attribute_to_be_label="is_zone",
+                                                      node_attribute_to_be_group="is_zone",
+                                                      edge_attribute_weight="link_prt_volume",
+                                                      heading="Validation Set - Targets on True Graph")
 
         # Calculate scores PrT
         true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)

@@ -17431,3 +17431,37 @@ Validation final F1: 0.32774822463205494
 Logger: Compressing and saving model
 Current iteration: 25 / 24
 list index out of range
+Cache Manager: loading from cache
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn2/2021_08_16_explore_model.py", line 151, in <module>
+    gcn = pickle.load(handle)
+AttributeError: Can't get attribute 'GCN' on <module '__main__' from '/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn2/2021_08_16_explore_model.py'>
+Cache Manager: loading from cache
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn2/2021_08_16_explore_model.py", line 151, in <module>
+KeyboardInterrupt
+Cache Manager: loading from cache
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn2/2021_08_16_explore_model.py", line 194, in <module>
+    gcn = pickle.load(handle)
+EOFError: Ran out of input
+Cache Manager: loading from cache
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/line_graph/gcn2/2021_08_16_explore_model.py", line 197, in <module>
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/grid_search_runner.py", line 193, in do_prt_f1_validation_score
+    post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
+  File "/home/nikita/TSE/4_step_model_surrogate/data_importer/DataPostProcessorPyTorchGeo.py", line 92, in visualize_graph_pyvis
+    inp = input('Press when ready for next visualization in validation. Press "q" to skip the rest. \n')
+KeyboardInterrupt

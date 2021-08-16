@@ -1,4 +1,6 @@
+import bz2
 import math
+import pickle
 import time
 from data_importer.DataFinalProcessorFlattenAndPad import DataFinalProcessorFlattenAndPad
 from data_importer.DataFinalProcessorNormalizeOutput import DataFinalProcessorNormalizeOutput
@@ -187,77 +189,14 @@ class GCN(torch.nn.Module):
         return F.log_softmax(prt_x, dim=1)
 
 
-try:
-    for idx in range(grid_search_runner.num_permutations):
-        index, parameters = grid_search_runner.get_next_permutation()
+# TODO: load in model
+with bz2.BZ2File("./logs/2021_08_13___16_57_07/model_12.pbz2", 'rb') as handle:
+    gcn = pickle.load(handle)
 
-        gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
-                  alpha=parameters["alpha"], theta=parameters["theta"]).to(device)
 
-        criterion1 = torch.nn.NLLLoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
+rec_f1 = grid_search_runner.do_prt_f1_validation_score(validation_loader, model=gcn, device=device, verbose=True,
+                                                       visualizations=True,
+                                                       dataset_validation_extras=dataset_validation_extras,
+                                                       logger=logger)
 
-        # Training
-        running_loss = 0.0
-        training_init_time = time.time()
-        running_losses = []
-        running_f1s = []
-        num_epochs_no_improvement = 10
 
-        for epoch in range(300):  # loop over the dataset multiple times
-
-            running_loss = 0.0
-            for i, data in enumerate(training_loader, 0):
-
-                # zero the parameter gradients
-                optimizer.zero_grad()
-
-                # forward + backward + optimize
-                outputs_prt = gcn(data.to(device))
-                loss_prt = criterion1(outputs_prt, torch.reshape(data.y[:, 0], shape=(-1,)))
-                loss = loss_prt
-                loss.backward()
-                optimizer.step()
-
-                # print statistics
-                running_loss += loss.item()
-
-            running_loss = running_loss/len(training_loader)
-            running_losses.append(float(running_loss))
-            print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
-
-            # Every 10 iterations get validation score
-            if epoch % 10 == 0:
-                rec_f1 = grid_search_runner.do_prt_f1_validation_score(validation_loader, model=gcn, device=device,
-                                                                       verbose=True)
-                running_f1s.append(rec_f1)
-                print("Current f1 score: " + str(rec_f1))
-
-            # Early stopping
-            if len(running_losses) > 2 * num_epochs_no_improvement:
-                min_loss = min(running_losses[:num_epochs_no_improvement])
-
-                if min(running_losses[-num_epochs_no_improvement:]) > min_loss or \
-                        math.isclose(min(running_losses[-num_epochs_no_improvement:]), min_loss, abs_tol=0.001):
-                    print("Early stopping due to no improvement!")
-                    break
-
-        print('Finished Training in minutes: ' + str((time.time() - training_init_time)/60.0))
-
-        # Validation, take max of all epochs
-        rec_f1 = max(running_f1s)
-
-        print("Validation final F1: " + str(rec_f1))
-
-        score_dic = {
-            "f1_macro": rec_f1,
-            "running_losses": running_losses,
-            "running_f1": running_f1s,
-        }
-        grid_search_runner.save_permutation_score_and_model(index=index, score_dictionary=score_dic, model=gcn)
-except Exception as e:
-    # TODO: remove this for interactive runs
-    print(e)
-    os.system('systemctl poweroff')
-
-os.system('systemctl poweroff')

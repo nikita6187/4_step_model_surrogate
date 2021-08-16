@@ -35,25 +35,29 @@ Problems -> what happens
 
 
 
+
+2. GCN2 doesn't understand concept of direction in edges -> added direction as input -> Fixed with direction, apparently (2021_08_13___16_57_07) [x]
+
+
+
 ============================ Open Problems/Flow ===========================================
 
 
 
 
-2. GCN2 doesn't understand concept of direction in edges -> added direction as input
-
-
-
-
-
-
-9. GCNs achieve low cost but still not high F1 score -> look at graph data, maybe the line graph is messing it up
-						       -> Check if overfitting on dataset
-
-
-
 
 10. GCNs do not reach baseline scores -> try converting graphs directly, instead of via line graph
+
+
+
+
+11. GCN2 + dropout + 50 layers have very high losses -> Try using different norm/residual connections
+
+
+
+
+
+
 
 
 
