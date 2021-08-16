@@ -122,7 +122,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 64
+batch_size = 32
 
 
 # Next data loading
@@ -187,72 +187,77 @@ class GCN(torch.nn.Module):
         return F.log_softmax(prt_x, dim=1)
 
 
-for idx in range(grid_search_runner.num_permutations):
+try:
+    for idx in range(grid_search_runner.num_permutations):
+        index, parameters = grid_search_runner.get_next_permutation()
 
-    index, parameters = grid_search_runner.get_next_permutation()
+        gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
+                  alpha=parameters["alpha"], theta=parameters["theta"]).to(device)
 
-    gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
-              alpha=parameters["alpha"], theta=parameters["theta"]).to(device)
+        criterion1 = torch.nn.NLLLoss()
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
 
-    criterion1 = torch.nn.NLLLoss()
-    optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
-
-    # Training
-    running_loss = 0.0
-    training_init_time = time.time()
-    running_losses = []
-    running_f1s = []
-    num_epochs_no_improvement = 10
-
-    for epoch in range(300):  # loop over the dataset multiple times
-
+        # Training
         running_loss = 0.0
-        for i, data in enumerate(training_loader, 0):
+        training_init_time = time.time()
+        running_losses = []
+        running_f1s = []
+        num_epochs_no_improvement = 10
 
-            # zero the parameter gradients
-            optimizer.zero_grad()
+        for epoch in range(300):  # loop over the dataset multiple times
 
-            # forward + backward + optimize
-            outputs_prt = gcn(data.to(device))
-            loss_prt = criterion1(outputs_prt, torch.reshape(data.y[:, 0], shape=(-1,)))
-            loss = loss_prt
-            loss.backward()
-            optimizer.step()
+            running_loss = 0.0
+            for i, data in enumerate(training_loader, 0):
 
-            # print statistics
-            running_loss += loss.item()
+                # zero the parameter gradients
+                optimizer.zero_grad()
 
-        running_loss = running_loss/len(training_loader)
-        running_losses.append(float(running_loss))
-        print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
+                # forward + backward + optimize
+                outputs_prt = gcn(data.to(device))
+                loss_prt = criterion1(outputs_prt, torch.reshape(data.y[:, 0], shape=(-1,)))
+                loss = loss_prt
+                loss.backward()
+                optimizer.step()
 
-        # Every 10 iterations get validation score
-        if epoch % 10 == 0:
-            rec_f1 = grid_search_runner.do_prt_f1_validation_score(validation_loader, model=gcn, device=device,
-                                                                   verbose=True)
-            running_f1s.append(rec_f1)
-            print("Current f1 score: " + str(rec_f1))
+                # print statistics
+                running_loss += loss.item()
 
-        # Early stopping
-        if len(running_losses) > 2 * num_epochs_no_improvement:
-            min_loss = min(running_losses[:num_epochs_no_improvement])
+            running_loss = running_loss/len(training_loader)
+            running_losses.append(float(running_loss))
+            print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
 
-            if min(running_losses[-num_epochs_no_improvement:]) > min_loss or \
-                    math.isclose(min(running_losses[-num_epochs_no_improvement:]), min_loss, abs_tol=0.001):
-                print("Early stopping due to no improvement!")
-                break
+            # Every 10 iterations get validation score
+            if epoch % 10 == 0:
+                rec_f1 = grid_search_runner.do_prt_f1_validation_score(validation_loader, model=gcn, device=device,
+                                                                       verbose=True)
+                running_f1s.append(rec_f1)
+                print("Current f1 score: " + str(rec_f1))
 
-    print('Finished Training in minutes: ' + str((time.time() - training_init_time)/60.0))
+            # Early stopping
+            if len(running_losses) > 2 * num_epochs_no_improvement:
+                min_loss = min(running_losses[:num_epochs_no_improvement])
 
-    # Validation, take max of all epochs
-    rec_f1 = max(running_f1s)
+                if min(running_losses[-num_epochs_no_improvement:]) > min_loss or \
+                        math.isclose(min(running_losses[-num_epochs_no_improvement:]), min_loss, abs_tol=0.001):
+                    print("Early stopping due to no improvement!")
+                    break
 
-    print("Validation final F1: " + str(rec_f1))
+        print('Finished Training in minutes: ' + str((time.time() - training_init_time)/60.0))
 
-    score_dic = {
-        "f1_macro": rec_f1,
-        "running_losses": running_losses,
-        "running_f1": running_f1s,
-    }
-    grid_search_runner.save_permutation_score_and_model(index=index, score_dictionary=score_dic, model=gcn)
+        # Validation, take max of all epochs
+        rec_f1 = max(running_f1s)
 
+        print("Validation final F1: " + str(rec_f1))
+
+        score_dic = {
+            "f1_macro": rec_f1,
+            "running_losses": running_losses,
+            "running_f1": running_f1s,
+        }
+        grid_search_runner.save_permutation_score_and_model(index=index, score_dictionary=score_dic, model=gcn)
+except Exception as e:
+    # TODO: remove this for interactive runs
+    print(e)
+    os.system('systemctl poweroff')
+
+os.system('systemctl poweroff')
