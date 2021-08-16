@@ -36,7 +36,7 @@ Problems -> what happens
 
 
 
-2. GCN2 doesn't understand concept of direction in edges -> added direction as input -> Fixed with direction, apparently (2021_08_13___16_57_07) [x]
+2. GCN2 doesn't understand concept of direction in edges -> added direction as input -> Fixed with direction and longer training, apparently (2021_08_13___16_57_07 - tho that one w/ou dir embedding) [x]
 
 
 
@@ -57,7 +57,7 @@ Problems -> what happens
 
 
 
-
+12. GCNs seem to still be improving loss at the end of training -> try longer runs
 
 
 

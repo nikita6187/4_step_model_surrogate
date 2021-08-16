@@ -116,6 +116,46 @@ class DataHelper:
 
         return data_out_inp, data_out_out
 
+    def convert_to_pytorch_geo_node_mask(self, data_in):
+        """
+        Converts given dataset to pytroch geo Data list.
 
+        param data_in: List of networks, each entry a tuple of
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
 
+        :return: List of pytroch data objects
+        """
+        from torch_geometric.data import Data
+        import scipy.sparse
+        import torch_geometric.utils
+        import torch
 
+        print("Data Helper: Converting to PyTorch Geo objects")
+        output_list = []
+
+        for idx in progressbar.progressbar(range(len(data_in))):
+            # convert adj matrix to sparse matrices
+            sparse_adj_matrix = scipy.sparse.coo_matrix(data_in[idx][1])
+
+            # convert sparse matrix to edge list
+            edge_index, edge_weight = torch_geometric.utils.from_scipy_sparse_matrix(sparse_adj_matrix)
+
+            # create new data object with appriate values
+            new_data_obj = Data(x=torch.from_numpy(data_in[idx][2]).to(torch.float32), edge_index=edge_index,
+                                edge_weight=edge_weight,
+                                y=torch.from_numpy(data_in[idx][3]).to(torch.long))
+
+            # TODO: create mask from extras object
+            node_originals_idx = data_in[idx][4]["node_originals_index"]
+            mask = np.ones(shape=(new_data_obj.num_nodes,))
+            mask[node_originals_idx] = 0
+            mask = torch.from_numpy(mask).to(torch.float32)
+            new_data_obj.mask = mask
+
+            # add data object to output list
+            output_list.append(new_data_obj)
+
+        # Add extras to output list as well
+        output_list_extras = [x[4] for x in data_in]
+
+        return output_list, output_list_extras

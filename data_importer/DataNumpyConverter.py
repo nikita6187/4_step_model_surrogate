@@ -1,3 +1,5 @@
+import copy
+
 import networkx as nx
 import numpy as np
 import progressbar
@@ -12,7 +14,7 @@ class DataNumpyConverter:
     def __init__(self, output_attributes):
         self.output_attributes = output_attributes
 
-    def __call__(self, dataset_in, raw_dataset_as_extra=None):
+    def __call__(self, dataset_in, raw_dataset_as_extra=None, original_node_identifier="is_node"):
         """
         Converts the Networkx objects into numpy arrays.
         NOTE: it discards all edge information, and only takes numeric node information into account. All numerical node
@@ -20,6 +22,8 @@ class DataNumpyConverter:
         :param dataset_in: List of (index, networkx) digraphs, each a single training sample.
         :param raw_dataset_as_extra: List of (index, networkx) networks, that you want to store in the extra info dic.
         For example, the graphs before they're converted to linegraphs.
+        :param original_node_identifier: They name of the attribute which is 1 if the node is original (vs prev edge).
+        If not in attrs, then assumes all nodes are original.
         :return: List of networks, each entry a tuple of
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix),
         input_features_names, output_feature_names (both in order of used in input_feature_matrix and
@@ -40,6 +44,14 @@ class DataNumpyConverter:
             # Get adjacency matrix
             curr_adj = nx.convert_matrix.to_numpy_array(network, nodelist=node_order, weight=1)
 
+            # First go through nodes and extract special cases
+            node_iteration = copy.deepcopy(list(network.nodes))
+            original_edges = {}
+            for node, node_idx in zip(node_iteration, range(len(node_iteration))):
+                if "original_edge" in network.nodes[node].keys():
+                    original_edges[node] = network.nodes[node]["original_edge"]
+                    del network.nodes[node]["original_edge"]
+
             # Get node input features
             curr_input_features = []
             curr_output_features = []
@@ -47,8 +59,9 @@ class DataNumpyConverter:
             used_input_features = set()
             used_output_features = set()
             node_order = []
+            node_original = []
 
-            for node in network.nodes:
+            for node, node_idx in zip(network.nodes, range(len(network.nodes.keys()))):
 
                 # First add to order record
                 node_order.append(node)
@@ -80,6 +93,13 @@ class DataNumpyConverter:
                 curr_input_features.append(np.expand_dims(np.asarray(curr_input_feature), axis=0))
                 curr_output_features.append(np.expand_dims(np.asarray(curr_output_feature), axis=0))
 
+                # TODO: configure if original node, used for masking
+                if "is_node" in network.nodes[node].keys():
+                    if network.nodes[node]["is_node"] > 0:
+                        node_original.append(node_idx)
+                else:
+                    node_original.append(node_idx)
+
             # convert correctly to matrix
             curr_input_features = np.concatenate(curr_input_features, axis=0)
             curr_output_features = np.concatenate(curr_output_features, axis=0)
@@ -103,7 +123,9 @@ class DataNumpyConverter:
             extras_dic = {
                 "networkx_obj": network,
                 "node_order": node_order,
-                          }
+                "node_originals_index": node_original,
+                "original_nodes_to_edges": original_edges,
+            }
             if raw_dataset_as_extra is not None:
                 assert network_idx == raw_dataset_as_extra[running_idx][0], "Data Numpy Converter: incorrect indexing"
                 extras_dic["networkx_original"] = raw_dataset_as_extra[running_idx][1]
