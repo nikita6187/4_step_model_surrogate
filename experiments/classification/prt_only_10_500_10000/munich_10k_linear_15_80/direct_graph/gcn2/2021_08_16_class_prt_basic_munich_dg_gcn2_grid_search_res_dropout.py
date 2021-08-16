@@ -1,5 +1,7 @@
 import math
 import time
+import traceback
+
 from data_importer.DataFinalProcessorFlattenAndPad import DataFinalProcessorFlattenAndPad
 from data_importer.DataFinalProcessorNormalizeOutput import DataFinalProcessorNormalizeOutput
 from data_importer.DataFinalProcessorRemoveTooLarge import DataFinalProcessorRemoveTooLargeGraphs
@@ -128,8 +130,6 @@ def load_in_data(indices_check=None):
         output_attributes=["link_prt_volume", "link_put_volume"])(dataset, raw_dataset_as_extra=dataset_pre_directgraph)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
-
-    # TODO: UPDATE WHICH DIMS TO STANDARDIZE
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset, plot_data=False)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset_training, dataset_validation, dataset_test, valid_indices = DataSplitter(
@@ -221,6 +221,9 @@ class GCN(torch.nn.Module):
         return F.log_softmax(prt_x, dim=1)
 
 
+
+# TODO: remove todos
+
 try:
     for idx in range(grid_search_runner.num_permutations):
         index, parameters = grid_search_runner.get_next_permutation()
@@ -248,7 +251,12 @@ try:
 
                 # forward + backward + optimize
                 outputs_prt = gcn(data.to(device))
-                loss_prt = criterion1(outputs_prt, torch.reshape(data.y[:, 0], shape=(-1,)))
+
+                # Apply mask
+                outputs_prt = outputs_prt[data.mask.to(torch.bool), :]
+                y = torch.reshape(data.y[:, 0], shape=(-1,))[data.mask.to(torch.bool)]
+
+                loss_prt = criterion1(outputs_prt, y)
                 loss = loss_prt
                 loss.backward()
                 optimizer.step()
@@ -262,8 +270,11 @@ try:
 
             # Every 10 iterations get validation score
             if epoch % 10 == 0:
-                rec_f1 = grid_search_runner.do_prt_f1_validation_score(validation_loader, model=gcn, device=device,
-                                                                       verbose=True)
+                rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(validation_loader, model=gcn,
+                                                                                    device=device, verbose=True,
+                                                                                    dataset_validation_extras=dataset_validation_extras,
+                                                                                    logger=logger,
+                                                                                    visualizations=False)
                 running_f1s.append(rec_f1)
                 print("Current f1 score: " + str(rec_f1))
 
@@ -289,9 +300,9 @@ try:
             "running_f1": running_f1s,
         }
         grid_search_runner.save_permutation_score_and_model(index=index, score_dictionary=score_dic, model=gcn)
-except Exception as e:
-    # TODO: remove this for interactive runs
-    print(e)
-    os.system('systemctl poweroff')
 
-os.system('systemctl poweroff')
+except Exception as e:
+    traceback.print_exc()
+    # os.system('systemctl poweroff')
+
+# os.system('systemctl poweroff')

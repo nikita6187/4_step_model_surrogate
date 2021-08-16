@@ -32,17 +32,17 @@ class DataRawPreProcessorDirectGraph:
 
             node_check_attrs = set()
 
-            # TODO: first update all node attributes
+            # first update all node attributes
             for node in graph.nodes:
                 graph.nodes[node].update(self.default_node_attributes)
                 node_check_attrs = node_check_attrs.union(set(graph.nodes[node].keys()))
 
-            # TODO: update all edge attributes
+            # update all edge attributes
             # Then through all edges
             for edge in graph.edges:
                 graph.edges[edge].update(self.default_edge_attributes)
 
-                # TODO: assert that attributes are equal
+                # assert that attributes are equal
                 assert set(graph.edges[edge].keys()) == node_check_attrs, \
                     "DataRawPreProcessorDirectGraph: Edge and node attrs don't match"
 
@@ -53,10 +53,10 @@ class DataRawPreProcessorDirectGraph:
 
             for edge in edge_keys_to_iterate:
 
-                # TODO: create for each edge a new node
+                # create for each edge a new node
                 graph.add_node(graph_node_index, **graph.edges[edge])
 
-                # TODO: for each new node generated from edges add coordinates
+                # for each new node generated from edges add coordinates
                 u, v = edge
                 new_x_coord = (graph.nodes[u]["x_coord"] + graph.nodes[v]["x_coord"]) / 2.0
                 new_y_coord = (graph.nodes[u]["y_coord"] + graph.nodes[v]["y_coord"]) / 2.0
@@ -70,22 +70,20 @@ class DataRawPreProcessorDirectGraph:
                 graph.nodes[graph_node_index]["x_coord"] = new_x_coord + offset_x
                 graph.nodes[graph_node_index]["y_coord"] = new_y_coord + offset_y
 
-                # TODO: add new links
+                # add new links
                 edges_to_add.extend([(u, graph_node_index), (graph_node_index, v)])
 
-                # TODO: add in old edge information
+                # add in old edge information
                 graph.nodes[graph_node_index]["original_edge"] = [u, v]
 
-                # TODO: manage indexing
+                # manage indexing
                 graph_node_index += 1
 
-            # TODO: remove old links
+            # remove old links
             graph.remove_edges_from(edges_to_remove)
 
-            # TODO: add in links
+            # add in links
             graph.add_edges_from(edges_to_add)
-
-            # TODO: check that everything works correctly
 
         return data_in
 

@@ -1,5 +1,7 @@
 import numpy as np
 import itertools
+
+import torch
 from sklearn.metrics import classification_report
 from sklearn.metrics import f1_score
 
@@ -139,7 +141,8 @@ class GridSearchRunner:
     def do_prt_f1_validation_score(self, validation_loader, model, device, verbose=True, visualizations=False,
                                    dataset_validation_extras=None, logger=None):
         """
-        Evaluates a model on the given validation set, looking online at the PrT results (index 0)
+        NOTE: THIS IS FOR LINEGRAPH CONVERSION!
+        Evaluates a model on the given validation set, looking online at the PrT results (index 0).
 
         :param validation_loader: loader instance with validation data, contains both PrT (index 0), and PuT (index 1).
         :param model: Assumes that PrT is output
@@ -162,8 +165,10 @@ class GridSearchRunner:
             _, pred = model(data.to(device)).max(dim=1)
             pred = pred.cpu()
             data = data.cpu()
+            y = data.y[:, 0]
+
             predicted_outputs_prt.append(pred)
-            true_outputs_prt.append(data.y[:, 0])
+            true_outputs_prt.append(y)
 
             # Do visualizations
             if visualizations:
@@ -179,6 +184,104 @@ class GridSearchRunner:
                     data_extras["networkx_original"],
                     data_extras["node_order"],
                     pred_np, "predicted_output")
+                post_processing.visualize_graph_pyvis(data_extras["networkx_obj"], logger.visualization_path(),
+                                                      node_attribute_to_be_label="is_zone",
+                                                      node_attribute_to_be_group="predicted_output",
+                                                      heading="Validation Set - Prediction on Line Graph")
+
+                post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
+                                                      node_attribute_to_be_label="is_zone",
+                                                      node_attribute_to_be_group="is_zone",
+                                                      edge_attribute_weight="predicted_output",
+                                                      heading="Validation Set - Prediction on True Graph")
+
+                post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
+                                                      node_attribute_to_be_label="is_zone",
+                                                      node_attribute_to_be_group="is_zone",
+                                                      edge_attribute_weight="link_prt_volume",
+                                                      heading="Validation Set - Targets on True Graph")
+
+        # Calculate scores PrT
+        true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
+        predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
+
+        if verbose:
+            print("Validation scores PrT:")
+            print(classification_report(true_outputs_prt, predicted_outputs_prt))
+
+        # Record f1 and save model
+        rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
+
+        return rec_f1_prt
+
+
+    def do_prt_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
+                                                visualizations=False, dataset_validation_extras=None, logger=None):
+        """
+        NOTE: THIS IS FOR DIRECT GRAPH CONVERSION!
+        Evaluates a model on the given validation set, looking online at the PrT results (index 0).
+
+        :param validation_loader: loader instance with validation data, contains both PrT (index 0), and PuT (index 1).
+        :param model: Assumes that PrT is output
+        :param device: Pytorch device instance
+        :param verbose: True for more information
+        :param visualizations: Set to true to visualize after each example.
+        :param dataset_validation_extras: List of dictionaries with extra information, used for visualizations
+        :param logger: experiment_logger instance.
+        :return: Returns final macro F1 score.
+        """
+
+        predicted_outputs_prt = []
+        true_outputs_prt = []
+
+        post_processing = DataPostProcessorPyTorchGeo()
+
+        # First PrT
+        for idx, data in zip(range(len(validation_loader)), validation_loader):
+            # Do prediction on validation set
+            _, pred = model(data.to(device)).max(dim=1)
+            pred = pred.cpu()
+            data = data.cpu()
+            y = data.y[:, 0]
+
+            data.mask = data.mask.to(torch.bool)
+            pred_masked = pred[data.mask]
+            y_masked = y[data.mask]
+
+            predicted_outputs_prt.append(pred_masked)
+            true_outputs_prt.append(y_masked)
+
+            # Do visualizations
+            if visualizations:
+                # Do post processing viz
+                data_extras = dataset_validation_extras[idx]
+                pred_np = pred.numpy().astype(int)
+
+                data_extras["networkx_obj"] = post_processing.apply_values_to_networkx_nodes(
+                    data_extras["networkx_obj"],
+                    data_extras["node_order"],
+                    pred_np,
+                    "predicted_output")
+
+                data_extras["networkx_obj"] = post_processing.apply_values_to_networkx_nodes(
+                    data_extras["networkx_obj"],
+                    data_extras["node_order"],
+                    data.mask,
+                    "mask")
+
+                # add to original
+                original_edges = []
+                for node_idx in range(pred_np.shape[0]):
+                    if node_idx in data_extras["original_nodes_to_edges"]:
+                        u, v = data_extras["original_nodes_to_edges"][node_idx]
+                        original_edges.append((u, v))
+
+                data_extras["networkx_original"] = post_processing.apply_values_to_networkx_edges(
+                    data_extras["networkx_original"],
+                    original_edges,
+                    pred_np[data.mask],
+                    "predicted_output")
+
                 post_processing.visualize_graph_pyvis(data_extras["networkx_obj"], logger.visualization_path(),
                                                       node_attribute_to_be_label="is_zone",
                                                       node_attribute_to_be_group="predicted_output",

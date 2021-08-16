@@ -49,7 +49,7 @@ class DataNumpyConverter:
             original_edges = {}
             for node, node_idx in zip(node_iteration, range(len(node_iteration))):
                 if "original_edge" in network.nodes[node].keys():
-                    original_edges[node] = network.nodes[node]["original_edge"]
+                    original_edges[node_idx] = network.nodes[node]["original_edge"]
                     del network.nodes[node]["original_edge"]
 
             # Get node input features
@@ -93,7 +93,7 @@ class DataNumpyConverter:
                 curr_input_features.append(np.expand_dims(np.asarray(curr_input_feature), axis=0))
                 curr_output_features.append(np.expand_dims(np.asarray(curr_output_feature), axis=0))
 
-                # TODO: configure if original node, used for masking
+                # configure if original node, used for masking
                 if "is_node" in network.nodes[node].keys():
                     if network.nodes[node]["is_node"] > 0:
                         node_original.append(node_idx)
