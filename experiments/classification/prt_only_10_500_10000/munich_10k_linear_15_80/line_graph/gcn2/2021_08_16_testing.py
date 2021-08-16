@@ -8,7 +8,7 @@ for key in data.keys():
     if key == "running_index":
         continue
 
-    print("Key " + str(key) + " min loss: " + str(min(data[str(key)]["scores"]["running_losses"])))
+    print("Key " + str(key) + " min loss: " + str(data[str(key)]["scores"]["f1_macro"]))
 
 
 
