@@ -40,6 +40,13 @@ Problems -> what happens
 
 
 
+11. GCN2 + dropout + 50 layers have very high losses -> Try using different norm/residual connections -> GCN2 (dropout, prev, conv, relu + prev) has unstable training for depth of 50 -> remove this residual connection -> runs more stable (2021_08_16___15_37_25) [x]
+
+
+10. GCNs do not reach baseline scores -> try converting graphs directly, instead of via line graph -> initial experiments already show improvements (2021_08_16___15_37_25) [x]
+
+
+
 
 
 ============================ Open Problems/Flow ===========================================
@@ -48,16 +55,20 @@ Problems -> what happens
 
 
 
-10. GCNs do not reach baseline scores -> try converting graphs directly, instead of via line graph
-
-
-
-
-11. GCN2 + dropout + 50 layers have very high losses -> Try using different norm/residual connections
-
-
-
 12. GCNs seem to still be improving loss at the end of training -> try longer runs
+
+
+
+13. GCN2s seem to have problems classifying correctly between classes -> try more FF layers at the end
+
+
+
+
+
+
+
+
+
 
 
 

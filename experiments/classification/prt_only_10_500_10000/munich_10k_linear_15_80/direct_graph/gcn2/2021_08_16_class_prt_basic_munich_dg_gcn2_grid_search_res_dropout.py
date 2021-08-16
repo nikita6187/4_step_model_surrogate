@@ -44,7 +44,7 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    "num_layers": [5, 10, 50],
+    "num_layers": [50, 10, 5],
     "hidden_channels": [64, 256],
     "alpha": [0.1, 0.4],
     "theta": [0.5, 1.5]
@@ -208,11 +208,11 @@ class GCN(torch.nn.Module):
 
             conv = self.convs[idx]
 
-            x = F.dropout(x, self.dropout, self.training)
+            x = F.dropout(x, p=self.dropout, training=self.training)
             prev_x = x
             x = conv(x, x_1, edge_index, edge_weight)
             x = x.relu()
-            x = x + prev_x
+            # x = x + prev_x
 
         prt_x = self.lin_prt_1(x)
         prt_x = prt_x.relu()
@@ -221,15 +221,13 @@ class GCN(torch.nn.Module):
         return F.log_softmax(prt_x, dim=1)
 
 
-
-# TODO: remove todos
-
 try:
     for idx in range(grid_search_runner.num_permutations):
         index, parameters = grid_search_runner.get_next_permutation()
 
         gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
                   alpha=parameters["alpha"], theta=parameters["theta"]).to(device)
+        gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
         optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
