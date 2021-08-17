@@ -47,11 +47,11 @@ Problems -> what happens
 
 
 
+15. GCN2 have different alpha/theta parameters -> alpha 0.1, theta 1.5 seem to be consistently best (2021_08_16___16_16_07) [x]
+
 
 
 ============================ Open Problems/Flow ===========================================
-
-
 
 
 
@@ -59,8 +59,14 @@ Problems -> what happens
 
 
 
-13. GCN2s seem to have problems classifying correctly between classes -> try more FF layers at the end
 
+
+13. GCN2s seem to have problems classifying correctly between classes -> try more FF layers at the end
+									 -> try different LR
+
+
+
+14. GCN2 Deep and wide networks seem to perform better -> do grid search for deeper, wider, longer runs
 
 
 

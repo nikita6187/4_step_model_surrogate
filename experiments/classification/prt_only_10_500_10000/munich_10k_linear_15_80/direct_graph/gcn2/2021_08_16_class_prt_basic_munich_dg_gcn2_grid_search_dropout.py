@@ -45,7 +45,7 @@ sys.stderr = logger
 
 grid_search_params = {
     "num_layers": [50, 10, 5],
-    "hidden_channels": [64, 256],
+    "hidden_channels": [256, 64],
     "alpha": [0.1, 0.4],
     "theta": [0.5, 1.5]
 }
@@ -156,7 +156,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 32
+batch_size = 64
 
 
 # Next data loading
@@ -301,6 +301,6 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')
