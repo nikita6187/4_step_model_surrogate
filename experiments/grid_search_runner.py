@@ -243,7 +243,10 @@ class GridSearchRunner:
         with torch.no_grad():
             for idx, data in zip(range(len(validation_loader)), validation_loader):
                 # Do prediction on validation set
-                _, pred = model(data.to(device)).max(dim=1)
+
+                out = model(data.to(device))
+                _, pred = out.max(dim=1)
+                confidence_intervals = torch.exp(out).cpu().numpy()   # Apply exp to get probabilities
                 pred = pred.cpu()
                 data = data.cpu()
                 y = data.y[:, 0]
@@ -285,6 +288,12 @@ class GridSearchRunner:
                         original_edges,
                         pred_np[data.mask],
                         "predicted_output")
+
+                    data_extras["networkx_original"] = post_processing.apply_values_to_networkx_edges(
+                        data_extras["networkx_original"],
+                        original_edges,
+                        confidence_intervals[data.mask, :],
+                        "predicted_output_distribution")
 
                     post_processing.visualize_graph_pyvis(data_extras["networkx_obj"], logger.visualization_path(),
                                                           node_attribute_to_be_label="is_zone",
