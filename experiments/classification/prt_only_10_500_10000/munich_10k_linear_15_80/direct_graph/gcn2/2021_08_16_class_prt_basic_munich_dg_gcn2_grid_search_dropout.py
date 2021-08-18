@@ -44,10 +44,8 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    "num_layers": [50, 10, 5],
-    "hidden_channels": [256, 64],
-    "alpha": [0.1, 0.4],
-    "theta": [0.5, 1.5]
+    "num_layers": [70, 50],
+    "hidden_channels": [512, 256],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -156,7 +154,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 64
+batch_size = 32
 
 
 # Next data loading
@@ -226,7 +224,7 @@ try:
         index, parameters = grid_search_runner.get_next_permutation()
 
         gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
-                  alpha=parameters["alpha"], theta=parameters["theta"]).to(device)
+                  alpha=0.1, theta=1.5).to(device)
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
