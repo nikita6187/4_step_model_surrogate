@@ -145,7 +145,7 @@ class DataHelper:
                                 edge_weight=edge_weight,
                                 y=torch.from_numpy(data_in[idx][3]).to(torch.long))
 
-            # TODO: create mask from extras object
+            # Create mask from extras object
             node_originals_idx = data_in[idx][4]["node_originals_index"]
             mask = np.ones(shape=(new_data_obj.num_nodes,))
             mask[node_originals_idx] = 0
@@ -154,6 +154,12 @@ class DataHelper:
 
             # add data object to output list
             output_list.append(new_data_obj)
+
+            # add zone adjacency matrix
+            zone_edge_index, zone_edge_weight = torch_geometric.utils.from_scipy_sparse_matrix(
+                data_in[idx][4]["zone_adjacency_matrix"])
+            new_data_obj.zone_edge_index = zone_edge_index.to(torch.int64)
+            new_data_obj.zone_edge_weight = zone_edge_weight.to(torch.float32)
 
         # Add extras to output list as well
         output_list_extras = [x[4] for x in data_in]

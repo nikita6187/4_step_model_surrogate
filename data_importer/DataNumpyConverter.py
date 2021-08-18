@@ -125,6 +125,7 @@ class DataNumpyConverter:
                 "node_order": node_order,
                 "node_originals_index": node_original,
                 "original_nodes_to_edges": original_edges,
+                "zone_adjacency_matrix": self._generate_zone_adj_matrix(network),
             }
             if raw_dataset_as_extra is not None:
                 assert network_idx == raw_dataset_as_extra[running_idx][0], "Data Numpy Converter: incorrect indexing"
@@ -138,7 +139,27 @@ class DataNumpyConverter:
 
         return dataset, prev_used_input_features, prev_used_output_features
 
+    def _generate_zone_adj_matrix(self, network):
+        # get nodes
+        nodes = [x for x, y in network.nodes(data=True)]
 
+        # get all nodes which are zones
+        zone_nodes = [x for x, y in network.nodes(data=True) if y["is_zone"] is True]
+
+        # create new network
+        g = nx.DiGraph()
+        g.add_nodes_from(nodes)
+
+        # add new edges
+        for nodea in zone_nodes:
+            for nodeb in zone_nodes:
+                if nodea != nodeb:
+                    g.add_edge(nodea, nodeb)
+
+        # generate scipy sparse adj matrix
+        adj = nx.adjacency_matrix(g)
+
+        return adj
 
 
 
