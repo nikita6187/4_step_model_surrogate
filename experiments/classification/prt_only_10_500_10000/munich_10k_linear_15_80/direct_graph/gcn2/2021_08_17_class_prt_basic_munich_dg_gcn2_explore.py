@@ -224,7 +224,7 @@ class GCN(torch.nn.Module):
 
 
 # load in model
-with bz2.BZ2File("./logs/2021_08_16___16_16_07/model_1.pbz2", 'rb') as handle:
+with bz2.BZ2File("./logs/2021_08_17___10_37_15/model_0.pbz2", 'rb') as handle:
     gcn = pickle.load(handle)
 
 
