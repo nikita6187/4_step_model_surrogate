@@ -44,9 +44,9 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    "num_layers": [40],
+    "num_layers": [65],
     "hidden_channels": [512],
-    "num_zone_layers": [1, 5, 10],
+    "num_zone_layers": [5, 1],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -155,7 +155,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 64
+batch_size = 32
 
 
 # Next data loading
@@ -211,7 +211,7 @@ class GCN(torch.nn.Module):
 
         x = x_1 = self.lin1(x_0)
 
-        # TODO: add zone layers
+        # add zone layers
         for idx in range(0, len(self.zone_convs), 1):
 
             zone_conv = self.zone_convs[idx]
@@ -315,6 +315,6 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')
