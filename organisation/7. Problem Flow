@@ -51,6 +51,17 @@ Problems -> what happens
 
 
 
+20. GATv2 use a lot of memory -> average heads instead of conactenating -> seems to work (2021_08_19___11_48_23) [x]
+
+
+
+21. GATv2 loss goes down then up again -> try lower LR -> Much better performance (2021_08_19___11_48_23) [x]
+
+
+
+19. GATv2 have problems with depth -> modify them using GCN2 as inpsiration -> Much better performance (2021_08_19___11_48_23) [x]
+
+
 
 
 ============================ Open Problems/Flow ===========================================
@@ -63,24 +74,26 @@ Problems -> what happens
 
 
 
-14. GCN2 Deep and wide networks seem to perform better -> do grid search for deeper, wider, longer runs
+14. GCN2 Deep and wide networks seem to perform better -> do grid search for deeper, wider, longer runs -> need more GPU power
 
 
 
 
 
-15. GCN2 doesn't understand alternative routes due to congestion -> deeper/wider + direct graph works better, but not perfect (2021_08_16___16_16_07)
+16. GCN2 doesn't understand alternative routes due to congestion -> deeper/wider + direct graph works better, but not perfect (2021_08_16___16_16_07)
 
 
 
 
-16. GCN2 have problems with long distance demand -> create initial layers where zones interact with each other -> (2021_08_18___16_26_12) doesn't help [x]
+17. GCN2 have problems with long distance demand -> create initial layers where zones interact with each other -> (2021_08_18___16_26_12) doesn't help [x]
 						   -> try adding zone layers later on, or in the middle
 
 
 
 
 
+
+22. GATv2 collapses in validation score after 100 epochs, but with low training score (which starts to go back up?) -> try lower learning rate
 
 
 

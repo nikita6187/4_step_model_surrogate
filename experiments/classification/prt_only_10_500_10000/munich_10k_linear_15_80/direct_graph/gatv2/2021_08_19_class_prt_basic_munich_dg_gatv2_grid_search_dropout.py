@@ -44,8 +44,8 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    "num_layers": [10, 5, 1],
-    "hidden_channels": [128],
+    "num_layers": [20],
+    "hidden_channels": [512],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -154,7 +154,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 32
+batch_size = 16
 
 
 # Next data loading
@@ -167,8 +167,6 @@ import torch.optim
 from sklearn.metrics import classification_report
 from sklearn.metrics import f1_score
 
-training_loader = DataLoader(dataset_training, batch_size=batch_size, shuffle=True)
-validation_loader = DataLoader(dataset_validation, batch_size=1, shuffle=False)
 
 num_input_features = dataset_training[0].num_node_features
 num_output_features_prt = torch.max(dataset_training[0].y[:, 0]) + 1
@@ -176,20 +174,26 @@ num_output_features_put = torch.max(dataset_training[0].y[:, 1]) + 1
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
+dataset_training = [x.to(device) for x in dataset_training]
+training_loader = DataLoader(dataset_training, batch_size=batch_size, shuffle=True)
+validation_loader = DataLoader(dataset_validation, batch_size=1, shuffle=False)
+
 
 class GATv2(torch.nn.Module):
 
-    def __init__(self, hidden_channels, num_layers, dropout=0.5, num_heads=8, alpha=0.1):
+    def __init__(self, hidden_channels, num_layers, dropout=0.5, num_heads=2, alpha=0.1):
         super(GATv2, self).__init__()
 
         self.lin1 = torch.nn.Linear(num_input_features, hidden_channels)
         self.convs = torch.nn.ModuleList()
 
+        # averaging the heads instead!
+
         for layer in range(num_layers):
             self.convs.extend([
-                GATv2Conv(in_channels=hidden_channels, out_channels=hidden_channels, heads=num_heads, concat=True,
+                GATv2Conv(in_channels=hidden_channels, out_channels=hidden_channels, heads=num_heads, concat=False,
                           add_self_loops=True),
-                torch.nn.Linear(hidden_channels * num_heads, hidden_channels),
+                # torch.nn.Linear(hidden_channels * num_heads, hidden_channels),
             ])
 
         self.dropout = dropout
@@ -204,18 +208,18 @@ class GATv2(torch.nn.Module):
 
         x = x_1 = self.lin1(x_0)
 
-        for idx in range(0, len(self.convs), 2):
+        for idx in range(0, len(self.convs), 1):
 
             conv = self.convs[idx]
-            lin = self.convs[idx + 1]
+            # lin = self.convs[idx + 1]
 
-            # TODO: see if we should add connection to initial layer (as in GCN2)
+            # we add connection to initial layer (as in GCN2) to allow deep networks
 
             x = F.dropout(x, p=self.dropout, training=self.training)
             # prev_x = x
-            x = conv(x, edge_index, edge_weight)
-            x = x.relu()
-            x = lin(x)
+            x = conv(x, edge_index)
+            # x = x.relu()
+            # x = lin(x)
             x = (1 - self.alpha) * x + self.alpha * x_1
             x = x.relu()
 
@@ -227,6 +231,8 @@ class GATv2(torch.nn.Module):
 
 
 try:
+
+    # Do grid search
     for idx in range(grid_search_runner.num_permutations):
         index, parameters = grid_search_runner.get_next_permutation()
 
@@ -234,7 +240,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0005)
 
         # Training
         running_loss = 0.0
@@ -252,7 +258,7 @@ try:
                 optimizer.zero_grad()
 
                 # forward + backward + optimize
-                outputs_prt = gcn(data.to(device))
+                outputs_prt = gcn(data)
 
                 # Apply mask
                 outputs_prt = outputs_prt[data.mask.to(torch.bool), :]
