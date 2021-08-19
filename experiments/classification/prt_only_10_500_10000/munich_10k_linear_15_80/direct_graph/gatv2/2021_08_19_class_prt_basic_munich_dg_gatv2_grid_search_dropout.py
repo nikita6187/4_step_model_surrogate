@@ -240,7 +240,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0005)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0002)
 
         # Training
         running_loss = 0.0
@@ -284,6 +284,11 @@ try:
                                                                                     logger=logger,
                                                                                     visualizations=False)
                 running_f1s.append(rec_f1)
+
+                # Save model if its good
+                if min(running_f1s) == rec_f1:
+                    logger.save_model_pickle(gcn, model_appendix=str(index) + "_running_backup")
+
                 print("Current f1 score: " + str(rec_f1))
 
             # Early stopping
