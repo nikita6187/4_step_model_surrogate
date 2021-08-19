@@ -246,7 +246,7 @@ class GridSearchRunner:
 
                 out = model(data.to(device))
                 _, pred = out.max(dim=1)
-                confidence_intervals = torch.exp(out).cpu().numpy()   # Apply exp to get probabilities
+                confidence_intervals = np.round(torch.exp(out).cpu().numpy())   # Apply exp to get probabilities
                 pred = pred.cpu()
                 data = data.cpu()
                 y = data.y[:, 0]
