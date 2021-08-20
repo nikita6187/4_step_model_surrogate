@@ -64,23 +64,29 @@ Problems -> what happens
 
 
 
+12. GCNs seem to still be improving loss at the end of training -> try longer runs -> after roughly 300 epochs not much improvement [x]
+
+
+
+
+
+16. GCN2 doesn't understand alternative routes due to congestion -> deeper/wider + direct graph works better, but not perfect (2021_08_16___16_16_07) [x]
+
+
+
+
+
 ============================ Open Problems/Flow ===========================================
 
 
 
-12. GCNs seem to still be improving loss at the end of training -> try longer runs
 
 
 
-
-
-14. GCN2 Deep and wide networks seem to perform better -> do grid search for deeper, wider, longer runs -> need more GPU power
-
+14. GCN2 Deep and wide networks seem to perform better -> do grid search for deeper, wider, longer runs -> need more GPU power for further experimentation
 
 
 
-
-16. GCN2 doesn't understand alternative routes due to congestion -> deeper/wider + direct graph works better, but not perfect (2021_08_16___16_16_07)
 
 
 
@@ -94,6 +100,12 @@ Problems -> what happens
 
 
 22. GATv2 collapses in validation score after 100 epochs, but with low training score (which starts to go back up?) -> try lower learning rate
+
+
+
+
+23. Diameter of graphs for DG is much higher than the GATv2 models that we can build, due to memory constraints (making hidden layers smaller results in worse performance historically) -> try combinations with GCN2
+
 
 
 

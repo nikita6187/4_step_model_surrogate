@@ -44,8 +44,7 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    "num_layers": [20],
-    "hidden_channels": [512],
+    "num_layer_num_hidden": [[20, 512], [40, 256]],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -236,7 +235,11 @@ try:
     for idx in range(grid_search_runner.num_permutations):
         index, parameters = grid_search_runner.get_next_permutation()
 
-        gcn = GATv2(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"]).to(device)
+        num_layers, num_hidden = parameters["num_layer_num_hidden"]
+
+        print("Running on " + str(num_layers) + " layers with " + str(num_hidden) + " num hidden")
+
+        gcn = GATv2(hidden_channels=num_hidden, num_layers=num_layers).to(device)
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
@@ -286,7 +289,7 @@ try:
                 running_f1s.append(rec_f1)
 
                 # Save model if its good
-                if min(running_f1s) == rec_f1:
+                if max(running_f1s) == rec_f1:
                     logger.save_model_pickle(gcn, model_appendix=str(index) + "_running_backup")
 
                 print("Current f1 score: " + str(rec_f1))
@@ -316,6 +319,6 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')
