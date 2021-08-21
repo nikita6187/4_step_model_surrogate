@@ -75,6 +75,12 @@ Problems -> what happens
 
 
 
+22. GATv2 collapses in validation score after 100 epochs, but with low training score (which starts to go back up?) -> try lower learning rate -> works (2021_08_19___15_51_28) [x]
+
+
+
+
+
 
 ============================ Open Problems/Flow ===========================================
 
@@ -83,8 +89,7 @@ Problems -> what happens
 
 
 
-14. GCN2 Deep and wide networks seem to perform better -> do grid search for deeper, wider, longer runs -> need more GPU power for further experimentation
-
+14. GCN2 & GATv2 Deep and wide networks seem to perform better -> do grid search for deeper, wider, longer runs -> need more GPU power for further experimentation
 
 
 
@@ -99,12 +104,15 @@ Problems -> what happens
 
 
 
-22. GATv2 collapses in validation score after 100 epochs, but with low training score (which starts to go back up?) -> try lower learning rate
+23. Diameter of graphs for DG is much higher than the GATv2 models that we can build, due to memory constraints (making hidden layers smaller results in worse performance) -> try combinations with GCN2
 
 
 
 
-23. Diameter of graphs for DG is much higher than the GATv2 models that we can build, due to memory constraints (making hidden layers smaller results in worse performance historically) -> try combinations with GCN2
+
+24. Models have still falling loss at the end but with little F1 improvement -> try running longer 
+
+
 
 
 
