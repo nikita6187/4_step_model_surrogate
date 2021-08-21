@@ -1,0 +1,33 @@
+Cache Manager: loading from cache
+Time for 1 prediction: 0.38963985443115234
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Skipping further visualisations.
+Time for 1 prediction: 0.34744739532470703
+Time for 1 prediction: 0.3265817165374756
+Time for 1 prediction: 0.3198363780975342
+Time for 1 prediction: 0.3217616081237793
+Time for 1 prediction: 0.31758689880371094
+Time for 1 prediction: 0.31342530250549316
+Time for 1 prediction: 0.3147759437561035
+Time for 1 prediction: 0.3126075267791748
+Time for 1 prediction: 0.3181285858154297
+Time for 1 prediction: 0.3195483684539795
+Time for 1 prediction: 0.31434178352355957
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/direct_graph/gatv2_gcn2_combined/2021_08_21_class_prt_basic_munich_dg_gatv2_gcn2_combined_explore.py", line 259, in <module>
+    rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(validation_loader, model=gcn, device=device,
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/grid_search_runner.py", line 250, in do_prt_f1_validation_score_direct_graph
+    out = model(data.to(device))
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1051, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_10_500_10000/munich_10k_linear_15_80/direct_graph/gatv2_gcn2_combined/2021_08_21_class_prt_basic_munich_dg_gatv2_gcn2_combined_explore.py", line 244, in forward
+    x = conv(x, x_1, edge_index, edge_weight)
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1051, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch_geometric/nn/conv/gcn2_conv.py", line 112, in forward
+    edge_index, edge_weight = gcn_norm(  # yapf: disable
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch_geometric/nn/conv/gcn_conv.py", line 56, in gcn_norm
+    edge_index, tmp_edge_weight = add_remaining_self_loops(
+  File "/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/torch_geometric/utils/loop.py", line 128, in add_remaining_self_loops
+    inv_mask = ~mask
+KeyboardInterrupt

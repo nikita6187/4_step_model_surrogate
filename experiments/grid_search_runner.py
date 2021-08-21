@@ -1,3 +1,5 @@
+import time
+
 import numpy as np
 import itertools
 
@@ -243,8 +245,8 @@ class GridSearchRunner:
         with torch.no_grad():
             for idx, data in zip(range(len(validation_loader)), validation_loader):
                 # Do prediction on validation set
-
                 out = model(data.to(device))
+
                 _, pred = out.max(dim=1)
                 confidence_intervals = np.round(torch.exp(out).cpu().numpy() * 100)   # Apply exp to get probabilities
                 pred = pred.cpu()
