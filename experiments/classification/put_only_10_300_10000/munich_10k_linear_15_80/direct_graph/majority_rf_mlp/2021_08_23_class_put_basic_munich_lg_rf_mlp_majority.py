@@ -126,8 +126,8 @@ def load_in_data(indices_check=None):
 
     # Final data processing
     data_helper = DataHelper()
-    training_input, training_target = data_helper.split_nodes(dataset_training)
-    validation_input, validation_target = data_helper.split_nodes(dataset_validation)
+    training_input, training_target = data_helper.split_nodes_orginal_edges(dataset_training)
+    validation_input, validation_target = data_helper.split_nodes_orginal_edges(dataset_validation)
 
     print("Finished loading in dataset")
 

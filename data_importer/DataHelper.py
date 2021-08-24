@@ -116,6 +116,33 @@ class DataHelper:
 
         return data_out_inp, data_out_out
 
+    def split_nodes_orginal_edges(self, data_in):
+        """
+        Splits the input into a long list of node feature and target value. I.e. each node without graph info.
+        Only takes the nodes which were originally edges
+
+        :param data_in: List of networks, each entry a tuple of
+        (index, adjacency_matrix_flattened, input_feature_matrix_flattened, (output_feature_flat, output_feature_mask), extras_dic)
+        :return: [input_list], [output_list]
+        """
+
+        print("DataHelper: splitting nodes")
+        data_out_inp = []
+        data_out_out = []
+
+        # need to take only the nodes to classify
+
+        for index, adj, inp, out, extras_dic in progressbar.progressbar(data_in):
+
+            nodes_to_extract = list(extras_dic["original_nodes_to_edges"].keys())
+
+            for idx in range(inp.shape[0]):
+                if idx in nodes_to_extract:
+                    data_out_inp.append(inp[idx, :])
+                    data_out_out.append(out[idx, :])
+
+        return data_out_inp, data_out_out
+
     def convert_to_pytorch_geo_node_mask(self, data_in):
         """
         Converts given dataset to pytroch geo Data list.

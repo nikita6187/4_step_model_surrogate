@@ -67,6 +67,12 @@ class DataSplitter:
                                                             shuffle=True)
         else:
             train_indices, valid_indices, test_indices = indices_check
+            assert set(train_indices).intersection(set(valid_indices)) == set(), \
+                "Data Splitter: Train and validation indices set overlap!"
+            assert set(valid_indices).intersection(set(test_indices)) == set(), \
+                "Data Splitter: Test and validation indices set overlap!"
+            assert set(train_indices).intersection(set(test_indices)) == set(), \
+                "Data Splitter: Train and test set indices overlap!"
 
         # Select correct samples based on indices
         dataset_train = []

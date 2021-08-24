@@ -126,8 +126,8 @@ def load_in_data(indices_check=None):
 
     # Final data processing
     data_helper = DataHelper()
-    training_input, training_target = data_helper.split_nodes(dataset_training)
-    validation_input, validation_target = data_helper.split_nodes(dataset_validation)
+    training_input, training_target = data_helper.split_nodes_orginal_edges(dataset_training)
+    validation_input, validation_target = data_helper.split_nodes_orginal_edges(dataset_validation)
 
     print("Finished loading in dataset")
 
@@ -204,7 +204,7 @@ def training_run(targets_tr, targets_val):
 
     print("Starting majority class experiment")
 
-    most_common_class = np.argmax(np.bincount(targets_tr.flatten()))
+    most_common_class = np.argmax(np.bincount(targets_tr.flatten().astype(int)))
     majority_training_pred = np.ones(targets_tr.shape) * most_common_class
     majority_val_pred = np.ones(targets_val.shape) * most_common_class
     majority_f1 = f1_score(targets_val, majority_val_pred, average='macro')

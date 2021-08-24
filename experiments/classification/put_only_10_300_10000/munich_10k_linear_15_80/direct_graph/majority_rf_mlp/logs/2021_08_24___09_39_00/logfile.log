@@ -22,15 +22,45 @@ Finished RF training
 Validation scores:
               precision    recall  f1-score   support
 
-         0.0       0.96      0.96      0.96    225584
-         1.0       0.40      0.24      0.30     33495
-         2.0       0.47      0.65      0.54     31323
+         0.0       0.93      0.93      0.93    132480
+         1.0       0.41      0.27      0.33     33495
+         2.0       0.47      0.62      0.54     31323
 
-    accuracy                           0.84    290402
-   macro avg       0.61      0.62      0.60    290402
-weighted avg       0.84      0.84      0.84    290402
+    accuracy                           0.77    197298
+   macro avg       0.60      0.61      0.60    197298
+weighted avg       0.77      0.77      0.76    197298
 
 Finished RF experiment
+Starting MLP experiments
+Iteration 1, loss = 0.51652017
+Iteration 2, loss = 0.51195296
+Iteration 3, loss = 0.51126251
+Iteration 4, loss = 0.51082172
+Iteration 5, loss = 0.51054640
+Iteration 6, loss = 0.51037937
+Iteration 7, loss = 0.51011665
+Iteration 8, loss = 0.51003177
+Iteration 9, loss = 0.50991586
+Iteration 10, loss = 0.50980448
+Iteration 11, loss = 0.50973578
+Iteration 12, loss = 0.50957909
+Iteration 13, loss = 0.50949258
+Iteration 14, loss = 0.50939853
+Iteration 15, loss = 0.50941270
+Iteration 16, loss = 0.50932951
+Training loss did not improve more than tol=0.000100 for 3 consecutive epochs. Stopping.
+Validation scores:
+              precision    recall  f1-score   support
+
+         0.0       0.93      0.93      0.93    132480
+         1.0       0.46      0.07      0.12     33495
+         2.0       0.47      0.88      0.61     31323
+
+    accuracy                           0.78    197298
+   macro avg       0.62      0.63      0.55    197298
+weighted avg       0.77      0.78      0.74    197298
+
+Finished MLP experiments
 Starting majority class experiment
 Majority Validation scores:
 /home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
@@ -41,18 +71,15 @@ Majority Validation scores:
   _warn_prf(average, modifier, msg_start, len(result))
               precision    recall  f1-score   support
 
-         0.0       0.78      1.00      0.87    225584
+         0.0       0.67      1.00      0.80    132480
          1.0       0.00      0.00      0.00     33495
          2.0       0.00      0.00      0.00     31323
 
-    accuracy                           0.78    290402
-   macro avg       0.26      0.33      0.29    290402
-weighted avg       0.60      0.78      0.68    290402
+    accuracy                           0.67    197298
+   macro avg       0.22      0.33      0.27    197298
+weighted avg       0.45      0.67      0.54    197298
 
 Finished majority class experiment
-Traceback (most recent call last):
-  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/put_only_10_300_10000/munich_10k_linear_15_80/direct_graph/majority_rf_mlp/2021_08_23_class_put_basic_munich_lg_rf_mlp_majority.py", line 226, in <module>
-    put_rf_f1, put_majority_f1, put_mlp_f1 = training_run(training_target_np_full[:, 1], validation_target_np_full[:, 1])
-  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/put_only_10_300_10000/munich_10k_linear_15_80/direct_graph/majority_rf_mlp/2021_08_23_class_put_basic_munich_lg_rf_mlp_majority.py", line 222, in training_run
-    return rf_f1, majority_f1, mlp_f1
-NameError: name 'mlp_f1' is not defined
+Final RF F1: 0.5976045731189917
+Final Majority F1: 0.2678165311209359
+Final MLP F1: 0.5525172261983581
