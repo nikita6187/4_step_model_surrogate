@@ -188,7 +188,6 @@ def training_run(targets_tr, targets_val):
 
     print("Finished RF experiment")
 
-    """
     print("Starting MLP experiments")
     mlp_regr = MLPClassifier(verbose=True, random_state=0, n_iter_no_change=3, hidden_layer_sizes=(100, 100, 100))
     mlp_regr.fit(training_input_np, targets_tr)
@@ -202,7 +201,6 @@ def training_run(targets_tr, targets_val):
     print(classification_report(targets_val.flatten(), mlp_val_pred.flatten()))
 
     print("Finished MLP experiments")
-    """
 
     print("Starting majority class experiment")
 

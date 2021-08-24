@@ -217,9 +217,8 @@ class GridSearchRunner:
 
         return rec_f1_prt
 
-
-    def do_prt_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
-                                                visualizations=False, dataset_validation_extras=None, logger=None):
+    def _f1_validation_score_direct_graph(self, dimension, validation_loader, model, device, verbose=True,
+                                          visualizations=False, dataset_validation_extras=None, logger=None):
         """
         NOTE: THIS IS FOR DIRECT GRAPH CONVERSION!
         Evaluates a model on the given validation set, looking online at the PrT results (index 0).
@@ -251,7 +250,7 @@ class GridSearchRunner:
                 confidence_intervals = np.round(torch.exp(out).cpu().numpy() * 100)   # Apply exp to get probabilities
                 pred = pred.cpu()
                 data = data.cpu()
-                y = data.y[:, 0]
+                y = data.y[:, dimension]
 
                 data.mask = data.mask.to(torch.bool)
                 pred_masked = pred[data.mask]
@@ -332,3 +331,18 @@ class GridSearchRunner:
         model.train()
 
         return rec_f1_prt
+
+    def do_prt_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
+                                                visualizations=False, dataset_validation_extras=None, logger=None):
+        return self._f1_validation_score_direct_graph(dimension=0, validation_loader=validation_loader, model=model,
+                                                      visualizations=visualizations,
+                                                      dataset_validation_extras=dataset_validation_extras,
+                                                      logger=logger, device=device, verbose=verbose)
+
+    def do_put_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
+                                                visualizations=False, dataset_validation_extras=None, logger=None):
+        return self._f1_validation_score_direct_graph(dimension=1, validation_loader=validation_loader, model=model,
+                                                      visualizations=visualizations,
+                                                      dataset_validation_extras=dataset_validation_extras,
+                                                      logger=logger, device=device, verbose=verbose)
+

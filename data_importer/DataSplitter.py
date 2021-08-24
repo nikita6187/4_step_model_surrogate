@@ -29,7 +29,7 @@ class DataSplitter:
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         :param indices_check: Tuple of three lists [train_indices, valid_indices, test_indices]. If none, then generates
         them. Should only be done once, as cache manager then makes sure that indices stay the same.
-        :return: training_data, validation_data, test_data - each *_data is a tuple of:
+        :return: training_data, validation_data, test_data, valid_indices - each *_data is a tuple of:
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         """
 

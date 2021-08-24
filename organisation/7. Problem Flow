@@ -80,6 +80,16 @@ Problems -> what happens
 
 
 
+23. Diameter of graphs for DG is much higher than the GATv2 models that we can build, due to memory constraints (making hidden layers smaller results in worse performance) -> try combinations with GCN2 -> do not have higher F1 but seem to model better, will be explored further (2021_08_20___13_48_06) [x]
+
+
+
+
+17. GCN2 have problems with long distance demand -> create initial layers where zones interact with each other -> (2021_08_18___16_26_12) doesn't help [x]
+						   -> try adding zone layers later on, or in the middle -> with GATs is better (2021_08_20___13_48_06) [x]
+
+
+
 
 
 ============================ Open Problems/Flow ===========================================
@@ -95,28 +105,17 @@ Problems -> what happens
 
 
 
-
-17. GCN2 have problems with long distance demand -> create initial layers where zones interact with each other -> (2021_08_18___16_26_12) doesn't help [x]
-						   -> try adding zone layers later on, or in the middle
-
-
-
-
-
-
-23. Diameter of graphs for DG is much higher than the GATv2 models that we can build, due to memory constraints (making hidden layers smaller results in worse performance) -> try combinations with GCN2
-
-
-
-
-
 24. Models have still falling loss at the end but with little F1 improvement -> try running longer 
 
 
 
 
-25. Combined GAT + GCN seems to be able to model best more complex effects such as congestion even though its score isn't the highest
+25. Combined GAT + GCN seems to be able to model best more complex effects such as congestion even though its score isn't the highest  -> think of alternative metrics
 
+
+
+
+26. GCN2 PuT loss falling slowly -> try higher learning rate
 
 
 
