@@ -218,7 +218,8 @@ class GridSearchRunner:
         return rec_f1_prt
 
     def _f1_validation_score_direct_graph(self, dimension, validation_loader, model, device, verbose=True,
-                                          visualizations=False, dataset_validation_extras=None, logger=None):
+                                          visualizations=False, dataset_validation_extras=None, logger=None,
+                                          vis_edge_attr_weight="link_prt_volume"):
         """
         NOTE: THIS IS FOR DIRECT GRAPH CONVERSION!
         Evaluates a model on the given validation set, looking online at the PrT results (index 0).
@@ -310,7 +311,7 @@ class GridSearchRunner:
                     post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
                                                           node_attribute_to_be_label="is_zone",
                                                           node_attribute_to_be_group="is_zone",
-                                                          edge_attribute_weight="link_prt_volume",
+                                                          edge_attribute_weight=vis_edge_attr_weight,
                                                           heading="Validation Set - Targets on True Graph")
 
         # Calculate scores PrT
@@ -337,12 +338,14 @@ class GridSearchRunner:
         return self._f1_validation_score_direct_graph(dimension=0, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
-                                                      logger=logger, device=device, verbose=verbose)
+                                                      logger=logger, device=device, verbose=verbose,
+                                                      vis_edge_attr_weight="link_prt_volume")
 
     def do_put_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
                                                 visualizations=False, dataset_validation_extras=None, logger=None):
         return self._f1_validation_score_direct_graph(dimension=1, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
-                                                      logger=logger, device=device, verbose=verbose)
+                                                      logger=logger, device=device, verbose=verbose,
+                                                      vis_edge_attr_weight="link_put_volume")
 
