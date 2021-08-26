@@ -44,8 +44,12 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    "num_layer_num_hidden": [[20, 512], [40, 256]],
+    "num_layer_gcn": [60],
+    "num_layer_gat": [10, 5],
+    "num_hidden_gcn": [512],
+    "num_hidden_gat": [128],
 }
+
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
 
@@ -53,7 +57,7 @@ grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose
 # Node attrs to use as input: x_coord, y_coord, is_zone, employed_car, employed_no_car, workplaces,
 #                             shopping, others, is_stop
 # Edge attrs to use as input: bus_line, link_type, link_length, link_prt_capacity, link_prt_v0, forward, x_dir, y_dir
-# Output: edge att 'link_put_volume'
+# Output: edge att 'link_put_volume_without_walk'
 
 def load_in_data(indices_check=None):
     """
@@ -69,7 +73,7 @@ def load_in_data(indices_check=None):
         "link_prt_capacity": 10000,
         "link_prt_v0": 50.0,
         "link_prt_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
-        "link_put_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
+        "link_put_volume_without_walk": 0.0,  # TODO:   maybe make this the sum of incoming volumes
         "forward": 0.0,  # TODO: make this smarter
     }
 
@@ -78,7 +82,7 @@ def load_in_data(indices_check=None):
         "link_type": -1.0,
         "link_length": 0,
         "link_prt_capacity": 0,
-        "link_put_volume": 0.0,
+        "link_put_volume_without_walk": 0.0,
         "link_prt_volume": 0.0,
         "link_prt_v0": 0,
         "forward": -1.0,
@@ -112,11 +116,11 @@ def load_in_data(indices_check=None):
                                                                              'link_prt_t0', 'like_prt_tcur',
                                                                              'link_put_tcur_bus', 'link_put_tcur_walk',
                                                                              'headway',
-                                                                             'link_put_volume_without_walk'])(dataset)
+                                                                             'link_put_volume'])(dataset)
     dataset = DataRawPreProcessorCreateZoneNodes(default_edge_fill_in_data=default_edge_fill_in_data)(dataset)
     dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
     dataset = DataRawPreProcessorBucketIDEdges({"link_prt_volume": [10, 500, 1000000],
-                                                "link_put_volume": [10, 300, 1000000]})(dataset)
+                                                "link_put_volume_without_walk": [10, 300, 1000000]})(dataset)
     dataset_pre_directgraph = copy.deepcopy(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset = DataRawPreProcessorAddEdgeDirection()(dataset)
@@ -124,7 +128,7 @@ def load_in_data(indices_check=None):
                                              default_edge_attributes=for_edge_attributes)(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset, input_feature_names, output_feature_name = DataNumpyConverter(
-        output_attributes=["link_prt_volume", "link_put_volume"])(dataset, raw_dataset_as_extra=dataset_pre_directgraph)
+        output_attributes=["link_prt_volume", "link_put_volume_without_walk"])(dataset, raw_dataset_as_extra=dataset_pre_directgraph)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset, plot_data=False)
@@ -153,7 +157,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 16
+batch_size = 32
 
 
 # Next data loading
@@ -179,41 +183,64 @@ validation_loader = DataLoader(dataset_validation, batch_size=1, shuffle=False)
 
 class GATv2(torch.nn.Module):
 
-    def __init__(self, hidden_channels, num_layers, dropout=0.5, num_heads=2, alpha=0.1):
+    def __init__(self, hidden_channels_gat, hidden_channels_gcn, num_layers_gat, num_layers_gcn, dropout=0.5,
+                 num_heads=2, alpha=0.1, theta=1.5):
         super(GATv2, self).__init__()
 
-        self.lin1 = torch.nn.Linear(num_input_features, hidden_channels)
-        self.convs = torch.nn.ModuleList()
+        self.lin0 = torch.nn.Linear(num_input_features, hidden_channels_gcn)
+        self.lin1 = torch.nn.Linear(num_input_features, hidden_channels_gat)
+        self.gats = torch.nn.ModuleList()
 
         # averaging the heads instead!
 
-        for layer in range(num_layers):
-            self.convs.extend([
-                GATv2Conv(in_channels=hidden_channels, out_channels=hidden_channels, heads=num_heads, concat=False,
-                          add_self_loops=True),
+        for layer in range(num_layers_gat):
+            self.gats.extend([
+                GATv2Conv(in_channels=hidden_channels_gat, out_channels=hidden_channels_gat, heads=num_heads,
+                          concat=False, add_self_loops=True),
             ])
+
+        self.lin_conv = torch.nn.Linear(hidden_channels_gat, hidden_channels_gcn)
+
+        self.convs = torch.nn.ModuleList()
+        for layer in range(num_layers_gcn):
+            self.convs.append(
+                GCN2Conv(hidden_channels_gcn, alpha=alpha, theta=theta, layer=layer + 1,
+                         shared_weights=True, normalize=True)
+            )
 
         self.dropout = dropout
         self.alpha = alpha
 
-        self.lin_put_1 = torch.nn.Linear(hidden_channels, hidden_channels)
-        self.lin_put_2 = torch.nn.Linear(hidden_channels, num_output_features_put)
+        self.lin_put_1 = torch.nn.Linear(hidden_channels_gcn, hidden_channels_gcn)
+        self.lin_put_2 = torch.nn.Linear(hidden_channels_gcn, num_output_features_put)
 
     def forward(self, data):
 
         x_0, edge_index, edge_weight = data.x, data.edge_index, data.edge_attr
+        zone_edge_index, zone_edge_weight = data.zone_edge_index, data.zone_edge_weight
 
-        x = x_1 = self.lin1(x_0)
+        x_1 = self.lin0(x_0)   # Used later by GCN2
+        x = x_1_gat = self.lin1(x_0)
 
+        # First apply GATs on the zone layers
+        for idx in range(0, len(self.gats), 1):
+            conv = self.gats[idx]
+
+            # we add connection to initial layer (as in GCN2) to allow deep networks
+            x = F.dropout(x, p=self.dropout, training=self.training)
+            x = conv(x, zone_edge_index)
+            x = (1 - self.alpha) * x + self.alpha * x_1_gat
+            x = x.relu()
+
+        # Convert sizes
+        x = self.lin_conv(x)
+
+        # Then apply GCNs to full graph
         for idx in range(0, len(self.convs), 1):
 
             conv = self.convs[idx]
-
-            # we add connection to initial layer (as in GCN2) to allow deep networks
-
             x = F.dropout(x, p=self.dropout, training=self.training)
-            x = conv(x, edge_index)
-            x = (1 - self.alpha) * x + self.alpha * x_1
+            x = conv(x, x_1, edge_index, edge_weight)
             x = x.relu()
 
         put_x = self.lin_put_1(x)
@@ -229,15 +256,19 @@ try:
     for idx in range(grid_search_runner.num_permutations):
         index, parameters = grid_search_runner.get_next_permutation()
 
-        num_layers, num_hidden = parameters["num_layer_num_hidden"]
+        num_layers_gcn, num_layer_gat, num_hidden_gat, num_hidden_gcn = parameters["num_layer_gcn"], parameters[
+            "num_layer_gat"], parameters["num_hidden_gat"], parameters["num_hidden_gcn"]
 
-        print("Running on GATv2 with " + str(num_layers) + " layers with " + str(num_hidden) + " num hidden")
+        print("Running on " + str(num_layer_gat) + " zone layers followed with " + str(
+            num_layers_gcn) + " GCN layer, all with GAT " + str(num_hidden_gat) +
+              " num hidden and GCN hidden: " + str(num_hidden_gcn))
 
-        gcn = GATv2(hidden_channels=num_hidden, num_layers=num_layers).to(device)
+        gcn = GATv2(hidden_channels_gat=num_hidden_gat, hidden_channels_gcn=num_hidden_gcn,
+                    num_layers_gcn=num_layers_gcn, num_layers_gat=num_layer_gat).to(device)
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0002)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
 
         # Training
         running_loss = 0.0
@@ -313,6 +344,6 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    os.system('systemctl poweroff')
+    # os.system('systemctl poweroff')
 
-os.system('systemctl poweroff')
+# os.system('systemctl poweroff')

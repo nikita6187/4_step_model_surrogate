@@ -54,7 +54,7 @@ grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose
 # Node attrs to use as input: x_coord, y_coord, is_zone, employed_car, employed_no_car, workplaces,
 #                             shopping, others, is_stop
 # Edge attrs to use as input: bus_line, link_type, link_length, link_prt_capacity, link_prt_v0, forward, x_dir, y_dir
-# Output: edge att 'link_put_volume'
+# Output: edge att 'link_put_volume_without_walk'
 
 def load_in_data(indices_check=None):
     """

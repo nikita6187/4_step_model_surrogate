@@ -44,7 +44,7 @@ sys.stderr = logger
 # Node attrs to use as input: x_coord, y_coord, is_zone, employed_car, employed_no_car, workplaces,
 #                             shopping, others, is_stop
 # Edge attrs to use as input: bus_line, link_type, link_length, link_prt_capacity, link_prt_v0, forward, x_dir, y_dir
-# Output: edge atts 'link_prt_volume', 'link_put_volume'
+# Output: edge atts 'link_prt_volume', 'link_put_volume_without_walk'
 
 def load_in_data(indices_check=None):
     """
@@ -60,7 +60,7 @@ def load_in_data(indices_check=None):
         "link_prt_capacity": 10000,
         "link_prt_v0": 50.0,
         "link_prt_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
-        "link_put_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
+        "link_put_volume_without_walk": 0.0,  # TODO:   maybe make this the sum of incoming volumes
         "forward": 0.0,  # TODO: make this smarter
     }
 
@@ -69,7 +69,7 @@ def load_in_data(indices_check=None):
         "link_type": -1.0,
         "link_length": 0,
         "link_prt_capacity": 0,
-        "link_put_volume": 0.0,
+        "link_put_volume_without_walk": 0.0,
         "link_prt_volume": 0.0,
         "link_prt_v0": 0,
         "forward": -1.0,
@@ -103,11 +103,11 @@ def load_in_data(indices_check=None):
                                                                              'link_prt_t0', 'like_prt_tcur',
                                                                              'link_put_tcur_bus', 'link_put_tcur_walk',
                                                                              'headway',
-                                                                             'link_put_volume_without_walk'])(dataset)
+                                                                             'link_put_volume'])(dataset)
     dataset = DataRawPreProcessorCreateZoneNodes(default_edge_fill_in_data=default_edge_fill_in_data)(dataset)
     dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
     dataset = DataRawPreProcessorBucketIDEdges({"link_prt_volume": [10, 500, 1000000],
-                                                "link_put_volume": [10, 300, 1000000]})(dataset)
+                                                "link_put_volume_without_walk": [10, 300, 1000000]})(dataset)
     dataset_pre_directgraph = copy.deepcopy(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset = DataRawPreProcessorAddEdgeDirection()(dataset)
@@ -115,7 +115,7 @@ def load_in_data(indices_check=None):
                                              default_edge_attributes=for_edge_attributes)(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset, input_feature_names, output_feature_name = DataNumpyConverter(
-        output_attributes=["link_prt_volume", "link_put_volume"])(dataset, raw_dataset_as_extra=dataset_pre_directgraph)
+        output_attributes=["link_prt_volume", "link_put_volume_without_walk"])(dataset, raw_dataset_as_extra=dataset_pre_directgraph)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset, plot_data=False)
