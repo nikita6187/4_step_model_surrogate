@@ -44,7 +44,7 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    "num_layer_num_hidden": [[20, 512], [40, 256]],
+    "num_layer_num_hidden": [[20, 512]],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
