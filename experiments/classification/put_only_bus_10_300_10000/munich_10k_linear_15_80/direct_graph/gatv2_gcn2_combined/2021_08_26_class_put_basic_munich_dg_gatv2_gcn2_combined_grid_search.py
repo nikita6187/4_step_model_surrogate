@@ -45,7 +45,7 @@ sys.stderr = logger
 
 grid_search_params = {
     "num_layer_gcn": [60],
-    "num_layer_gat": [10, 5],
+    "num_layer_gat": [10],
     "num_hidden_gcn": [512],
     "num_hidden_gat": [128],
 }

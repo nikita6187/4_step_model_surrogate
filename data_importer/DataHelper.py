@@ -143,12 +143,14 @@ class DataHelper:
 
         return data_out_inp, data_out_out
 
-    def convert_to_pytorch_geo_node_mask(self, data_in):
+    def convert_to_pytorch_geo_node_mask(self, data_in, classification=True):
         """
         Converts given dataset to pytroch geo Data list.
 
-        param data_in: List of networks, each entry a tuple of
+        :param data_in: List of networks, each entry a tuple of
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
+        :param classification: Whether it is classification setting or not. For classification converts output to long,
+        else to float32
 
         :return: List of pytroch data objects
         """
@@ -168,9 +170,11 @@ class DataHelper:
             edge_index, edge_weight = torch_geometric.utils.from_scipy_sparse_matrix(sparse_adj_matrix)
 
             # create new data object with appriate values
+            y_type = torch.long if classification else torch.float32
+
             new_data_obj = Data(x=torch.from_numpy(data_in[idx][2]).to(torch.float32), edge_index=edge_index,
                                 edge_weight=edge_weight,
-                                y=torch.from_numpy(data_in[idx][3]).to(torch.long))
+                                y=torch.from_numpy(data_in[idx][3]).to(y_type))
 
             # Create mask from extras object
             node_originals_idx = data_in[idx][4]["node_originals_index"]
