@@ -179,8 +179,7 @@ training_loader = DataLoader(dataset_training, batch_size=batch_size, shuffle=Tr
 validation_loader = DataLoader(dataset_validation, batch_size=1, shuffle=False)
 
 num_input_features = dataset_training[0].num_node_features
-num_output_features_prt = torch.max(dataset_training[0].y[:, 0]) + 1
-num_output_features_put = torch.max(dataset_training[0].y[:, 1]) + 1
+num_output_features_prt = 1
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
@@ -214,16 +213,14 @@ class GCN(torch.nn.Module):
             conv = self.convs[idx]
 
             x = F.dropout(x, p=self.dropout, training=self.training)
-            prev_x = x
             x = conv(x, x_1, edge_index, edge_weight)
             x = x.relu()
-            # x = x + prev_x
 
         prt_x = self.lin_prt_1(x)
         prt_x = prt_x.relu()
         prt_x = self.lin_prt_2(prt_x)
 
-        # Don't do any transformation due to regression problem setting
+        # Don't do any non-linear transformations due to regression problem setting
 
         return prt_x
 
