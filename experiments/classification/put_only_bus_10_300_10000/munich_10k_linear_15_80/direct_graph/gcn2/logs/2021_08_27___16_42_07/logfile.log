@@ -1,0 +1,18 @@
+Cache Manager: loading from cache
+Running F1 on test set!
+Confusion Matrix:
+[[176812   5022    259]
+ [  2515  26826   5898]
+ [   353   6061  23062]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.97      0.98    182093
+           1       0.71      0.76      0.73     35239
+           2       0.79      0.78      0.79     29476
+
+    accuracy                           0.92    246808
+   macro avg       0.83      0.84      0.83    246808
+weighted avg       0.92      0.92      0.92    246808
+
+0.8322572394396297
