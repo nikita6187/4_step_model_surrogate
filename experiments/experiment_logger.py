@@ -5,6 +5,7 @@ import shutil
 import sys
 import pickle
 import json
+import numpy as np
 
 
 class ExperimentLogger:
@@ -101,4 +102,14 @@ class ExperimentLogger:
             data = json.load(f)
         return data
 
+    @staticmethod
+    def print_histogram(a, bins=10, width=140):
+        h, b = np.histogram(a, bins)
 
+        for i in range(0, bins):
+            print('{:12.5f}  | {:{width}s} {}'.format(
+                b[i],
+                '#' * int(width * h[i] / np.amax(h)),
+                h[i],
+                width=width))
+        print('{:12.5f}  |'.format(b[bins]))

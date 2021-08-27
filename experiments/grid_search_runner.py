@@ -4,7 +4,7 @@ import numpy as np
 import itertools
 
 import torch
-from sklearn.metrics import classification_report
+from sklearn.metrics import classification_report, mean_absolute_error, mean_squared_error, r2_score
 from sklearn.metrics import f1_score
 from sklearn.metrics import confusion_matrix
 
@@ -248,7 +248,7 @@ class GridSearchRunner:
                 out = model(data.to(device))
 
                 _, pred = out.max(dim=1)
-                confidence_intervals = np.round(torch.exp(out).cpu().numpy() * 100)   # Apply exp to get probabilities
+                confidence_intervals = np.round(torch.exp(out).cpu().numpy() * 100)  # Apply exp to get probabilities
                 pred = pred.cpu()
                 data = data.cpu()
                 y = data.y[:, dimension]
@@ -319,7 +319,6 @@ class GridSearchRunner:
         predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
 
         if verbose:
-
             print("Confusion Matrix:")
             print(confusion_matrix(true_outputs_prt, predicted_outputs_prt))
 
@@ -347,5 +346,145 @@ class GridSearchRunner:
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
                                                       logger=logger, device=device, verbose=verbose,
-                                                      vis_edge_attr_weight="link_put_volume")
+                                                      vis_edge_attr_weight="link_put_volume_without_walk")
+
+    def _regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
+                                                vis_output_scaling=None,
+                                                verbose=True, visualizations=False, dataset_validation_extras=None,
+                                                logger=None, vis_edge_attr_weight="link_prt_volume"):
+        """
+        NOTE: THIS IS FOR LINEGRAPH CONVERSION om a regression setting and returns MAE!
+        Evaluates a model on the given validation set, looking online at the PrT results (index 0).
+
+        :param validation_loader: loader instance with validation data, contains both PrT (index 0), and PuT (index 1).
+        :param model: Assumes that PrT is output
+        :param device: Pytorch device instance
+        :param vis_output_scaling: The scaling factor to apply to outputs.
+        :param verbose: True for more information
+        :param visualizations: Set to true to visualize after each example.
+        :param dataset_validation_extras: List of dictionaries with extra information, used for visualizations
+        :param logger: experiment_logger instance.
+        :return: Returns final MAE score.
+        """
+
+        predicted_outputs_prt = []
+        true_outputs_prt = []
+
+        post_processing = DataPostProcessorPyTorchGeo()
+
+        model.eval()
+
+        # First PrT
+        with torch.no_grad():
+            for idx, data in zip(range(len(validation_loader)), validation_loader):
+                # Do prediction on validation set
+                out = model(data.to(device))
+
+                _, pred = out.max(dim=1)
+                pred = pred.cpu()
+                data = data.cpu()
+                y = data.y[:, dimension]
+
+                data.mask = data.mask.to(torch.bool)
+                pred_masked = pred[data.mask]
+                y_masked = y[data.mask]
+
+                predicted_outputs_prt.append(pred_masked)
+                true_outputs_prt.append(y_masked)
+
+                # Do visualizations
+                if visualizations:
+
+                    # Do basic checks for setup
+                    assert vis_output_scaling is not None, "Visualization: need output scaling"
+
+                    # Do post processing viz
+                    data_extras = dataset_validation_extras[idx]
+                    pred_np = pred.numpy().astype(float)
+
+                    data_extras["networkx_obj"] = post_processing.apply_values_to_networkx_nodes(
+                        data_extras["networkx_obj"],
+                        data_extras["node_order"],
+                        pred_np,
+                        "predicted_output")
+
+                    data_extras["networkx_obj"] = post_processing.apply_values_to_networkx_nodes(
+                        data_extras["networkx_obj"],
+                        data_extras["node_order"],
+                        data.mask,
+                        "mask")
+
+                    # add to original
+                    original_edges = []
+                    for node_idx in range(pred_np.shape[0]):
+                        if node_idx in data_extras["original_nodes_to_edges"]:
+                            u, v = data_extras["original_nodes_to_edges"][node_idx]
+                            original_edges.append((u, v))
+
+                    data_extras["networkx_original"] = post_processing.apply_values_to_networkx_edges(
+                        data_extras["networkx_original"],
+                        original_edges,
+                        pred_np[data.mask],
+                        "predicted_output")
+
+                    post_processing.visualize_graph_pyvis(data_extras["networkx_obj"], logger.visualization_path(),
+                                                          node_attribute_to_be_label="is_zone",
+                                                          node_attribute_to_be_group="predicted_output",
+                                                          heading="Validation Set - Prediction on Line Graph")
+
+                    post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
+                                                          node_attribute_to_be_label="is_zone",
+                                                          node_attribute_to_be_group="is_zone",
+                                                          edge_attribute_weight="predicted_output",
+                                                          heading="Validation Set - Prediction on True Graph")
+
+                    post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
+                                                          node_attribute_to_be_label="is_zone",
+                                                          node_attribute_to_be_group="is_zone",
+                                                          edge_attribute_weight=vis_edge_attr_weight,
+                                                          heading="Validation Set - Targets on True Graph")
+
+        # Calculate scores PrT
+        true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
+        predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
+
+        # Record MAE
+        rec_mae = mean_absolute_error(true_outputs_prt, predicted_outputs_prt)
+        rec_mse = mean_squared_error(true_outputs_prt, predicted_outputs_prt, squared=True)
+        rec_rmse = mean_squared_error(true_outputs_prt, predicted_outputs_prt, squared=False)
+        rec_r2 = r2_score(true_outputs_prt, predicted_outputs_prt)
+
+        if verbose:
+            # print out MAE, MSE, RMSE, R2
+            print("MAE: " + str(rec_mae))
+            print("MSE: " + str(rec_mse))
+            print("RMSE: " + str(rec_rmse))
+            print("R^2: " + str(rec_r2))
+
+        model.train()
+
+        return rec_mae
+
+    def do_regr_mae_prt_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
+                                                      visualizations=False, dataset_validation_extras=None, logger=None,
+                                                      vis_output_scaling=None):
+        return self._regr_mae_validation_score_direct_graph(dimension=0, validation_loader=validation_loader,
+                                                            model=model,
+                                                            visualizations=visualizations,
+                                                            dataset_validation_extras=dataset_validation_extras,
+                                                            logger=logger, device=device, verbose=verbose,
+                                                            vis_edge_attr_weight="link_prt_volume",
+                                                            vis_output_scaling=vis_output_scaling)
+
+    def do_regr_mae_put_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
+                                                      visualizations=False, dataset_validation_extras=None, logger=None,
+                                                      vis_output_scaling=None):
+        return self._regr_mae_validation_score_direct_graph(dimension=1, validation_loader=validation_loader,
+                                                            model=model,
+                                                            visualizations=visualizations,
+                                                            dataset_validation_extras=dataset_validation_extras,
+                                                            logger=logger, device=device, verbose=verbose,
+                                                            vis_edge_attr_weight="link_put_volume_without_walk",
+                                                            vis_output_scaling=vis_output_scaling)
+
 

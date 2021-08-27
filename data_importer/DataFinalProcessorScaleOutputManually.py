@@ -1,0 +1,52 @@
+import numpy as np
+from data_importer.DataFinalProcessorBase import DataFinalProcessorBase
+from experiments.experiment_logger import ExperimentLogger
+
+
+class DataFinalProcessorScaleOutputManually(DataFinalProcessorBase):
+    """
+    Scales output by multiplying by scaling factor
+    """
+
+    def __init__(self, dim_to_scale, scaling_factor):
+        self.dim_to_scale = dim_to_scale
+        self.min = None
+        self.max = None
+        self.scaling_factor = scaling_factor
+
+    def __call__(self, data_in):
+        """
+        Normalizes provided output dimension to be between 0 and 1.
+
+        :param data_in: List of networks, each entry a tuple of
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
+
+        :return: List of networks, each entry a tuple of
+        (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
+        """
+
+        print("DataFinalProcessorScaleOutputManually: Scaling outputs")
+
+        data_in_n = [x[3] for x in data_in]
+        data_out_o = [x[:, self.dim_to_scale] * self.scaling_factor for x in data_in_n]
+
+        data_out = [(data_in[idx][0], data_in[idx][1], data_in[idx][2], data_out_o[idx], data_in[idx][4])
+                    for idx in range(len(data_in))]
+
+        # print out info
+        print("Scaling factor used: " + str(self.scaling_factor))
+
+        print("Histogram of values")
+        data_flat = np.concatenate(data_in_n[:, self.dim_to_scale], axis=0)
+        ExperimentLogger.print_histogram(data_flat)
+
+        return data_out
+
+
+
+
+
+
+
+
+

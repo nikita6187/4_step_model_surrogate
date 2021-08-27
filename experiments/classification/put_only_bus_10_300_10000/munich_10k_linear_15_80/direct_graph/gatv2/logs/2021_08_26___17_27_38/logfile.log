@@ -1,0 +1,801 @@
+Cache Manager: loading from cache
+Current iteration: 1 / 1
+Running on GATv2 with 20 layers with 512 num hidden
+Epoch: 0 running_loss: 0.4027851242572069
+Confusion Matrix:
+[[133277  10908    470]
+ [     0  27810   1021]
+ [     0  22706   1106]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       1.00      0.92      0.96    144655
+           1       0.45      0.96      0.62     28831
+           2       0.43      0.05      0.08     23812
+
+    accuracy                           0.82    197298
+   macro avg       0.63      0.64      0.55    197298
+weighted avg       0.85      0.82      0.80    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.5530250668131936
+Epoch: 1 running_loss: 0.33087941821664574
+Epoch: 2 running_loss: 0.32553012304008005
+Epoch: 3 running_loss: 0.3209139246866107
+Epoch: 4 running_loss: 0.31703018747270106
+Epoch: 5 running_loss: 0.31444440420717
+Epoch: 6 running_loss: 0.3133262114599347
+Epoch: 7 running_loss: 0.3107262787222862
+Epoch: 8 running_loss: 0.3080659595131874
+Epoch: 9 running_loss: 0.30645556304603816
+Epoch: 10 running_loss: 0.3041874013841152
+Confusion Matrix:
+[[136183   4520   3952]
+ [  1495  15605  11731]
+ [   406   7618  15788]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.99      0.94      0.96    144655
+           1       0.56      0.54      0.55     28831
+           2       0.50      0.66      0.57     23812
+
+    accuracy                           0.85    197298
+   macro avg       0.68      0.72      0.70    197298
+weighted avg       0.87      0.85      0.86    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.6953831528258299
+Epoch: 11 running_loss: 0.299893093444407
+Epoch: 12 running_loss: 0.29517337001860144
+Epoch: 13 running_loss: 0.29140001453459263
+Epoch: 14 running_loss: 0.28814200811088087
+Epoch: 15 running_loss: 0.28399906288832427
+Epoch: 16 running_loss: 0.27957826551049947
+Epoch: 17 running_loss: 0.2758531425893307
+Epoch: 18 running_loss: 0.2729215832799673
+Epoch: 19 running_loss: 0.2715252036973834
+Epoch: 20 running_loss: 0.2698031421750784
+Confusion Matrix:
+[[137516   5203   1936]
+ [  2029  17269   9533]
+ [   407   6623  16782]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.95      0.97    144655
+           1       0.59      0.60      0.60     28831
+           2       0.59      0.70      0.64     23812
+
+    accuracy                           0.87    197298
+   macro avg       0.72      0.75      0.74    197298
+weighted avg       0.88      0.87      0.87    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7357603611107417
+Epoch: 21 running_loss: 0.2682185733318329
+Epoch: 22 running_loss: 0.2673638194054365
+Epoch: 23 running_loss: 0.26656936068087816
+Epoch: 24 running_loss: 0.2656102022901177
+Epoch: 25 running_loss: 0.2644337109848857
+Epoch: 26 running_loss: 0.2642937632650137
+Epoch: 27 running_loss: 0.2630797624960542
+Epoch: 28 running_loss: 0.26263764157891273
+Epoch: 29 running_loss: 0.2617477471753955
+Epoch: 30 running_loss: 0.2614720943570137
+Confusion Matrix:
+[[138427   3786   2442]
+ [  2301  15329  11201]
+ [   430   4861  18521]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.64      0.53      0.58     28831
+           2       0.58      0.78      0.66     23812
+
+    accuracy                           0.87    197298
+   macro avg       0.73      0.76      0.74    197298
+weighted avg       0.88      0.87      0.87    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.736989730723578
+Epoch: 31 running_loss: 0.2607691482082009
+Epoch: 32 running_loss: 0.25995439622551203
+Epoch: 33 running_loss: 0.2601278482377529
+Epoch: 34 running_loss: 0.2592035614699125
+Epoch: 35 running_loss: 0.2592614859342575
+Epoch: 36 running_loss: 0.2589704602584243
+Epoch: 37 running_loss: 0.2584191977232695
+Epoch: 38 running_loss: 0.25764546267688276
+Epoch: 39 running_loss: 0.2575671560689807
+Epoch: 40 running_loss: 0.25624742716550825
+Confusion Matrix:
+[[138868   3870   1917]
+ [  2445  17080   9306]
+ [   439   6112  17261]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.63      0.59      0.61     28831
+           2       0.61      0.72      0.66     23812
+
+    accuracy                           0.88    197298
+   macro avg       0.74      0.76      0.75    197298
+weighted avg       0.88      0.88      0.88    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7470065461721352
+Epoch: 41 running_loss: 0.2561099934205413
+Epoch: 42 running_loss: 0.2556455159932375
+Epoch: 43 running_loss: 0.2554365781694651
+Epoch: 44 running_loss: 0.25469654239714146
+Epoch: 45 running_loss: 0.25437536142766476
+Epoch: 46 running_loss: 0.25446050200611353
+Epoch: 47 running_loss: 0.25381166122853754
+Epoch: 48 running_loss: 0.25235513534396886
+Epoch: 49 running_loss: 0.24931206416338683
+Epoch: 50 running_loss: 0.24845485758036376
+Confusion Matrix:
+[[139444   4326    885]
+ [  2732  19398   6701]
+ [   522   7541  15749]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.62      0.67      0.65     28831
+           2       0.67      0.66      0.67     23812
+
+    accuracy                           0.88    197298
+   macro avg       0.76      0.77      0.76    197298
+weighted avg       0.89      0.88      0.89    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7613964119765745
+Epoch: 51 running_loss: 0.2472658319026232
+Epoch: 52 running_loss: 0.24676680490374564
+Epoch: 53 running_loss: 0.24587706368416548
+Epoch: 54 running_loss: 0.2453864451125264
+Epoch: 55 running_loss: 0.24488552447408438
+Epoch: 56 running_loss: 0.24443545557558535
+Epoch: 57 running_loss: 0.24429255340248346
+Epoch: 58 running_loss: 0.24332087364047766
+Epoch: 59 running_loss: 0.24349186945706605
+Epoch: 60 running_loss: 0.24236359260976315
+Confusion Matrix:
+[[139434   3764   1457]
+ [  2617  17160   9054]
+ [   451   5141  18220]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.66      0.60      0.63     28831
+           2       0.63      0.77      0.69     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.76      0.77      0.76    197298
+weighted avg       0.89      0.89      0.89    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7632812088298006
+Epoch: 61 running_loss: 0.24256827212870122
+Epoch: 62 running_loss: 0.24162118554115294
+Epoch: 63 running_loss: 0.24078496623784304
+Epoch: 64 running_loss: 0.240693489164114
+Epoch: 65 running_loss: 0.24021879360079765
+Epoch: 66 running_loss: 0.23948437716811896
+Epoch: 67 running_loss: 0.23868989903479815
+Epoch: 68 running_loss: 0.2388702491670847
+Epoch: 69 running_loss: 0.2384262678399682
+Epoch: 70 running_loss: 0.23781137090176344
+Confusion Matrix:
+[[139477   3977   1201]
+ [  2398  18625   7808]
+ [   424   5745  17643]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.66      0.65      0.65     28831
+           2       0.66      0.74      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.78      0.77    197298
+weighted avg       0.89      0.89      0.89    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7742754818230386
+Epoch: 71 running_loss: 0.23713448353111743
+Epoch: 72 running_loss: 0.23649495888501407
+Epoch: 73 running_loss: 0.23648222330957652
+Epoch: 74 running_loss: 0.23599783092737198
+Epoch: 75 running_loss: 0.23608723014593125
+Epoch: 76 running_loss: 0.23581462983042
+Epoch: 77 running_loss: 0.23523252587765456
+Epoch: 78 running_loss: 0.23535114645957947
+Epoch: 79 running_loss: 0.2344898861274123
+Epoch: 80 running_loss: 0.23442343018949033
+Confusion Matrix:
+[[139158   3879   1618]
+ [  1996  17462   9373]
+ [   360   4378  19074]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.68      0.61      0.64     28831
+           2       0.63      0.80      0.71     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.77    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Current f1 score: 0.7736117989431063
+Epoch: 81 running_loss: 0.23481805454939603
+Epoch: 82 running_loss: 0.23372912865132092
+Epoch: 83 running_loss: 0.23316412400454284
+Epoch: 84 running_loss: 0.23293595496565103
+Epoch: 85 running_loss: 0.23283398922532797
+Epoch: 86 running_loss: 0.23279633559286594
+Epoch: 87 running_loss: 0.23239475715905428
+Epoch: 88 running_loss: 0.23229853861033917
+Epoch: 89 running_loss: 0.23221618730574847
+Epoch: 90 running_loss: 0.231751416772604
+Confusion Matrix:
+[[139443   4335    877]
+ [  2322  20597   5912]
+ [   428   7541  15843]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.63      0.71      0.67     28831
+           2       0.70      0.67      0.68     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.78      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7754822651361856
+Epoch: 91 running_loss: 0.23157723471522332
+Epoch: 92 running_loss: 0.2316445180028677
+Epoch: 93 running_loss: 0.23190006211400033
+Epoch: 94 running_loss: 0.23084449157118797
+Epoch: 95 running_loss: 0.23073033858090639
+Epoch: 96 running_loss: 0.22997917536646129
+Epoch: 97 running_loss: 0.22971726309508086
+Epoch: 98 running_loss: 0.23006451465189456
+Epoch: 99 running_loss: 0.23019489891827105
+Epoch: 100 running_loss: 0.22964302964508534
+Confusion Matrix:
+[[139184   3933   1538]
+ [  1973  18918   7940]
+ [   360   5540  17912]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.67      0.66      0.66     28831
+           2       0.65      0.75      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7778680249578773
+Epoch: 101 running_loss: 0.22926839653402567
+Epoch: 102 running_loss: 0.22932591192424298
+Epoch: 103 running_loss: 0.22870797984302044
+Epoch: 104 running_loss: 0.22833692502230407
+Epoch: 105 running_loss: 0.22879961680620908
+Epoch: 106 running_loss: 0.2278249401599169
+Epoch: 107 running_loss: 0.22780501633882522
+Epoch: 108 running_loss: 0.2272595515847206
+Epoch: 109 running_loss: 0.22748792052268982
+Epoch: 110 running_loss: 0.227697777710855
+Confusion Matrix:
+[[139831   3769   1055]
+ [  2627  19470   6734]
+ [   449   6406  16957]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.97      0.97    144655
+           1       0.66      0.68      0.67     28831
+           2       0.69      0.71      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.78      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7789547966213255
+Epoch: 111 running_loss: 0.2272320682182908
+Epoch: 112 running_loss: 0.22613292813301086
+Epoch: 113 running_loss: 0.22662799164652825
+Epoch: 114 running_loss: 0.2264187354966998
+Epoch: 115 running_loss: 0.22635756473988294
+Epoch: 116 running_loss: 0.2258907325193286
+Epoch: 117 running_loss: 0.226123703494668
+Epoch: 118 running_loss: 0.22573569115251302
+Epoch: 119 running_loss: 0.22521441392600536
+Epoch: 120 running_loss: 0.2256320434436202
+Confusion Matrix:
+[[139512   3745   1398]
+ [  2257  18495   8079]
+ [   376   5256  18180]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.67      0.64      0.66     28831
+           2       0.66      0.76      0.71     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Current f1 score: 0.778677578175206
+Epoch: 121 running_loss: 0.22467480823397637
+Epoch: 122 running_loss: 0.22447646006941796
+Epoch: 123 running_loss: 0.2247200298681855
+Epoch: 124 running_loss: 0.22445934478193522
+Epoch: 125 running_loss: 0.22417014703154564
+Epoch: 126 running_loss: 0.2240472860634327
+Epoch: 127 running_loss: 0.22399868976324797
+Epoch: 128 running_loss: 0.2241573630645871
+Epoch: 129 running_loss: 0.22390349477529525
+Epoch: 130 running_loss: 0.22341289039701223
+Confusion Matrix:
+[[139311   4098   1246]
+ [  2030  19821   6980]
+ [   345   6310  17157]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.66      0.69      0.67     28831
+           2       0.68      0.72      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.90    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7805894177889948
+Epoch: 131 running_loss: 0.22353062372654675
+Epoch: 132 running_loss: 0.22305920790880918
+Epoch: 133 running_loss: 0.2230680824816227
+Epoch: 134 running_loss: 0.22225243102759124
+Epoch: 135 running_loss: 0.22194303993135692
+Epoch: 136 running_loss: 0.22195596173405646
+Epoch: 137 running_loss: 0.22187517754733563
+Epoch: 138 running_loss: 0.22156866542994977
+Epoch: 139 running_loss: 0.22152415297925473
+Epoch: 140 running_loss: 0.22139760207384826
+Confusion Matrix:
+[[139459   4160   1036]
+ [  2191  20485   6155]
+ [   396   6985  16431]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.65      0.71      0.68     28831
+           2       0.70      0.69      0.69     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.78      0.79      0.78    197298
+weighted avg       0.90      0.89      0.90    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7810914498453926
+Epoch: 141 running_loss: 0.2214879020676017
+Epoch: 142 running_loss: 0.22041509471833706
+Epoch: 143 running_loss: 0.220644592307508
+Epoch: 144 running_loss: 0.22105911538004874
+Epoch: 145 running_loss: 0.22057447664439678
+Epoch: 146 running_loss: 0.22006920885294676
+Epoch: 147 running_loss: 0.22065395183861256
+Epoch: 148 running_loss: 0.22008953735232353
+Epoch: 149 running_loss: 0.21966215260326863
+Epoch: 150 running_loss: 0.21973800994455814
+Confusion Matrix:
+[[139675   3883   1097]
+ [  2388  19737   6706]
+ [   475   6340  16997]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.97      0.97    144655
+           1       0.66      0.68      0.67     28831
+           2       0.69      0.71      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.90    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7811374982550173
+Epoch: 151 running_loss: 0.21892108645290137
+Epoch: 152 running_loss: 0.21922410994768143
+Epoch: 153 running_loss: 0.2187191690504551
+Epoch: 154 running_loss: 0.21854887902736664
+Epoch: 155 running_loss: 0.21878397170454264
+Epoch: 156 running_loss: 0.21897860430181026
+Epoch: 157 running_loss: 0.21865150053054094
+Epoch: 158 running_loss: 0.21808850307017566
+Epoch: 159 running_loss: 0.21838638845831157
+Epoch: 160 running_loss: 0.2178813187032938
+Confusion Matrix:
+[[139551   3703   1401]
+ [  2206  18599   8026]
+ [   389   5199  18224]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.68      0.65      0.66     28831
+           2       0.66      0.77      0.71     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.90    197298
+
+Current f1 score: 0.7805759147741868
+Epoch: 161 running_loss: 0.21779731642454864
+Epoch: 162 running_loss: 0.21769080124795437
+Epoch: 163 running_loss: 0.21724240776151418
+Epoch: 164 running_loss: 0.21715479258447887
+Epoch: 165 running_loss: 0.21692126199603082
+Epoch: 166 running_loss: 0.21719113703817128
+Epoch: 167 running_loss: 0.2164678730070591
+Epoch: 168 running_loss: 0.2166576336324215
+Epoch: 169 running_loss: 0.21652181204408408
+Epoch: 170 running_loss: 0.21560776632279158
+Confusion Matrix:
+[[139475   3876   1304]
+ [  2214  19137   7480]
+ [   388   5676  17748]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.67      0.66      0.67     28831
+           2       0.67      0.75      0.71     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.90    197298
+
+Current f1 score: 0.7811107120783802
+Epoch: 171 running_loss: 0.2158792459592223
+Epoch: 172 running_loss: 0.21561983190476894
+Epoch: 173 running_loss: 0.21581110525876285
+Epoch: 174 running_loss: 0.2151946619153023
+Epoch: 175 running_loss: 0.21536340357735753
+Epoch: 176 running_loss: 0.21500870201736688
+Epoch: 177 running_loss: 0.2153203585743904
+Epoch: 178 running_loss: 0.2149219386279583
+Epoch: 179 running_loss: 0.2144623387604952
+Epoch: 180 running_loss: 0.21477134767919778
+Confusion Matrix:
+[[139164   4441   1050]
+ [  1852  21019   5960]
+ [   341   7390  16081]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.64      0.73      0.68     28831
+           2       0.70      0.68      0.69     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.90    197298
+
+Current f1 score: 0.7801286491095327
+Epoch: 181 running_loss: 0.2149286064505577
+Epoch: 182 running_loss: 0.21467241682112218
+Epoch: 183 running_loss: 0.2133780362084508
+Epoch: 184 running_loss: 0.21392158281058074
+Epoch: 185 running_loss: 0.2138944610208273
+Epoch: 186 running_loss: 0.21339737270027398
+Epoch: 187 running_loss: 0.21353145997971296
+Epoch: 188 running_loss: 0.21354815196245908
+Epoch: 189 running_loss: 0.21307799369096755
+Epoch: 190 running_loss: 0.21275621946901083
+Confusion Matrix:
+[[139768   3640   1247]
+ [  2520  18988   7323]
+ [   522   5777  17513]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.97      0.97    144655
+           1       0.67      0.66      0.66     28831
+           2       0.67      0.74      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Current f1 score: 0.7793033989802006
+Epoch: 191 running_loss: 0.21267541248351335
+Epoch: 192 running_loss: 0.21281669788062574
+Epoch: 193 running_loss: 0.21240896478295326
+Epoch: 194 running_loss: 0.21241684744134545
+Epoch: 195 running_loss: 0.21267172444611787
+Epoch: 196 running_loss: 0.21241154227405787
+Epoch: 197 running_loss: 0.21207800585776568
+Epoch: 198 running_loss: 0.2116371323540807
+Epoch: 199 running_loss: 0.21162703558802604
+Epoch: 200 running_loss: 0.21155479595065116
+Confusion Matrix:
+[[139519   3570   1566]
+ [  2158  17979   8694]
+ [   378   4742  18692]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.68      0.62      0.65     28831
+           2       0.65      0.78      0.71     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Current f1 score: 0.7780298185022417
+Epoch: 201 running_loss: 0.2113440053537488
+Epoch: 202 running_loss: 0.21120847418904304
+Epoch: 203 running_loss: 0.21114719040691854
+Epoch: 204 running_loss: 0.21092825345695018
+Epoch: 205 running_loss: 0.21067637775093317
+Epoch: 206 running_loss: 0.2103217975795269
+Epoch: 207 running_loss: 0.21107924196869135
+Epoch: 208 running_loss: 0.2104781101644039
+Epoch: 209 running_loss: 0.20991148632019757
+Epoch: 210 running_loss: 0.21033539041876792
+Confusion Matrix:
+[[139303   4085   1267]
+ [  1965  19717   7149]
+ [   422   6034  17356]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.66      0.68      0.67     28831
+           2       0.67      0.73      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.90    197298
+
+Logger: Compressing and saving model
+Current f1 score: 0.7817347780365645
+Epoch: 211 running_loss: 0.21022375032305718
+Epoch: 212 running_loss: 0.20982744429260491
+Epoch: 213 running_loss: 0.20959036767482758
+Epoch: 214 running_loss: 0.20914477545768023
+Epoch: 215 running_loss: 0.20874253112822772
+Epoch: 216 running_loss: 0.20923684928566216
+Epoch: 217 running_loss: 0.20878644347190856
+Epoch: 218 running_loss: 0.20899348441511392
+Epoch: 219 running_loss: 0.2081532298773527
+Epoch: 220 running_loss: 0.2087102686986327
+Confusion Matrix:
+[[139687   3814   1154]
+ [  2445  19676   6710]
+ [   507   6396  16909]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.97      0.97    144655
+           1       0.66      0.68      0.67     28831
+           2       0.68      0.71      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Current f1 score: 0.7795628678281631
+Epoch: 221 running_loss: 0.2081291487440467
+Epoch: 222 running_loss: 0.2081710634753108
+Epoch: 223 running_loss: 0.2083613422885537
+Epoch: 224 running_loss: 0.20840669378638269
+Epoch: 225 running_loss: 0.20823427103459835
+Epoch: 226 running_loss: 0.20731197573244572
+Epoch: 227 running_loss: 0.20745660081505776
+Epoch: 228 running_loss: 0.2074789885058999
+Epoch: 229 running_loss: 0.20722623646259308
+Epoch: 230 running_loss: 0.2075794293358922
+Confusion Matrix:
+[[139757   3741   1157]
+ [  2445  19530   6856]
+ [   496   6316  17000]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.97      0.97    144655
+           1       0.66      0.68      0.67     28831
+           2       0.68      0.71      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Current f1 score: 0.7792380213228881
+Epoch: 231 running_loss: 0.20675143297761678
+Epoch: 232 running_loss: 0.20688127558678387
+Epoch: 233 running_loss: 0.20642450232058762
+Epoch: 234 running_loss: 0.20682440437376498
+Epoch: 235 running_loss: 0.2065895251557231
+Epoch: 236 running_loss: 0.20642053209245204
+Epoch: 237 running_loss: 0.20602976944297552
+Epoch: 238 running_loss: 0.2056834924593568
+Epoch: 239 running_loss: 0.20545409709215165
+Epoch: 240 running_loss: 0.20592391565442086
+Confusion Matrix:
+[[139797   3713   1145]
+ [  2505  19766   6560]
+ [   514   6602  16696]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.97      0.97    144655
+           1       0.66      0.69      0.67     28831
+           2       0.68      0.70      0.69     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.78      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Current f1 score: 0.778742340961801
+Epoch: 241 running_loss: 0.20528825834393502
+Epoch: 242 running_loss: 0.20544106148183347
+Epoch: 243 running_loss: 0.20526677038520574
+Epoch: 244 running_loss: 0.20519644118845462
+Epoch: 245 running_loss: 0.20453881327062845
+Epoch: 246 running_loss: 0.2047019001469016
+Epoch: 247 running_loss: 0.20459129430353643
+Epoch: 248 running_loss: 0.20427601054310798
+Epoch: 249 running_loss: 0.20395368210971354
+Epoch: 250 running_loss: 0.20457890100777149
+Confusion Matrix:
+[[139186   4194   1275]
+ [  1907  19872   7052]
+ [   398   6216  17198]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.66      0.69      0.67     28831
+           2       0.67      0.72      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.90    197298
+
+Current f1 score: 0.7807786228133017
+Epoch: 251 running_loss: 0.20452530063688756
+Epoch: 252 running_loss: 0.20390358924865723
+Epoch: 253 running_loss: 0.20411220874637365
+Epoch: 254 running_loss: 0.2038399848341942
+Epoch: 255 running_loss: 0.20380246847867967
+Epoch: 256 running_loss: 0.20389191316440702
+Epoch: 257 running_loss: 0.20366484338417648
+Epoch: 258 running_loss: 0.20308970242738725
+Epoch: 259 running_loss: 0.2035557869821787
+Epoch: 260 running_loss: 0.2033135275170207
+Confusion Matrix:
+[[139644   3947   1064]
+ [  2404  20501   5926]
+ [   518   7276  16018]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.97      0.97    144655
+           1       0.65      0.71      0.68     28831
+           2       0.70      0.67      0.68     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.78      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Current f1 score: 0.7779070394220465
+Epoch: 261 running_loss: 0.20240202281624078
+Epoch: 262 running_loss: 0.20308638751506805
+Epoch: 263 running_loss: 0.2022293622419238
+Epoch: 264 running_loss: 0.2021739624068141
+Epoch: 265 running_loss: 0.2029975448548794
+Epoch: 266 running_loss: 0.20218045365065337
+Epoch: 267 running_loss: 0.20199522402137518
+Epoch: 268 running_loss: 0.20225290063768625
+Epoch: 269 running_loss: 0.20145242232829333
+Epoch: 270 running_loss: 0.20163875810801982
+Confusion Matrix:
+[[139353   4166   1136]
+ [  2083  20174   6574]
+ [   463   6580  16769]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97    144655
+           1       0.65      0.70      0.68     28831
+           2       0.69      0.70      0.69     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.90    197298
+
+Current f1 score: 0.7807931548717549
+Epoch: 271 running_loss: 0.20074173763394357
+Epoch: 272 running_loss: 0.20210759960114955
+Epoch: 273 running_loss: 0.20143724126741291
+Epoch: 274 running_loss: 0.2011644096672535
+Epoch: 275 running_loss: 0.2010863469913602
+Epoch: 276 running_loss: 0.20144886966794728
+Epoch: 277 running_loss: 0.20035371659323573
+Epoch: 278 running_loss: 0.2007329573109746
+Epoch: 279 running_loss: 0.20026404555886984
+Epoch: 280 running_loss: 0.20074712984263898
+Confusion Matrix:
+[[139604   3813   1238]
+ [  2298  19186   7347]
+ [   504   5876  17432]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.97      0.97    144655
+           1       0.66      0.67      0.66     28831
+           2       0.67      0.73      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Current f1 score: 0.7790910588720615
+Epoch: 281 running_loss: 0.199943563118577
+Epoch: 282 running_loss: 0.20088467184454203
+Epoch: 283 running_loss: 0.2003686745464802
+Epoch: 284 running_loss: 0.20058659501373768
+Epoch: 285 running_loss: 0.19992455530911685
+Epoch: 286 running_loss: 0.19967578176409007
+Epoch: 287 running_loss: 0.19989163856953382
+Epoch: 288 running_loss: 0.19902335925027728
+Epoch: 289 running_loss: 0.1988409634679556
+Epoch: 290 running_loss: 0.19925556560978294
+Confusion Matrix:
+[[139662   3723   1270]
+ [  2319  18834   7678]
+ [   504   5545  17763]]
+Validation scores PrT:
+              precision    recall  f1-score   support
+
+           0       0.98      0.97      0.97    144655
+           1       0.67      0.65      0.66     28831
+           2       0.67      0.75      0.70     23812
+
+    accuracy                           0.89    197298
+   macro avg       0.77      0.79      0.78    197298
+weighted avg       0.90      0.89      0.89    197298
+
+Current f1 score: 0.7791881741873413
+Epoch: 291 running_loss: 0.19931930657476188
+Epoch: 292 running_loss: 0.19922201819717883
+Epoch: 293 running_loss: 0.1989858301728964
+Epoch: 294 running_loss: 0.1989655072428286
+Epoch: 295 running_loss: 0.19877938900142908
+Epoch: 296 running_loss: 0.19872248992323877
+Epoch: 297 running_loss: 0.198861152715981
+Epoch: 298 running_loss: 0.19859170706942678
+Epoch: 299 running_loss: 0.19844813369214534
+Finished Training in minutes: 475.07009974718096
+Validation final F1: 0.7817347780365645
+Logger: Compressing and saving model
