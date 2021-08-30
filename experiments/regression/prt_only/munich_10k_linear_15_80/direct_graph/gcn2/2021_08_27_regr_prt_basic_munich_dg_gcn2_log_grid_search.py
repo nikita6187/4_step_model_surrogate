@@ -232,8 +232,6 @@ try:
                   alpha=0.1, theta=1.5).to(device)
         gcn.train()
 
-        # TODO: check everything
-
         criterion1 = torch.nn.MSELoss()
         optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
 
@@ -278,7 +276,8 @@ try:
                                                                                            dataset_validation_extras=dataset_validation_extras,
                                                                                            logger=logger,
                                                                                            visualizations=False,
-                                                                                           output_scaling=output_scaling_prt)
+                                                                                           output_scaling=output_scaling_prt,
+                                                                                           log_preprocess=True)
                 running_maes.append(rec_mae)
                 print("Current MAE score: " + str(rec_mae))
 
@@ -311,6 +310,6 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')

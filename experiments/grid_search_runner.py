@@ -350,7 +350,7 @@ class GridSearchRunner:
                                                       vis_edge_attr_weight="link_put_volume_without_walk")
 
     def _regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
-                                                output_scaling,
+                                                output_scaling, log_preprocess=True, mask_below_val=0.0,
                                                 verbose=True, visualizations=False, dataset_validation_extras=None,
                                                 logger=None, vis_edge_attr_weight="link_prt_volume"):
         """
@@ -361,6 +361,9 @@ class GridSearchRunner:
         :param model: Assumes that PrT is output
         :param device: Pytorch device instance
         :param output_scaling: The scaling factor to apply to outputs.
+        :param log_preprocess: Whether a log preprocess was used. If set to true, values will be exponentiated before
+        error calculation. This ensures that the error values are in veh/h units.
+        :param mask_below_val: All target values below this value will be masked out as well. Value should be in veh/h.
         :param verbose: True for more information
         :param visualizations: Set to true to visualize after each example.
         :param dataset_validation_extras: List of dictionaries with extra information, used for visualizations
@@ -387,9 +390,22 @@ class GridSearchRunner:
 
                 data.mask = data.mask.to(torch.bool)
 
-                # TODO: remove exp!
-                pred_masked = (np.exp(pred[data.mask]) - 1.0) * output_scaling
-                y_masked = (np.exp(y[data.mask]) - 1.0) * output_scaling
+                # Apply post processing
+                pred_masked = pred[data.mask]
+                y_masked = y[data.mask]
+
+                if log_preprocess:
+                    pred_masked = np.exp(pred_masked) - 1.0
+                    y_masked = np.exp(y_masked) - 1.0
+
+                pred_masked = pred_masked * output_scaling
+                y_masked = y_masked * output_scaling
+
+                # Mask low values out
+                # TODO: check that it works
+                y_low_mask = y_masked >= mask_below_val
+                y_masked = y_masked[y_low_mask]
+                pred_masked = pred_masked[y_low_mask]
 
                 predicted_outputs_prt.append(pred_masked)
                 true_outputs_prt.append(y_masked)
@@ -472,7 +488,7 @@ class GridSearchRunner:
         return rec_mae
 
     def do_regr_mae_prt_validation_score_direct_graph(self, validation_loader, model, device, output_scaling,
-                                                      verbose=True,
+                                                      verbose=True, log_preprocess=True, mask_below_val=0.0,
                                                       visualizations=False, dataset_validation_extras=None, logger=None):
         return self._regr_mae_validation_score_direct_graph(dimension=0, validation_loader=validation_loader,
                                                             model=model,
@@ -480,10 +496,12 @@ class GridSearchRunner:
                                                             dataset_validation_extras=dataset_validation_extras,
                                                             logger=logger, device=device, verbose=verbose,
                                                             vis_edge_attr_weight="link_prt_volume",
-                                                            output_scaling=output_scaling)
+                                                            output_scaling=output_scaling,
+                                                            log_preprocess=log_preprocess,
+                                                            mask_below_val=mask_below_val)
 
     def do_regr_mae_put_validation_score_direct_graph(self, validation_loader, model, device, output_scaling,
-                                                      verbose=True,
+                                                      verbose=True, log_preprocess=True, mask_below_val=0.0,
                                                       visualizations=False, dataset_validation_extras=None, logger=None):
         return self._regr_mae_validation_score_direct_graph(dimension=1, validation_loader=validation_loader,
                                                             model=model,
@@ -491,6 +509,8 @@ class GridSearchRunner:
                                                             dataset_validation_extras=dataset_validation_extras,
                                                             logger=logger, device=device, verbose=verbose,
                                                             vis_edge_attr_weight="link_put_volume_without_walk",
-                                                            output_scaling=output_scaling)
+                                                            output_scaling=output_scaling,
+                                                            log_preprocess=log_preprocess,
+                                                            mask_below_val=mask_below_val)
 
 

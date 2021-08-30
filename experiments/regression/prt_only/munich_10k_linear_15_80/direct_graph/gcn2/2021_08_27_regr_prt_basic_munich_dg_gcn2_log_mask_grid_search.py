@@ -224,6 +224,11 @@ class GCN(torch.nn.Module):
         return prt_x
 
 
+# We want to predict only where target values >10 veh/h
+min_pred_val = 10.0
+min_pred_val_processed = torch.log(torch.tensor(min_pred_val))
+
+
 try:
     for idx in range(grid_search_runner.num_permutations):
         index, parameters = grid_search_runner.get_next_permutation()
@@ -254,12 +259,10 @@ try:
                 # forward + backward + optimize
                 outputs_prt = gcn(data.to(device))
 
-                # TODO: remove this!!!
-
-                # TODO: take values which are close to zero, and mask them out
-                mask_low_vals = data.y[:, 0] > 1.0
-                # final_mask = torch.logical_and(mask_low_vals, data.mask.to(torch.bool))
-                final_mask = data.mask.to(torch.bool)
+                # take values which are close to zero, and mask them out
+                # TODO: make sure it works correctly
+                mask_low_vals = data.y[:, 0] > min_pred_val_processed
+                final_mask = torch.logical_and(mask_low_vals, data.mask.to(torch.bool))
 
                 # Apply mask
                 outputs_prt = torch.squeeze(outputs_prt[final_mask, :])
@@ -284,7 +287,9 @@ try:
                                                                                            dataset_validation_extras=dataset_validation_extras,
                                                                                            logger=logger,
                                                                                            visualizations=False,
-                                                                                           output_scaling=output_scaling_prt)
+                                                                                           output_scaling=output_scaling_prt,
+                                                                                           log_preprocess=True,
+                                                                                           mask_below_val=min_pred_val)
                 running_maes.append(rec_mae)
                 print("Current MAE score: " + str(rec_mae))
 
