@@ -104,6 +104,14 @@ class ExperimentLogger:
 
     @staticmethod
     def print_histogram(a, bins=20, width=70):
+
+        if np.max(a) >= 1000:
+            # Create manual bins for traffic count data
+            bins = list(range(0, 2000, 100))
+        else:
+            # Create automatic bins for everything else
+            bins = bins
+
         h, b = np.histogram(a, bins)
 
         for i in range(0, bins):

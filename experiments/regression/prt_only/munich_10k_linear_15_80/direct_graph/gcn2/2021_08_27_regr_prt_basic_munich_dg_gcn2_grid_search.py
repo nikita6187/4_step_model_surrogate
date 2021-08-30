@@ -44,7 +44,7 @@ sys.stderr = logger
 
 grid_search_params = {
     "num_layers": [70, 50],
-    "hidden_channels": [512, 256],
+    "hidden_channels": [512],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -254,9 +254,16 @@ try:
                 # forward + backward + optimize
                 outputs_prt = gcn(data.to(device))
 
+                # TODO: remove this!!!
+
+                # TODO: take values which are close to zero, and mask them out
+                mask_low_vals = data.y[:, 0] > 1.0
+                # final_mask = torch.logical_and(mask_low_vals, data.mask.to(torch.bool))
+                final_mask = data.mask.to(torch.bool)
+
                 # Apply mask
-                outputs_prt = torch.squeeze(outputs_prt[data.mask.to(torch.bool), :])
-                y = data.y[:, 0][data.mask.to(torch.bool)]
+                outputs_prt = torch.squeeze(outputs_prt[final_mask, :])
+                y = data.y[:, 0][final_mask]
 
                 loss_prt = criterion1(outputs_prt, y)
                 loss = loss_prt
@@ -280,6 +287,11 @@ try:
                                                                                            output_scaling=output_scaling_prt)
                 running_maes.append(rec_mae)
                 print("Current MAE score: " + str(rec_mae))
+
+                # Save model if its good
+                if min(running_maes) == rec_mae:
+                    # TODO: fix this
+                    logger.save_model_pickle(gcn, model_appendix=str(index) + "_running_backup")
 
             # Early stopping
             if len(running_losses) > 2 * num_epochs_no_improvement:

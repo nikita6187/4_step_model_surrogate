@@ -254,9 +254,16 @@ try:
                 # forward + backward + optimize
                 outputs_prt = gcn(data.to(device))
 
+                # TODO: remove this!!!
+
+                # TODO: take values which are close to zero, and mask them out
+                mask_low_vals = data.y[:, 0] > 1.0
+                # final_mask = torch.logical_and(mask_low_vals, data.mask.to(torch.bool))
+                final_mask = data.mask.to(torch.bool)
+
                 # Apply mask
-                outputs_prt = torch.squeeze(outputs_prt[data.mask.to(torch.bool), :])
-                y = data.y[:, 0][data.mask.to(torch.bool)]
+                outputs_prt = torch.squeeze(outputs_prt[final_mask, :])
+                y = data.y[:, 0][final_mask]
 
                 loss_prt = criterion1(outputs_prt, y)
                 loss = loss_prt
