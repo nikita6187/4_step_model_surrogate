@@ -28,7 +28,20 @@ class DataFinalProcessorScaleOutputManually(DataFinalProcessorBase):
         print("DataFinalProcessorScaleOutputManually: Scaling outputs")
 
         data_in_n = [x[3] for x in data_in]
-        data_out_o = [x[:, self.dim_to_scale] * self.scaling_factor for x in data_in_n]
+
+        data_out_o = []
+        masks = []
+        for x, idx in zip(data_in_n, range(len(data_in_n))):
+
+            # Do scaling
+            x[:, self.dim_to_scale] = x[:, self.dim_to_scale] * self.scaling_factor
+            data_out_o.append(x)
+
+            # Calculate mask for later debugging
+            node_originals_idx = data_in[idx][4]["node_originals_index"]
+            mask = np.ones(shape=(x.shape[0],))
+            mask[node_originals_idx] = 0
+            masks.append(mask.astype(bool))
 
         data_out = [(data_in[idx][0], data_in[idx][1], data_in[idx][2], data_out_o[idx], data_in[idx][4])
                     for idx in range(len(data_in))]
@@ -36,9 +49,11 @@ class DataFinalProcessorScaleOutputManually(DataFinalProcessorBase):
         # print out info
         print("Scaling factor used: " + str(self.scaling_factor))
 
-        print("Histogram of values")
-        data_flat = np.concatenate(data_in_n[:, self.dim_to_scale], axis=0)
-        ExperimentLogger.print_histogram(data_flat)
+        print("Histogram of values post processed")
+
+        data_flat = np.concatenate(data_in_n, axis=0)[:, self.dim_to_scale]
+        masks = np.concatenate(masks, axis=0)
+        ExperimentLogger.print_histogram(data_flat[masks])
 
         return data_out
 

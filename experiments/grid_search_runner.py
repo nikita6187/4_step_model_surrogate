@@ -9,6 +9,7 @@ from sklearn.metrics import f1_score
 from sklearn.metrics import confusion_matrix
 
 from data_importer.DataPostProcessorPyTorchGeo import DataPostProcessorPyTorchGeo
+from experiments.experiment_logger import ExperimentLogger
 
 
 class GridSearchRunner:
@@ -456,6 +457,13 @@ class GridSearchRunner:
 
         if verbose:
             # print out MAE, MSE, RMSE, R2
+
+            print("True outputs")
+            ExperimentLogger.print_histogram(true_outputs_prt)
+
+            print("Predicted outputs")
+            ExperimentLogger.print_histogram(predicted_outputs_prt)
+
             print("MAE: " + str(rec_mae))
             print("MSE: " + str(rec_mse))
             print("RMSE: " + str(rec_rmse))

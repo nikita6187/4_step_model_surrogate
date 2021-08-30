@@ -103,7 +103,7 @@ class ExperimentLogger:
         return data
 
     @staticmethod
-    def print_histogram(a, bins=10, width=140):
+    def print_histogram(a, bins=20, width=70):
         h, b = np.histogram(a, bins)
 
         for i in range(0, bins):
