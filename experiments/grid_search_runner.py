@@ -350,7 +350,7 @@ class GridSearchRunner:
                                                       vis_edge_attr_weight="link_put_volume_without_walk")
 
     def _regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
-                                                vis_output_scaling=None,
+                                                output_scaling,
                                                 verbose=True, visualizations=False, dataset_validation_extras=None,
                                                 logger=None, vis_edge_attr_weight="link_prt_volume"):
         """
@@ -360,7 +360,7 @@ class GridSearchRunner:
         :param validation_loader: loader instance with validation data, contains both PrT (index 0), and PuT (index 1).
         :param model: Assumes that PrT is output
         :param device: Pytorch device instance
-        :param vis_output_scaling: The scaling factor to apply to outputs.
+        :param output_scaling: The scaling factor to apply to outputs.
         :param verbose: True for more information
         :param visualizations: Set to true to visualize after each example.
         :param dataset_validation_extras: List of dictionaries with extra information, used for visualizations
@@ -387,17 +387,16 @@ class GridSearchRunner:
                 y = data.y[:, dimension]
 
                 data.mask = data.mask.to(torch.bool)
-                pred_masked = pred[data.mask]
-                y_masked = y[data.mask]
+
+                # TODO: remove exp!
+                pred_masked = (np.exp(pred[data.mask]) - 1.0) * output_scaling
+                y_masked = (np.exp(y[data.mask]) - 1.0) * output_scaling
 
                 predicted_outputs_prt.append(pred_masked)
                 true_outputs_prt.append(y_masked)
 
                 # Do visualizations
                 if visualizations:
-
-                    # Do basic checks for setup
-                    assert vis_output_scaling is not None, "Visualization: need output scaling"
 
                     # Do post processing viz
                     data_extras = dataset_validation_extras[idx]
@@ -473,26 +472,26 @@ class GridSearchRunner:
 
         return rec_mae
 
-    def do_regr_mae_prt_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
-                                                      visualizations=False, dataset_validation_extras=None, logger=None,
-                                                      vis_output_scaling=None):
+    def do_regr_mae_prt_validation_score_direct_graph(self, validation_loader, model, device, output_scaling,
+                                                      verbose=True,
+                                                      visualizations=False, dataset_validation_extras=None, logger=None):
         return self._regr_mae_validation_score_direct_graph(dimension=0, validation_loader=validation_loader,
                                                             model=model,
                                                             visualizations=visualizations,
                                                             dataset_validation_extras=dataset_validation_extras,
                                                             logger=logger, device=device, verbose=verbose,
                                                             vis_edge_attr_weight="link_prt_volume",
-                                                            vis_output_scaling=vis_output_scaling)
+                                                            output_scaling=output_scaling)
 
-    def do_regr_mae_put_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
-                                                      visualizations=False, dataset_validation_extras=None, logger=None,
-                                                      vis_output_scaling=None):
+    def do_regr_mae_put_validation_score_direct_graph(self, validation_loader, model, device, output_scaling,
+                                                      verbose=True,
+                                                      visualizations=False, dataset_validation_extras=None, logger=None):
         return self._regr_mae_validation_score_direct_graph(dimension=1, validation_loader=validation_loader,
                                                             model=model,
                                                             visualizations=visualizations,
                                                             dataset_validation_extras=dataset_validation_extras,
                                                             logger=logger, device=device, verbose=verbose,
                                                             vis_edge_attr_weight="link_put_volume_without_walk",
-                                                            vis_output_scaling=vis_output_scaling)
+                                                            output_scaling=output_scaling)
 
 

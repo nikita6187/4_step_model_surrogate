@@ -49,8 +49,8 @@ grid_search_params = {
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
 # Data hyperparams - NOTE: if change, then refresh cache!!!
-output_scaling_prt = 2000.0
-output_scaling_put = 2000.0
+output_scaling_prt = 1.0
+output_scaling_put = 1.0
 
 
 # DATA FORMAT:
@@ -131,9 +131,9 @@ def load_in_data(indices_check=None):
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset, plot_data=False)
-    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=0, scaling_factor=1.0 / output_scaling_prt)(
+    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=0, scaling_factor=1.0 / output_scaling_prt, log=True)(
         dataset)  # PrT scale
-    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=1, scaling_factor=1.0 / output_scaling_put)(
+    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=1, scaling_factor=1.0 / output_scaling_put, log=True)(
         dataset)  # PuT scale
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset_training, dataset_validation, dataset_test, valid_indices = DataSplitter(
@@ -162,7 +162,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 32
+batch_size = 48
 
 # Next data loading
 import torch.nn
@@ -271,12 +271,13 @@ try:
             print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
 
             # Every 10 iterations get validation score
-            if epoch % 10 == 0:
+            if epoch % 5 == 0:   # TODO: set back to 10!!!!
                 rec_mae = grid_search_runner.do_regr_mae_prt_validation_score_direct_graph(validation_loader, model=gcn,
                                                                                            device=device, verbose=True,
                                                                                            dataset_validation_extras=dataset_validation_extras,
                                                                                            logger=logger,
-                                                                                           visualizations=False)
+                                                                                           visualizations=False,
+                                                                                           output_scaling=output_scaling_prt)
                 running_maes.append(rec_mae)
                 print("Current MAE score: " + str(rec_mae))
 

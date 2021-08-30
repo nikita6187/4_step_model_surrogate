@@ -8,11 +8,12 @@ class DataFinalProcessorScaleOutputManually(DataFinalProcessorBase):
     Scales output by multiplying by scaling factor
     """
 
-    def __init__(self, dim_to_scale, scaling_factor):
+    def __init__(self, dim_to_scale, scaling_factor, log=False):
         self.dim_to_scale = dim_to_scale
         self.min = None
         self.max = None
         self.scaling_factor = scaling_factor
+        self.log = log
 
     def __call__(self, data_in):
         """
@@ -35,6 +36,10 @@ class DataFinalProcessorScaleOutputManually(DataFinalProcessorBase):
 
             # Do scaling
             x[:, self.dim_to_scale] = x[:, self.dim_to_scale] * self.scaling_factor
+
+            if self.log:
+                x[:, self.dim_to_scale] = np.log(x[:, self.dim_to_scale] + 1.0)
+
             data_out_o.append(x)
 
             # Calculate mask for later debugging
