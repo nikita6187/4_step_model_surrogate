@@ -278,7 +278,7 @@ try:
             print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
 
             # Every 10 iterations get validation score
-            if epoch % 5 == 0:   # TODO: set back to 10!!!!
+            if epoch % 10 == 0:
                 rec_mae = grid_search_runner.do_regr_mae_prt_validation_score_direct_graph(validation_loader, model=gcn,
                                                                                            device=device, verbose=True,
                                                                                            dataset_validation_extras=dataset_validation_extras,
@@ -290,7 +290,6 @@ try:
 
                 # Save model if its good
                 if min(running_maes) == rec_mae:
-                    # TODO: fix this
                     logger.save_model_pickle(gcn, model_appendix=str(index) + "_running_backup")
 
             # Early stopping

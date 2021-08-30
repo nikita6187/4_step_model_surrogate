@@ -130,7 +130,7 @@ Problems -> what happens
 
 
 
-27. Regr is imbalanced to 0, with GCNs struggling with it   ->   try logarithm scaling  -> 
+27. Regr is imbalanced to 0, with GCNs struggling with it   ->   try logarithm scaling  ->  working better (2021_08_30___11_27_22)
 							      ->   try training on non-zero values (>~ 2 veh/h), as we already have model which can classify very well the 0 class -> 
 
 
