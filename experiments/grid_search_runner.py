@@ -4,7 +4,8 @@ import numpy as np
 import itertools
 
 import torch
-from sklearn.metrics import classification_report, mean_absolute_error, mean_squared_error, r2_score
+from sklearn.metrics import classification_report, mean_absolute_error, mean_squared_error, r2_score, \
+    mean_absolute_percentage_error
 from sklearn.metrics import f1_score
 from sklearn.metrics import confusion_matrix
 
@@ -402,7 +403,6 @@ class GridSearchRunner:
                 y_masked = y_masked * output_scaling
 
                 # Mask low values out
-                # TODO: check that it works
                 y_low_mask = y_masked >= mask_below_val
                 y_masked = y_masked[y_low_mask]
                 pred_masked = pred_masked[y_low_mask]
@@ -468,6 +468,7 @@ class GridSearchRunner:
         rec_mse = mean_squared_error(true_outputs_prt, predicted_outputs_prt, squared=True)
         rec_rmse = mean_squared_error(true_outputs_prt, predicted_outputs_prt, squared=False)
         rec_r2 = r2_score(true_outputs_prt, predicted_outputs_prt)
+        rec_mape = mean_absolute_percentage_error(true_outputs_prt, predicted_outputs_prt, )
 
         if verbose:
             # print out MAE, MSE, RMSE, R2
@@ -482,6 +483,7 @@ class GridSearchRunner:
             print("MSE: " + str(rec_mse))
             print("RMSE: " + str(rec_rmse))
             print("R^2: " + str(rec_r2))
+            print("MAPE: " + str(rec_mape))
 
         model.train()
 

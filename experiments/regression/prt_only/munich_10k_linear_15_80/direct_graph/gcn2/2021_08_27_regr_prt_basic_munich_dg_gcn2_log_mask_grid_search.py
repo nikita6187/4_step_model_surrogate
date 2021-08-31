@@ -43,7 +43,7 @@ sys.stdout = logger
 sys.stderr = logger
 
 grid_search_params = {
-    "num_layers": [70, 50],
+    "num_layers": [70],
     "hidden_channels": [512],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
@@ -237,8 +237,6 @@ try:
                   alpha=0.1, theta=1.5).to(device)
         gcn.train()
 
-        # TODO: check everything
-
         criterion1 = torch.nn.MSELoss()
         optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
 
@@ -259,8 +257,7 @@ try:
                 # forward + backward + optimize
                 outputs_prt = gcn(data.to(device))
 
-                # take values which are close to zero, and mask them out
-                # TODO: make sure it works correctly
+                # take values which are <10 veh/h, and mask them out
                 mask_low_vals = data.y[:, 0] > min_pred_val_processed
                 final_mask = torch.logical_and(mask_low_vals, data.mask.to(torch.bool))
 
