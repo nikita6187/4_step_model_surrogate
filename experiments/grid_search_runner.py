@@ -487,7 +487,7 @@ class GridSearchRunner:
 
         model.train()
 
-        return rec_mae
+        return float(rec_mae)
 
     def do_regr_mae_prt_validation_score_direct_graph(self, validation_loader, model, device, output_scaling,
                                                       verbose=True, log_preprocess=True, mask_below_val=0.0,

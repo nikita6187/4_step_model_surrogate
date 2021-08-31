@@ -130,14 +130,14 @@ Problems -> what happens
 
 
 
-27. Regr is imbalanced to 0, with GCNs struggling with it   ->   try logarithm scaling  ->  working better (2021_08_30___11_27_22)
-							      ->   try training on non-zero values (>~ 2 veh/h), as we already have model which can classify very well the 0 class -> 
+27. Regr is imbalanced to 0, with GCNs struggling with it   ->   try logarithm scaling  ->  working better (2021_08_30___15_29_49)
+							      ->   try training on non-zero values (> 10 veh/h), as we already have model which can classify very well the 0 class -> 
+							      ->   try masked with linear scaling (NOT log)
+					
 
 
 
-
-
-
+28. Masked regr with log seems to be overfitting (2021_08_31___09_13_23)   ->  check if its true    -> 
 
 
 

@@ -22,7 +22,7 @@ class DataFinalProcessorScaleOutputManually(DataFinalProcessorBase):
         :param data_in: List of networks, each entry a tuple of
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
 
-        :return: List of networks, each entry a tuple of
+        :return: List of networks, each entry a tuple ofTrue
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         """
 
