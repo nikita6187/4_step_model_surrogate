@@ -49,8 +49,8 @@ grid_search_params = {
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
 # Data hyperparams - NOTE: if change, then refresh cache!!!
-output_scaling_prt = 1000.0
-output_scaling_put = 1000.0
+output_scaling_prt = 250.0
+output_scaling_put = 250.0
 
 
 # DATA FORMAT:
@@ -73,7 +73,7 @@ def load_in_data(indices_check=None):
         "link_prt_capacity": 10000,
         "link_prt_v0": 50.0,
         "link_prt_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
-        "link_put_volume_without_walk": 0.0,  # TODO:     maybe make this the sum of incoming volumes
+        "link_put_volume_without_walk": 0.0,  # TODO:      maybe make this the sum of incoming volumes
         "forward": 0.0,  # TODO: make this smarter
     }
 
@@ -226,7 +226,7 @@ class GCN(torch.nn.Module):
 
 # We want to predict only where target values >10 veh/h
 min_pred_val = 10.0
-min_pred_val_processed = torch.log(torch.tensor(min_pred_val))
+min_pred_val_processed = torch.tensor(min_pred_val) * 1.0 / output_scaling_prt
 
 
 try:
@@ -319,6 +319,6 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')
