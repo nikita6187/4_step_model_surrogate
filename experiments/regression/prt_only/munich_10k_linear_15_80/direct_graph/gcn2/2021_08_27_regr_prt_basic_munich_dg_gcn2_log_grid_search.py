@@ -296,8 +296,8 @@ try:
 
         print('Finished Training in minutes: ' + str((time.time() - training_init_time) / 60.0))
 
-        # Validation, take max of all epochs
-        rec_mae = max(running_maes)
+        # Validation, take min of all epochs
+        rec_mae = float(min(running_maes))
 
         print("Validation final MAE: " + str(rec_mae))
 
