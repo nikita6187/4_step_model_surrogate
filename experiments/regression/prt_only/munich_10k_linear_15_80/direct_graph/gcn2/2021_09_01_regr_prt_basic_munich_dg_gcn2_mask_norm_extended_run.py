@@ -164,7 +164,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 48
+batch_size = 32
 
 # Next data loading
 import torch.nn
@@ -283,7 +283,7 @@ try:
 
             running_loss = running_loss / len(training_loader)
             running_losses.append(float(running_loss))
-            print("Epoch: " + str(299 + epoch) + " running_loss: " + str(running_loss))
+            print("Epoch: " + str(300 + epoch) + " running_loss: " + str(running_loss))
 
             # Every 10 iterations get validation score
             if epoch % 10 == 0:
