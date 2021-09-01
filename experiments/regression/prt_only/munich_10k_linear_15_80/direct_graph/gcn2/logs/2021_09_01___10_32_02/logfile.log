@@ -1,0 +1,23 @@
+Cache Manager: loading from cache
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Press when ready for next visualization in validation. Press "q" to skip the rest. 
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/regression/prt_only/munich_10k_linear_15_80/direct_graph/gcn2/2021_08_27_regr_prt_basic_munich_dg_gcn2_log_explore.py", line 239, in <module>
+    rec_mae = grid_search_runner.do_regr_mae_prt_validation_score_direct_graph(validation_loader, model=gcn,
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/grid_search_runner.py", line 502, in do_regr_mae_prt_validation_score_direct_graph
+    return self._regr_mae_validation_score_direct_graph(dimension=0, validation_loader=validation_loader,
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/grid_search_runner.py", line 461, in _regr_mae_validation_score_direct_graph
+    post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
+  File "/home/nikita/TSE/4_step_model_surrogate/data_importer/DataPostProcessorPyTorchGeo.py", line 95, in visualize_graph_pyvis
+    inp = input('Press when ready for next visualization in validation. Press "q" to skip the rest. \n')
+KeyboardInterrupt

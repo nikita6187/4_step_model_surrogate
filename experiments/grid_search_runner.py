@@ -402,6 +402,9 @@ class GridSearchRunner:
                 pred_masked = pred_masked * output_scaling
                 y_masked = y_masked * output_scaling
 
+                if visualizations:
+                    pred_output_vis = pred_masked.numpy().copy()
+
                 # Mask low values out
                 y_low_mask = y_masked >= mask_below_val
                 y_masked = y_masked[y_low_mask]
@@ -439,7 +442,7 @@ class GridSearchRunner:
                     data_extras["networkx_original"] = post_processing.apply_values_to_networkx_edges(
                         data_extras["networkx_original"],
                         original_edges,
-                        pred_np[data.mask],
+                        np.squeeze(pred_output_vis),
                         "predicted_output")
 
                     post_processing.visualize_graph_pyvis(data_extras["networkx_obj"], logger.visualization_path(),
@@ -451,13 +454,17 @@ class GridSearchRunner:
                                                           node_attribute_to_be_label="is_zone",
                                                           node_attribute_to_be_group="is_zone",
                                                           edge_attribute_weight="predicted_output",
-                                                          heading="Validation Set - Prediction on True Graph")
+                                                          heading="Validation Set - Prediction on True Graph",
+                                                          edge_weight_coefficient=1.0/200,
+                                                          edge_colour_coefficient=1.0/200)
 
                     post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
                                                           node_attribute_to_be_label="is_zone",
                                                           node_attribute_to_be_group="is_zone",
                                                           edge_attribute_weight=vis_edge_attr_weight,
-                                                          heading="Validation Set - Targets on True Graph")
+                                                          heading="Validation Set - Targets on True Graph",
+                                                          edge_weight_coefficient=1.0 / 200,
+                                                          edge_colour_coefficient=1.0 / 200)
 
         # Calculate scores PrT
         true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
