@@ -101,6 +101,11 @@ Problems -> what happens
 							      
 							      
 
+29. Masked regr with linear still not finished training after 300 epochs (2021_08_31___18_12_19)  -> extend training further -> doesn't improve much (2021_09_01___11_07_25) [x]
+
+
+
+
 
 ============================ Archived Problems/Flow ===========================================
 
@@ -148,12 +153,17 @@ Problems -> what happens
 
 
 
-29. Masked regr with linear still not finished training after 300 epochs (2021_08_31___18_12_19)  -> extend training further 
-
 
 
 
 30. Log (non-masked) struggling predicting high values (2021_09_01___10_32_02)   ->  try more feed forward layers
+
+
+
+
+
+31. Data still highly imbalanced towards 0 even with masked versions -> try higher masking threshold
+
 
 
 
