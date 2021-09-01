@@ -171,7 +171,7 @@ from sklearn.metrics import classification_report, f1_score
 
 def training_run(targets_tr, targets_val, targets_test):
     # Note: multioutput classifier crashes on the dataset
-
+    """
     regr = RandomForestClassifier(max_depth=50, max_samples=2000, n_estimators=50, random_state=0, verbose=0, n_jobs=-1)
     regr.fit(training_input_np, targets_tr)
 
@@ -210,10 +210,11 @@ def training_run(targets_tr, targets_val, targets_test):
     print(classification_report(targets_test.flatten(), mlp_test_pred.flatten()))
 
     print("Finished MLP experiments")
+    """
 
     print("Starting majority class experiment")
 
-    most_common_class = np.argmax(np.bincount(targets_tr.flatten()))
+    most_common_class = np.argmax(np.bincount(targets_tr.flatten().astype(int)))
     majority_training_pred = np.ones(targets_tr.shape) * most_common_class
     majority_val_pred = np.ones(targets_val.shape) * most_common_class
     majority_f1 = f1_score(targets_val, majority_val_pred, average='macro')
