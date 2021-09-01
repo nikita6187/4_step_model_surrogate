@@ -1,4 +1,6 @@
+import bz2
 import math
+import pickle
 import time
 import traceback
 
@@ -229,12 +231,18 @@ min_pred_val = 10.0
 min_pred_val_processed = torch.tensor(min_pred_val) * 1.0 / output_scaling_prt
 
 
+# load in model
+with bz2.BZ2File("./logs/2021_08_31___18_12_19/model_0_running_backup.pbz2", 'rb') as handle:
+    gcn = pickle.load(handle)
+
+
+print("Model pre-trained on 300 epochs!")
+
+
 try:
     for idx in range(grid_search_runner.num_permutations):
         index, parameters = grid_search_runner.get_next_permutation()
 
-        gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
-                  alpha=0.1, theta=1.5).to(device)
         gcn.train()
 
         criterion1 = torch.nn.MSELoss()
@@ -275,7 +283,7 @@ try:
 
             running_loss = running_loss / len(training_loader)
             running_losses.append(float(running_loss))
-            print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
+            print("Epoch: " + str(299 + epoch) + " running_loss: " + str(running_loss))
 
             # Every 10 iterations get validation score
             if epoch % 10 == 0:
