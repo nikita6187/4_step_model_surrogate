@@ -49,8 +49,8 @@ grid_search_params = {
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
 # Data hyperparams - NOTE: if change, then refresh cache!!!
-output_scaling_prt = 1000.0
-output_scaling_put = 1000.0
+output_scaling_prt = 500.0
+output_scaling_put = 500.0
 
 
 # DATA FORMAT:
@@ -65,8 +65,8 @@ def load_in_data(indices_check=None):
     them. Should only be done once, as cache manager then makes sure that indices stay the same.
     :return: dataset and meta info
     """
-    # output_scaling_prt = 1000.0
-    # output_scaling_put = 1000.0
+    # output_scaling_prt = 500.0
+    # output_scaling_put = 500.0
 
     default_edge_fill_in_data = {
         "bus_line": True,
@@ -204,10 +204,13 @@ class GCN(torch.nn.Module):
 
         self.linears = torch.nn.ModuleList()
         for layer in range(num_feed_forward):
-            self.linears.append(
+            self.linears.extend([
+                torch.nn.Linear(hidden_channels, hidden_channels),
                 torch.nn.Linear(hidden_channels, hidden_channels)
+                ]
             )
 
+        self.alpha = alpha
         self.lin_prt_final = torch.nn.Linear(hidden_channels, num_output_features_prt)
 
     def forward(self, data):
@@ -224,12 +227,17 @@ class GCN(torch.nn.Module):
             x = conv(x, x_1, edge_index, edge_weight)
             x = x.relu()
 
-        # Do final feed forward
-        for idx in range(len(self.linears)):
+        # Do final residual feed forward
+        for idx in range(0, len(self.linears), 2):
             x = F.dropout(x, p=self.dropout, training=self.training)
             prev_x = x
+
             x = self.linears[idx](x)
-            x = x + prev_x
+            x = x.relu()
+
+            x = self.linears[idx + 1](x)
+            x = (1 - self.alpha) * x + (self.alpha * prev_x)
+
             x = x.relu()
 
         prt_x = self.lin_prt_final(x)
@@ -248,7 +256,7 @@ try:
         index, parameters = grid_search_runner.get_next_permutation()
 
         gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
-                  alpha=0.1, theta=1.5, num_feed_forward=5).to(device)
+                  alpha=0.1, theta=1.5, num_feed_forward=3).to(device)
         gcn.train()
 
         criterion1 = torch.nn.MSELoss()
@@ -333,6 +341,6 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')

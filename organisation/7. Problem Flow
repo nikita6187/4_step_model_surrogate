@@ -161,7 +161,7 @@ Problems -> what happens
 
 
 
-32. (linear + masked) seems to have better prediction than (linear + log + masked) (2021_09_02___09_22_51)   -> focus on linear + masked with higher down scaling (1000) and more feed forward 
+32. (linear + masked) seems to have better prediction than (linear + log + masked) (2021_09_02___09_22_51)   -> focus on linear + masked with higher down scaling (1000) and more feed forward   -> not converging well (2021_09_02___10_15_22)    ->    make lower scaling (500)   
 
 
 
