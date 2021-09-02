@@ -4,6 +4,7 @@ import numpy as np
 import itertools
 
 import torch
+from matplotlib import pyplot as plt
 from sklearn.metrics import classification_report, mean_absolute_error, mean_squared_error, r2_score, \
     mean_absolute_percentage_error
 from sklearn.metrics import f1_score
@@ -353,7 +354,8 @@ class GridSearchRunner:
     def _regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
                                                 output_scaling, log_preprocess=True, mask_below_val=0.0,
                                                 verbose=True, visualizations=False, dataset_validation_extras=None,
-                                                logger=None, vis_edge_attr_weight="link_prt_volume"):
+                                                logger=None, vis_edge_attr_weight="link_prt_volume",
+                                                plot_scatter_pred=False):
         """
         NOTE: THIS IS FOR LINEGRAPH CONVERSION om a regression setting and returns MAE!
         Evaluates a model on the given validation set, looking online at the PrT results (index 0).
@@ -369,6 +371,7 @@ class GridSearchRunner:
         :param visualizations: Set to true to visualize after each example.
         :param dataset_validation_extras: List of dictionaries with extra information, used for visualizations
         :param logger: experiment_logger instance.
+        :param plot_scatter_pred: If set to true, will plot the output vs true labels
         :return: Returns final MAE score.
         """
 
@@ -477,6 +480,15 @@ class GridSearchRunner:
         rec_r2 = r2_score(true_outputs_prt, predicted_outputs_prt)
         rec_mape = mean_absolute_percentage_error(true_outputs_prt, predicted_outputs_prt, )
 
+        if plot_scatter_pred:
+
+            plt.scatter(predicted_outputs_prt, true_outputs_prt, s=0.1, c="black")
+            plt.axline((0, 0), (3000, 3000))
+            plt.xlabel('Predicted Output')
+            plt.ylabel('True output')
+            plt.title("Predicted vs True Output")
+            plt.show()
+
         if verbose:
             # print out MAE, MSE, RMSE, R2
 
@@ -498,7 +510,8 @@ class GridSearchRunner:
 
     def do_regr_mae_prt_validation_score_direct_graph(self, validation_loader, model, device, output_scaling,
                                                       verbose=True, log_preprocess=True, mask_below_val=0.0,
-                                                      visualizations=False, dataset_validation_extras=None, logger=None):
+                                                      visualizations=False, dataset_validation_extras=None, logger=None,
+                                                      plot_scatter_pred=False):
         return self._regr_mae_validation_score_direct_graph(dimension=0, validation_loader=validation_loader,
                                                             model=model,
                                                             visualizations=visualizations,
@@ -507,11 +520,13 @@ class GridSearchRunner:
                                                             vis_edge_attr_weight="link_prt_volume",
                                                             output_scaling=output_scaling,
                                                             log_preprocess=log_preprocess,
-                                                            mask_below_val=mask_below_val)
+                                                            mask_below_val=mask_below_val,
+                                                            plot_scatter_pred=plot_scatter_pred)
 
     def do_regr_mae_put_validation_score_direct_graph(self, validation_loader, model, device, output_scaling,
                                                       verbose=True, log_preprocess=True, mask_below_val=0.0,
-                                                      visualizations=False, dataset_validation_extras=None, logger=None):
+                                                      visualizations=False, dataset_validation_extras=None, logger=None,
+                                                      plot_scatter_pred=False):
         return self._regr_mae_validation_score_direct_graph(dimension=1, validation_loader=validation_loader,
                                                             model=model,
                                                             visualizations=visualizations,
@@ -520,6 +535,7 @@ class GridSearchRunner:
                                                             vis_edge_attr_weight="link_put_volume_without_walk",
                                                             output_scaling=output_scaling,
                                                             log_preprocess=log_preprocess,
-                                                            mask_below_val=mask_below_val)
+                                                            mask_below_val=mask_below_val,
+                                                            plot_scatter_pred=plot_scatter_pred)
 
 
