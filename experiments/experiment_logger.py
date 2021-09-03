@@ -103,13 +103,25 @@ class ExperimentLogger:
         return data
 
     @staticmethod
-    def print_histogram(a, bins=10, width=140):
+    def print_histogram(a, bins=20, width=70):
+
+        if np.max(a) >= 1000:
+            # Create manual bins for traffic count data
+            bins = list(range(0, 2000, 100))
+            num_bins = len(bins) - 1
+        else:
+            # Create automatic bins for everything else
+            bins = bins
+            num_bins = bins
+
         h, b = np.histogram(a, bins)
 
-        for i in range(0, bins):
-            print('{:12.5f}  | {:{width}s} {}'.format(
+        for i in range(0, num_bins):
+            print('{:12.2f}  | {:{width}s} {}'.format(
                 b[i],
                 '#' * int(width * h[i] / np.amax(h)),
                 h[i],
                 width=width))
-        print('{:12.5f}  |'.format(b[bins]))
+        print('{:12.2f}  |'.format(b[num_bins]))
+
+

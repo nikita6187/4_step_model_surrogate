@@ -43,14 +43,14 @@ sys.stdout = logger
 sys.stderr = logger
 
 grid_search_params = {
-    "num_layers": [70, 50],
-    "hidden_channels": [512, 256],
+    "num_layers": [70],
+    "hidden_channels": [512],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
-# Data hyperparams - if change, then refresh cache!
-output_scaling_prt = 2000.0
-output_scaling_put = 2000.0
+# Data hyperparams - NOTE: if change, then refresh cache!!!
+output_scaling_prt = 1.0
+output_scaling_put = 1.0
 
 
 # DATA FORMAT:
@@ -73,7 +73,7 @@ def load_in_data(indices_check=None):
         "link_prt_capacity": 10000,
         "link_prt_v0": 50.0,
         "link_prt_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
-        "link_put_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
+        "link_put_volume_without_walk": 0.0,  # TODO:    maybe make this the sum of incoming volumes
         "forward": 0.0,  # TODO: make this smarter
     }
 
@@ -82,7 +82,7 @@ def load_in_data(indices_check=None):
         "link_type": -1.0,
         "link_length": 0,
         "link_prt_capacity": 0,
-        "link_put_volume": 0.0,
+        "link_put_volume_without_walk": 0.0,
         "link_prt_volume": 0.0,
         "link_prt_v0": 0,
         "forward": -1.0,
@@ -116,11 +116,9 @@ def load_in_data(indices_check=None):
                                                                              'link_prt_t0', 'like_prt_tcur',
                                                                              'link_put_tcur_bus', 'link_put_tcur_walk',
                                                                              'headway',
-                                                                             'link_put_volume_without_walk'])(dataset)
+                                                                             'link_put_volume'])(dataset)
     dataset = DataRawPreProcessorCreateZoneNodes(default_edge_fill_in_data=default_edge_fill_in_data)(dataset)
     dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
-    dataset = DataRawPreProcessorBucketIDEdges({"link_prt_volume": [10, 500, 1000000],
-                                                "link_put_volume": [10, 300, 1000000]})(dataset)
     dataset_pre_directgraph = copy.deepcopy(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset = DataRawPreProcessorAddEdgeDirection()(dataset)
@@ -128,13 +126,14 @@ def load_in_data(indices_check=None):
                                              default_edge_attributes=for_edge_attributes)(dataset)
     dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
     dataset, input_feature_names, output_feature_name = DataNumpyConverter(
-        output_attributes=["link_prt_volume", "link_put_volume"])(dataset, raw_dataset_as_extra=dataset_pre_directgraph)
+        output_attributes=["link_prt_volume", "link_put_volume_without_walk"])(dataset,
+                                                                               raw_dataset_as_extra=dataset_pre_directgraph)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset, plot_data=False)
-    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=0, scaling_factor=1.0 / output_scaling_prt)(
+    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=0, scaling_factor=1.0 / output_scaling_prt, log=True)(
         dataset)  # PrT scale
-    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=1, scaling_factor=1.0 / output_scaling_put)(
+    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=1, scaling_factor=1.0 / output_scaling_put, log=True)(
         dataset)  # PuT scale
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset_training, dataset_validation, dataset_test, valid_indices = DataSplitter(
@@ -163,7 +162,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 32
+batch_size = 48
 
 # Next data loading
 import torch.nn
@@ -225,6 +224,11 @@ class GCN(torch.nn.Module):
         return prt_x
 
 
+# We want to predict only where target values >10 veh/h
+min_pred_val = 10.0
+min_pred_val_processed = torch.log(torch.tensor(min_pred_val))
+
+
 try:
     for idx in range(grid_search_runner.num_permutations):
         index, parameters = grid_search_runner.get_next_permutation()
@@ -232,8 +236,6 @@ try:
         gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
                   alpha=0.1, theta=1.5).to(device)
         gcn.train()
-
-        # TODO: check everything
 
         criterion1 = torch.nn.MSELoss()
         optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
@@ -255,9 +257,13 @@ try:
                 # forward + backward + optimize
                 outputs_prt = gcn(data.to(device))
 
+                # take values which are <10 veh/h, and mask them out
+                mask_low_vals = data.y[:, 0] > min_pred_val_processed
+                final_mask = torch.logical_and(mask_low_vals, data.mask.to(torch.bool))
+
                 # Apply mask
-                outputs_prt = outputs_prt[data.mask.to(torch.bool), :]
-                y = torch.reshape(data.y[:, 0], shape=(-1,))[data.mask.to(torch.bool)]
+                outputs_prt = torch.squeeze(outputs_prt[final_mask, :])
+                y = data.y[:, 0][final_mask]
 
                 loss_prt = criterion1(outputs_prt, y)
                 loss = loss_prt
@@ -277,9 +283,16 @@ try:
                                                                                            device=device, verbose=True,
                                                                                            dataset_validation_extras=dataset_validation_extras,
                                                                                            logger=logger,
-                                                                                           visualizations=False)
+                                                                                           visualizations=False,
+                                                                                           output_scaling=output_scaling_prt,
+                                                                                           log_preprocess=True,
+                                                                                           mask_below_val=min_pred_val)
                 running_maes.append(rec_mae)
                 print("Current MAE score: " + str(rec_mae))
+
+                # Save model if its good
+                if min(running_maes) == rec_mae:
+                    logger.save_model_pickle(gcn, model_appendix=str(index) + "_running_backup")
 
             # Early stopping
             if len(running_losses) > 2 * num_epochs_no_improvement:
@@ -292,8 +305,8 @@ try:
 
         print('Finished Training in minutes: ' + str((time.time() - training_init_time) / 60.0))
 
-        # Validation, take max of all epochs
-        rec_mae = max(running_maes)
+        # Validation, take min of all epochs
+        rec_mae = float(min(running_maes))
 
         print("Validation final MAE: " + str(rec_mae))
 

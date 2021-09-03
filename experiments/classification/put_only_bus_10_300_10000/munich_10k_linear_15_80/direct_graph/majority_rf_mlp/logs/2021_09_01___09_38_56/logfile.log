@@ -1,0 +1,63 @@
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID Edges: Creating buckets and transforming IDs for data.
+DataRawPreProcessorAddEdgeDirection: Adding edge directions
+DataRawPreProcessorDirectGraph: Starting direct graph conversion
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 0.0
+Standardizing inputs
+Splitting Dataset
+Size of train dataset: 6398
+Size of validation dataset: 1600
+Size of test dataset: 2000
+Finished Loading data in!
+DataHelper: splitting nodes
+DataHelper: splitting nodes
+DataHelper: splitting nodes
+Finished loading in dataset
+Final preparations
+Starting RF experiments
+==================== PuT =============================
+Starting majority class experiment
+Majority Validation scores:
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+         0.0       0.73      1.00      0.85    144655
+         1.0       0.00      0.00      0.00     28831
+         2.0       0.00      0.00      0.00     23812
+
+    accuracy                           0.73    197298
+   macro avg       0.24      0.33      0.28    197298
+weighted avg       0.54      0.73      0.62    197298
+
+Majority Test scores:
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+         0.0       0.82      1.00      0.90    298495
+         1.0       0.00      0.00      0.00     35239
+         2.0       0.00      0.00      0.00     29476
+
+    accuracy                           0.82    363210
+   macro avg       0.27      0.33      0.30    363210
+weighted avg       0.68      0.82      0.74    363210
+
+Finished majority class experiment
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/put_only_bus_10_300_10000/munich_10k_linear_15_80/direct_graph/majority_rf_mlp/2021_08_26_class_put_bus_basic_munich_lg_rf_mlp_majority.py", line 239, in <module>
+    put_rf_f1, put_majority_f1, put_mlp_f1 = training_run(training_target_np_full[:, 1], validation_target_np_full[:, 1],
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/put_only_bus_10_300_10000/munich_10k_linear_15_80/direct_graph/majority_rf_mlp/2021_08_26_class_put_bus_basic_munich_lg_rf_mlp_majority.py", line 235, in training_run
+    return rf_test_f1, majority_test_f1, mlp_test_f1
+NameError: name 'rf_test_f1' is not defined

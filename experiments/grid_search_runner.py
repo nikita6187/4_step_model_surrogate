@@ -4,11 +4,14 @@ import numpy as np
 import itertools
 
 import torch
-from sklearn.metrics import classification_report, mean_absolute_error, mean_squared_error, r2_score
+from matplotlib import pyplot as plt
+from sklearn.metrics import classification_report, mean_absolute_error, mean_squared_error, r2_score, \
+    mean_absolute_percentage_error
 from sklearn.metrics import f1_score
 from sklearn.metrics import confusion_matrix
 
 from data_importer.DataPostProcessorPyTorchGeo import DataPostProcessorPyTorchGeo
+from experiments.experiment_logger import ExperimentLogger
 
 
 class GridSearchRunner:
@@ -349,9 +352,10 @@ class GridSearchRunner:
                                                       vis_edge_attr_weight="link_put_volume_without_walk")
 
     def _regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
-                                                vis_output_scaling=None,
+                                                output_scaling, log_preprocess=True, mask_below_val=0.0,
                                                 verbose=True, visualizations=False, dataset_validation_extras=None,
-                                                logger=None, vis_edge_attr_weight="link_prt_volume"):
+                                                logger=None, vis_edge_attr_weight="link_prt_volume",
+                                                plot_scatter_pred=False):
         """
         NOTE: THIS IS FOR LINEGRAPH CONVERSION om a regression setting and returns MAE!
         Evaluates a model on the given validation set, looking online at the PrT results (index 0).
@@ -359,11 +363,15 @@ class GridSearchRunner:
         :param validation_loader: loader instance with validation data, contains both PrT (index 0), and PuT (index 1).
         :param model: Assumes that PrT is output
         :param device: Pytorch device instance
-        :param vis_output_scaling: The scaling factor to apply to outputs.
+        :param output_scaling: The scaling factor to apply to outputs.
+        :param log_preprocess: Whether a log preprocess was used. If set to true, values will be exponentiated before
+        error calculation. This ensures that the error values are in veh/h units.
+        :param mask_below_val: All target values below this value will be masked out as well. Value should be in veh/h.
         :param verbose: True for more information
         :param visualizations: Set to true to visualize after each example.
         :param dataset_validation_extras: List of dictionaries with extra information, used for visualizations
         :param logger: experiment_logger instance.
+        :param plot_scatter_pred: If set to true, will plot the output vs true labels
         :return: Returns final MAE score.
         """
 
@@ -378,25 +386,38 @@ class GridSearchRunner:
         with torch.no_grad():
             for idx, data in zip(range(len(validation_loader)), validation_loader):
                 # Do prediction on validation set
-                out = model(data.to(device))
+                pred = model(data.to(device))
 
-                _, pred = out.max(dim=1)
                 pred = pred.cpu()
                 data = data.cpu()
                 y = data.y[:, dimension]
 
                 data.mask = data.mask.to(torch.bool)
+
+                # Apply post processing
                 pred_masked = pred[data.mask]
                 y_masked = y[data.mask]
+
+                if log_preprocess:
+                    pred_masked = np.exp(pred_masked) - 1.0
+                    y_masked = np.exp(y_masked) - 1.0
+
+                pred_masked = pred_masked * output_scaling
+                y_masked = y_masked * output_scaling
+
+                if visualizations:
+                    pred_output_vis = pred_masked.numpy().copy()
+
+                # Mask low values out
+                y_low_mask = y_masked >= mask_below_val
+                y_masked = y_masked[y_low_mask]
+                pred_masked = pred_masked[y_low_mask]
 
                 predicted_outputs_prt.append(pred_masked)
                 true_outputs_prt.append(y_masked)
 
                 # Do visualizations
                 if visualizations:
-
-                    # Do basic checks for setup
-                    assert vis_output_scaling is not None, "Visualization: need output scaling"
 
                     # Do post processing viz
                     data_extras = dataset_validation_extras[idx]
@@ -424,7 +445,7 @@ class GridSearchRunner:
                     data_extras["networkx_original"] = post_processing.apply_values_to_networkx_edges(
                         data_extras["networkx_original"],
                         original_edges,
-                        pred_np[data.mask],
+                        np.squeeze(pred_output_vis),
                         "predicted_output")
 
                     post_processing.visualize_graph_pyvis(data_extras["networkx_obj"], logger.visualization_path(),
@@ -436,13 +457,17 @@ class GridSearchRunner:
                                                           node_attribute_to_be_label="is_zone",
                                                           node_attribute_to_be_group="is_zone",
                                                           edge_attribute_weight="predicted_output",
-                                                          heading="Validation Set - Prediction on True Graph")
+                                                          heading="Validation Set - Prediction on True Graph",
+                                                          edge_weight_coefficient=1.0/200,
+                                                          edge_colour_coefficient=1.0/200)
 
                     post_processing.visualize_graph_pyvis(data_extras["networkx_original"], logger.visualization_path(),
                                                           node_attribute_to_be_label="is_zone",
                                                           node_attribute_to_be_group="is_zone",
                                                           edge_attribute_weight=vis_edge_attr_weight,
-                                                          heading="Validation Set - Targets on True Graph")
+                                                          heading="Validation Set - Targets on True Graph",
+                                                          edge_weight_coefficient=1.0 / 200,
+                                                          edge_colour_coefficient=1.0 / 200)
 
         # Calculate scores PrT
         true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
@@ -453,38 +478,64 @@ class GridSearchRunner:
         rec_mse = mean_squared_error(true_outputs_prt, predicted_outputs_prt, squared=True)
         rec_rmse = mean_squared_error(true_outputs_prt, predicted_outputs_prt, squared=False)
         rec_r2 = r2_score(true_outputs_prt, predicted_outputs_prt)
+        rec_mape = mean_absolute_percentage_error(true_outputs_prt, predicted_outputs_prt, )
+
+        if plot_scatter_pred:
+
+            plt.scatter(predicted_outputs_prt, true_outputs_prt, s=0.1, c="black")
+            plt.axline((0, 0), (3000, 3000))
+            plt.xlabel('Predicted Output')
+            plt.ylabel('True output')
+            plt.title("Predicted vs True Output")
+            plt.show()
 
         if verbose:
             # print out MAE, MSE, RMSE, R2
+
+            print("True outputs")
+            ExperimentLogger.print_histogram(true_outputs_prt)
+
+            print("Predicted outputs")
+            ExperimentLogger.print_histogram(predicted_outputs_prt)
+
             print("MAE: " + str(rec_mae))
             print("MSE: " + str(rec_mse))
             print("RMSE: " + str(rec_rmse))
             print("R^2: " + str(rec_r2))
+            print("MAPE: " + str(rec_mape))
 
         model.train()
 
-        return rec_mae
+        return float(rec_mae)
 
-    def do_regr_mae_prt_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
+    def do_regr_mae_prt_validation_score_direct_graph(self, validation_loader, model, device, output_scaling,
+                                                      verbose=True, log_preprocess=True, mask_below_val=0.0,
                                                       visualizations=False, dataset_validation_extras=None, logger=None,
-                                                      vis_output_scaling=None):
+                                                      plot_scatter_pred=False):
         return self._regr_mae_validation_score_direct_graph(dimension=0, validation_loader=validation_loader,
                                                             model=model,
                                                             visualizations=visualizations,
                                                             dataset_validation_extras=dataset_validation_extras,
                                                             logger=logger, device=device, verbose=verbose,
                                                             vis_edge_attr_weight="link_prt_volume",
-                                                            vis_output_scaling=vis_output_scaling)
+                                                            output_scaling=output_scaling,
+                                                            log_preprocess=log_preprocess,
+                                                            mask_below_val=mask_below_val,
+                                                            plot_scatter_pred=plot_scatter_pred)
 
-    def do_regr_mae_put_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
+    def do_regr_mae_put_validation_score_direct_graph(self, validation_loader, model, device, output_scaling,
+                                                      verbose=True, log_preprocess=True, mask_below_val=0.0,
                                                       visualizations=False, dataset_validation_extras=None, logger=None,
-                                                      vis_output_scaling=None):
+                                                      plot_scatter_pred=False):
         return self._regr_mae_validation_score_direct_graph(dimension=1, validation_loader=validation_loader,
                                                             model=model,
                                                             visualizations=visualizations,
                                                             dataset_validation_extras=dataset_validation_extras,
                                                             logger=logger, device=device, verbose=verbose,
                                                             vis_edge_attr_weight="link_put_volume_without_walk",
-                                                            vis_output_scaling=vis_output_scaling)
+                                                            output_scaling=output_scaling,
+                                                            log_preprocess=log_preprocess,
+                                                            mask_below_val=mask_below_val,
+                                                            plot_scatter_pred=plot_scatter_pred)
 
 

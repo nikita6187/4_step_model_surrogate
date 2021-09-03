@@ -128,11 +128,13 @@ def load_in_data(indices_check=None):
     data_helper = DataHelper()
     training_input, training_target = data_helper.split_nodes_orginal_edges(dataset_training)
     validation_input, validation_target = data_helper.split_nodes_orginal_edges(dataset_validation)
+    test_input, test_target = data_helper.split_nodes(dataset_test)
 
     print("Finished loading in dataset")
 
     return training_input, training_target, validation_input, validation_target, input_feature_names, \
-        output_feature_name, valid_indices
+           output_feature_name, valid_indices, test_input, test_target
+
 
 """
 cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
@@ -145,8 +147,7 @@ cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_1
                              dataset_cache_folder_path="linux")
 valid_indices = cache_manager.load_check_indices()
 training_input, training_target, validation_input, validation_target, input_feature_names, \
-       output_feature_name, valid_indices = load_in_data(valid_indices)
-
+output_feature_name, valid_indices, test_input, test_target = load_in_data(valid_indices)
 
 print("Final preparations")
 
@@ -156,8 +157,10 @@ training_target_np_full = np.asarray(training_target)
 validation_input_np = np.asarray(validation_input)
 validation_target_np_full = np.asarray(validation_target)
 
+test_input_np = np.asarray(test_input)
+test_target_np_full = np.asarray(test_target)
 
-print("Starting experiments")
+print("Starting RF experiments")
 
 # ML model here
 from sklearn.ensemble import RandomForestClassifier
@@ -166,10 +169,9 @@ from sklearn.metrics import accuracy_score
 from sklearn.metrics import classification_report, f1_score
 
 
-def training_run(targets_tr, targets_val):
-
+def training_run(targets_tr, targets_val, targets_test):
     # Note: multioutput classifier crashes on the dataset
-
+    """
     regr = RandomForestClassifier(max_depth=50, max_samples=2000, n_estimators=50, random_state=0, verbose=0, n_jobs=-1)
     regr.fit(training_input_np, targets_tr)
 
@@ -179,12 +181,14 @@ def training_run(targets_tr, targets_val):
     training_pred = regr.predict(training_input_np)
     val_pred = regr.predict(validation_input_np)
     rf_f1 = f1_score(targets_val, val_pred, average='macro')
+    rf_test_pred = regr.predict(test_input_np)
 
     print("Validation scores:")
     print(classification_report(targets_val.flatten(), pred.flatten()))
 
-    # print("Training scores:")
-    # print(classification_report(targets_tr.flatten(), training_pred.flatten()))
+    print("Test scores:")
+    rf_test_f1 = f1_score(targets_test, rf_test_pred, average='macro')
+    print(classification_report(targets_test.flatten(), rf_test_pred.flatten()))
 
     print("Finished RF experiment")
 
@@ -196,11 +200,17 @@ def training_run(targets_tr, targets_val):
     mlp_training_pred = mlp_regr.predict(training_input_np)
     mlp_val_pred = mlp_regr.predict(validation_input_np)
     mlp_f1 = f1_score(targets_val, mlp_pred, average='macro')
+    mlp_test_pred = mlp_regr.predict(test_input_np)
 
     print("Validation scores:")
     print(classification_report(targets_val.flatten(), mlp_val_pred.flatten()))
 
+    print("Test scores:")
+    mlp_test_f1 = f1_score(targets_test, mlp_test_pred, average='macro')
+    print(classification_report(targets_test.flatten(), mlp_test_pred.flatten()))
+
     print("Finished MLP experiments")
+    """
 
     print("Starting majority class experiment")
 
@@ -208,20 +218,26 @@ def training_run(targets_tr, targets_val):
     majority_training_pred = np.ones(targets_tr.shape) * most_common_class
     majority_val_pred = np.ones(targets_val.shape) * most_common_class
     majority_f1 = f1_score(targets_val, majority_val_pred, average='macro')
+    majority_test_pred = np.ones(targets_test.shape) * most_common_class
 
     print("Majority Validation scores:")
     print(classification_report(targets_val.flatten(), majority_val_pred.flatten()))
+
+    print("Majority Test scores:")
+    majority_test_f1 = f1_score(targets_test, majority_test_pred, average='macro')
+    print(classification_report(targets_test.flatten(), majority_test_pred.flatten()))
 
     # print("Majority Training scores:")
     # print(classification_report(targets_tr.flatten(), majority_training_pred.flatten()))
 
     print("Finished majority class experiment")
 
-    return rf_f1, majority_f1, mlp_f1
+    return rf_test_f1, majority_test_f1, mlp_test_f1
 
 
 print("==================== PuT =============================")
-put_rf_f1, put_majority_f1, put_mlp_f1 = training_run(training_target_np_full[:, 1], validation_target_np_full[:, 1])
+put_rf_f1, put_majority_f1, put_mlp_f1 = training_run(training_target_np_full[:, 1], validation_target_np_full[:, 1],
+                                                      test_target_np_full[:, 1])
 
 
 print("Final RF F1: " + str(put_rf_f1))
