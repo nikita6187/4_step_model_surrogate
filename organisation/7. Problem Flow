@@ -111,6 +111,15 @@ Problems -> what happens
 
 
 
+30. Log (non-masked) struggling predicting high values (2021_09_01___10_32_02)   ->  try more feed forward layers with higher down scaling (500)  -> doesn't help (2021_09_02___14_48_39) [X]
+
+
+
+
+32. (linear + masked) seems to have better prediction than (linear + log + masked) (2021_09_02___09_22_51)   -> focus on linear + masked with higher down scaling (1000) and more feed forward   -> not converging well (2021_09_02___10_15_22)    ->    make lower scaling (500)   -> doesn't help (2021_09_02___14_48_39) [X]
+
+
+
 
 ============================ Archived Problems/Flow ===========================================
 
@@ -149,11 +158,6 @@ Problems -> what happens
 
 
 
-30. Log (non-masked) struggling predicting high values (2021_09_01___10_32_02)   ->  try more feed forward layers with higher down scaling (200)
-
-
-
-
 
 31. Data still highly imbalanced towards 0 even with masked versions -> try higher masking threshold
 
@@ -161,16 +165,13 @@ Problems -> what happens
 
 
 
-32. (linear + masked) seems to have better prediction than (linear + log + masked) (2021_09_02___09_22_51)   -> focus on linear + masked with higher down scaling (1000) and more feed forward   -> not converging well (2021_09_02___10_15_22)    ->    make lower scaling (500)   
+
+33. regr having problems modelling output -> try graph norm instead of dropout
 
 
 
 
-33. regr having problems modelling output -> maybe try activation function at the end (relu?)
-
-
-
-
+34. for regression there are high outliers -> remove them from training/evaluation (i.e. upper bound)
 
 
 

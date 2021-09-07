@@ -48,10 +48,6 @@ grid_search_params = {
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
-# Data hyperparams - NOTE: if change, then refresh cache!!!
-output_scaling_prt = 250.0
-output_scaling_put = 250.0
-
 
 # DATA FORMAT:
 # Node attrs to use as input: x_coord, y_coord, is_zone, employed_car, employed_no_car, workplaces,
@@ -65,6 +61,9 @@ def load_in_data(indices_check=None):
     them. Should only be done once, as cache manager then makes sure that indices stay the same.
     :return: dataset and meta info
     """
+
+    output_scaling_prt = 250.0
+    output_scaling_put = 250.0
 
     default_edge_fill_in_data = {
         "bus_line": True,
@@ -150,19 +149,19 @@ def load_in_data(indices_check=None):
     print("Finished loading in dataset")
 
     return dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, \
-           input_feature_names, output_feature_name, valid_indices
+           input_feature_names, output_feature_name, valid_indices, output_scaling_prt, output_scaling_put
 
 
 cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
                              dataset_cache_folder_path="linux")
 dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
-output_feature_name, valid_indices = cache_manager(load_in_data)
+    output_feature_name, valid_indices, output_scaling_prt, output_scaling_put = cache_manager(load_in_data)
 cache_manager.save_check_indices(valid_indices)
 
 # GCN model here
 
 # First hyperparams
-batch_size = 48
+batch_size = 12
 
 # Next data loading
 import torch.nn
@@ -214,10 +213,8 @@ class GCN(torch.nn.Module):
             norm = self.convs[idx]
             conv = self.convs[idx + 1]
 
-            batch = data.batch   # TODO: check if this works
-
-            x = norm(x, batch=)   # TODO: check if this is correct placement!
             x = conv(x, x_1, edge_index, edge_weight)
+            x = norm(x, batch=data.batch)
             x = x.relu()
 
         prt_x = self.lin_prt_1(x)
@@ -243,7 +240,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.MSELoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.007)
 
         # Training
         running_loss = 0.0

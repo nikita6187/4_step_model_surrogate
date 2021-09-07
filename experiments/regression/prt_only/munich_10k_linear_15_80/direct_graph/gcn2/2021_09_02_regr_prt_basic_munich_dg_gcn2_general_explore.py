@@ -60,6 +60,7 @@ output_scaling_put = 100
 # Edge attrs to use as input: bus_line, link_type, link_length, link_prt_capacity, link_prt_v0, forward, x_dir, y_dir
 # Output: edge att 'link_prt_volume'
 
+
 def load_in_data(indices_check=None):
     """
     :param indices_check: Tuple of three lists [train_indices, valid_indices, test_indices]. If none, then generates
@@ -67,8 +68,8 @@ def load_in_data(indices_check=None):
     :return: dataset and meta info
     """
 
-    # output_scaling_prt = 100
-    # output_scaling_put = 100
+    output_scaling_prt = 250.0
+    output_scaling_put = 250.0
 
     default_edge_fill_in_data = {
         "bus_line": True,
@@ -135,9 +136,9 @@ def load_in_data(indices_check=None):
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
     dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset, plot_data=False)
-    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=0, scaling_factor=1.0 / output_scaling_prt, log=True)(
+    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=0, scaling_factor=1.0 / output_scaling_prt, log=False)(
         dataset)  # PrT scale
-    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=1, scaling_factor=1.0 / output_scaling_put, log=True)(
+    dataset = DataFinalProcessorScaleOutputManually(dim_to_scale=1, scaling_factor=1.0 / output_scaling_put, log=False)(
         dataset)  # PuT scale
     dataset = DataFinalProcessorGraphHistogram()(dataset)
     dataset_training, dataset_validation, dataset_test, valid_indices = DataSplitter(
@@ -154,13 +155,13 @@ def load_in_data(indices_check=None):
     print("Finished loading in dataset")
 
     return dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, \
-           input_feature_names, output_feature_name, valid_indices
+           input_feature_names, output_feature_name, valid_indices, output_scaling_prt, output_scaling_put
 
 
 cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
                              dataset_cache_folder_path="linux")
 dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
-output_feature_name, valid_indices = cache_manager(load_in_data)
+    output_feature_name, valid_indices, output_scaling_prt, output_scaling_put = cache_manager(load_in_data)
 cache_manager.save_check_indices(valid_indices)
 
 
@@ -178,7 +179,7 @@ batch_size = 32
 import torch.nn
 import torch_geometric
 from torch_geometric.data import DataLoader
-from torch_geometric.nn import GCN2Conv
+from torch_geometric.nn import GCN2Conv, GraphNorm
 import torch.nn.functional as F
 import torch.optim
 from sklearn.metrics import classification_report
@@ -203,9 +204,10 @@ class GCN(torch.nn.Module):
         self.convs = torch.nn.ModuleList()
 
         for layer in range(num_layers):
-            self.convs.append(
+            self.convs.extend([
+                GraphNorm(hidden_channels),
                 GCN2Conv(hidden_channels, alpha=alpha, theta=theta, layer=layer + 1, shared_weights=True,
-                         normalize=True)
+                         normalize=True)]
             )
 
         self.dropout = dropout
@@ -218,11 +220,13 @@ class GCN(torch.nn.Module):
 
         x = x_1 = self.lin1(x_0)
 
-        for idx in range(0, len(self.convs), 1):
-            conv = self.convs[idx]
+        for idx in range(0, len(self.convs), 2):
 
-            x = F.dropout(x, p=self.dropout, training=self.training)
+            norm = self.convs[idx]
+            conv = self.convs[idx + 1]
+
             x = conv(x, x_1, edge_index, edge_weight)
+            x = norm(x, batch=data.batch)
             x = x.relu()
 
         prt_x = self.lin_prt_1(x)
@@ -235,7 +239,7 @@ class GCN(torch.nn.Module):
 
 
 # load in model
-with bz2.BZ2File("./logs/2021_09_01___16_15_18/model_0_running_backup.pbz2", 'rb') as handle:
+with bz2.BZ2File("./logs/2021_09_06___19_37_53/model_0_running_backup.pbz2", 'rb') as handle:
     gcn = pickle.load(handle)
 
 rec_mae = grid_search_runner.do_regr_mae_prt_validation_score_direct_graph(validation_loader, model=gcn,
