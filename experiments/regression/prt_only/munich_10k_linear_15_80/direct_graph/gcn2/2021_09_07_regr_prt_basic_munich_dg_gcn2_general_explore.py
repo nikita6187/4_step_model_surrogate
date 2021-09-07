@@ -50,9 +50,6 @@ grid_search_params = {
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
-output_scaling_prt = 100
-output_scaling_put = 100
-
 
 # DATA FORMAT:
 # Node attrs to use as input: x_coord, y_coord, is_zone, employed_car, employed_no_car, workplaces,
@@ -248,7 +245,7 @@ rec_mae = grid_search_runner.do_regr_mae_prt_validation_score_direct_graph(valid
                                                                            logger=logger,
                                                                            visualizations=False,
                                                                            output_scaling=output_scaling_prt,
-                                                                           log_preprocess=True,
+                                                                           log_preprocess=False,
                                                                            mask_below_val=min_pred_val,
                                                                            plot_scatter_pred=True)
 
