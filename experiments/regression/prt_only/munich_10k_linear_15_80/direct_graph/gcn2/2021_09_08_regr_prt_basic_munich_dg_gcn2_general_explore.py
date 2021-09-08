@@ -244,7 +244,7 @@ rec_mae = grid_search_runner.do_regr_mae_prt_validation_score_direct_graph(valid
                                                                            device=device, verbose=True,
                                                                            dataset_validation_extras=dataset_validation_extras,
                                                                            logger=logger,
-                                                                           visualizations=False,
+                                                                           visualizations=True,
                                                                            output_scaling=output_scaling_prt,
                                                                            log_preprocess=False,
                                                                            mask_below_val=min_pred_val,
