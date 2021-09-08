@@ -193,7 +193,7 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 class GCN(torch.nn.Module):
 
-    def __init__(self, hidden_channels, num_layers, alpha, theta, dropout=0.5):
+    def __init__(self, hidden_channels, num_layers, alpha, theta, dropout=0.25):
         super(GCN, self).__init__()
 
         self.lin1 = torch.nn.Linear(num_input_features, hidden_channels)
@@ -222,6 +222,7 @@ class GCN(torch.nn.Module):
             norm = self.convs[idx]
             conv = self.convs[idx + 1]
 
+            x = F.dropout(x, p=self.dropout, training=self.training)
             x = conv(x, x_1, edge_index, edge_weight)
             x = norm(x, batch=data.batch)
             x = x.relu()
@@ -236,7 +237,7 @@ class GCN(torch.nn.Module):
 
 
 # load in model
-with bz2.BZ2File("./logs/2021_09_06___19_37_53/model_0_running_backup.pbz2", 'rb') as handle:
+with bz2.BZ2File("./logs/2021_09_07___18_53_46/model_0.pbz2", 'rb') as handle:
     gcn = pickle.load(handle)
 
 rec_mae = grid_search_runner.do_regr_mae_prt_validation_score_direct_graph(validation_loader, model=gcn,

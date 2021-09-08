@@ -491,7 +491,7 @@ class GridSearchRunner:
             plt.show()
 
             # Next residual plot
-            plt.scatter(predicted_outputs_prt, true_outputs_prt - predicted_outputs_prt, s=0.1, c="black")
+            plt.scatter(predicted_outputs_prt, true_outputs_prt - np.squeeze(predicted_outputs_prt), s=0.1, c="black")
             plt.xlabel('Predicted Outputs')
             plt.ylabel('Residual')
             plt.title("Residual Plot")
