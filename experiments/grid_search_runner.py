@@ -482,11 +482,19 @@ class GridSearchRunner:
 
         if plot_scatter_pred:
 
+            # First predicted vs true output
             plt.scatter(predicted_outputs_prt, true_outputs_prt, s=0.1, c="black")
             plt.axline((0, 0), (3000, 3000))
             plt.xlabel('Predicted Output')
             plt.ylabel('True output')
             plt.title("Predicted vs True Output")
+            plt.show()
+
+            # Next residual plot
+            plt.scatter(predicted_outputs_prt, true_outputs_prt - predicted_outputs_prt, s=0.1, c="black")
+            plt.xlabel('Predicted Outputs')
+            plt.ylabel('Residual')
+            plt.title("Residual Plot")
             plt.show()
 
         if verbose:

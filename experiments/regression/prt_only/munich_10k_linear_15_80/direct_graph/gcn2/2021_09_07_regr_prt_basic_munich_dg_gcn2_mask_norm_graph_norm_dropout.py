@@ -184,7 +184,7 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 class GCN(torch.nn.Module):
 
-    def __init__(self, hidden_channels, num_layers, alpha, theta, dropout=0.5):
+    def __init__(self, hidden_channels, num_layers, alpha, theta, dropout=0.25):
         super(GCN, self).__init__()
 
         self.lin1 = torch.nn.Linear(num_input_features, hidden_channels)
