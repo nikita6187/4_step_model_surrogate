@@ -193,7 +193,7 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 class GCN(torch.nn.Module):
 
-    def __init__(self, hidden_channels, num_layers, alpha, theta, dropout=0.25):
+    def __init__(self, hidden_channels, num_layers, alpha, theta, num_feed_forward, dropout=0.25):
         super(GCN, self).__init__()
 
         self.lin1 = torch.nn.Linear(num_input_features, hidden_channels)
@@ -207,9 +207,17 @@ class GCN(torch.nn.Module):
                          normalize=True)]
             )
 
+        self.linears = torch.nn.ModuleList()
+        for layer in range(num_feed_forward):
+            self.linears.extend([
+                torch.nn.Linear(hidden_channels, hidden_channels),
+                torch.nn.Linear(hidden_channels, hidden_channels)
+            ]
+            )
+
         self.dropout = dropout
-        self.lin_prt_1 = torch.nn.Linear(hidden_channels, hidden_channels)
-        self.lin_prt_2 = torch.nn.Linear(hidden_channels, num_output_features_prt)
+        self.alpha = alpha
+        self.lin_prt_final = torch.nn.Linear(hidden_channels, num_output_features_prt)
 
     def forward(self, data):
 
@@ -227,17 +235,26 @@ class GCN(torch.nn.Module):
             x = norm(x, batch=data.batch)
             x = x.relu()
 
-        prt_x = self.lin_prt_1(x)
-        prt_x = prt_x.relu()
-        prt_x = self.lin_prt_2(prt_x)
+        # Do final residual feed forward
+        for idx in range(0, len(self.linears), 2):
 
+            prev_x = x
+            x = self.linears[idx](x)
+            x = x.relu()
+
+            x = self.linears[idx + 1](x)
+            x = (1 - self.alpha) * x + (self.alpha * prev_x)
+
+            x = x.relu()
+
+        prt_x = self.lin_prt_final(x)
         # Don't do any non-linear transformations due to regression problem setting
 
         return prt_x
 
 
 # load in model
-with bz2.BZ2File("./logs/2021_09_07___18_53_46/model_0.pbz2", 'rb') as handle:
+with bz2.BZ2File("./logs/2021_09_08___11_48_36/model_0_running_backup.pbz2", 'rb') as handle:
     gcn = pickle.load(handle)
 
 rec_mae = grid_search_runner.do_regr_mae_prt_validation_score_direct_graph(validation_loader, model=gcn,
