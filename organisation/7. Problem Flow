@@ -153,7 +153,10 @@ Problems -> what happens
 
 
 
+31. Data still highly imbalanced towards 0 even with masked versions -> try hierachical classification + regression
 
+
+34. for regression there are high outliers -> try hierachical classification + regression
 
 
 
@@ -167,15 +170,7 @@ Problems -> what happens
 
 
 
-31. Data still highly imbalanced towards 0 even with masked versions -> try higher masking threshold
 
-
-
-
-
-
-
-34. for regression there are high outliers -> remove them from training/evaluation (i.e. upper bound)
 
 
 
