@@ -167,10 +167,11 @@ print("Starting RF experiments")
 # ML model here
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.multioutput import MultiOutputClassifier
-from sklearn.metrics import accuracy_score, mean_absolute_error
+from sklearn.metrics import accuracy_score, mean_absolute_error, r2_score
 from sklearn.metrics import classification_report, f1_score
 
 mask_below_val = 10.0
+mask_below_val_processed = mask_below_val/output_scaling_prt
 
 
 def scale_appr(y_masked, pred_masked, log_preprocess=False):
@@ -203,15 +204,17 @@ def training_run(targets_tr, targets_val, targets_test):
     rf_test_pred = regr.predict(test_input_np)
     rf_test_targets, rf_test_pred = scale_appr(targets_test, rf_test_pred)
     rf_test_f1 = mean_absolute_error(rf_test_targets, rf_test_pred)
+    rf_test_r2 = r2_score(rf_test_targets, rf_test_pred)
 
     print("True outputs")
     ExperimentLogger.print_histogram(rf_test_targets)
     print("Predicted outputs")
     ExperimentLogger.print_histogram(rf_test_pred)
     print("MAE: " + str(rf_test_f1))
+    print("R^2: " + str(rf_test_r2))
 
     print("Finished RF experiment")
-
+    """
     print("Starting MLP experiments")
     mlp_regr = MLPRegressor(verbose=True, random_state=0, n_iter_no_change=3, hidden_layer_sizes=(100, 100, 100))
     mlp_regr.fit(training_input_np, targets_tr)
@@ -219,22 +222,26 @@ def training_run(targets_tr, targets_val, targets_test):
     mlp_test_pred = mlp_regr.predict(test_input_np)
     mlp_test_targets, mlp_test_pred = scale_appr(targets_test, mlp_test_pred)
     mlp_test_f1 = mean_absolute_error(mlp_test_targets, mlp_test_pred)
+    mlp_test_r2 = r2_score(mlp_test_targets, mlp_test_pred)
 
     print("Test scores:")
     ExperimentLogger.print_histogram(mlp_test_pred)
     print("MLP MAE: " + str(mlp_test_f1))
+    print("R^2: " + str(mlp_test_r2))
 
     print("Finished MLP experiments")
-
+    """
     print("Starting 0-Model class experiment")
 
-    most_common_class = np.mean(targets_tr)
+    most_common_class = np.mean(targets_tr[targets_tr > mask_below_val_processed])
     majority_test_pred = np.ones(targets_test.shape) * most_common_class
     majority_test_targets, majority_test_pred = scale_appr(targets_test, majority_test_pred)
     majority_test_f1 = mean_absolute_error(majority_test_targets, majority_test_pred)
+    majority_test_r2 = r2_score(majority_test_targets, majority_test_pred)
 
     ExperimentLogger.print_histogram(majority_test_pred)
     print("0-Model Test scores:" + str(majority_test_f1))
+    print("R^2: " + str(majority_test_r2))
 
     print("Finished 0-Model class experiment")
 
