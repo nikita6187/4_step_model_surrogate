@@ -178,14 +178,15 @@ training_loader = DataLoader(dataset_training, batch_size=batch_size, shuffle=Tr
 validation_loader = DataLoader(dataset_validation, batch_size=1, shuffle=False)
 
 num_input_features = dataset_training[0].num_node_features
-num_output_features_prt = 1
+num_output_features_prt_class = int(torch.max(dataset_training[0].y[:, 0]).item()) + 1   # TODO: check this
+num_output_features_prt_regr = 1
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 
 class GCN(torch.nn.Module):
 
-    def __init__(self, hidden_channels, num_layers, alpha, theta, dropout=0.5):
+    def __init__(self, hidden_channels, num_layers, alpha, theta, dropout=0.5, embedding_dim=32):
         super(GCN, self).__init__()
 
         self.lin1 = torch.nn.Linear(num_input_features, hidden_channels)
@@ -200,7 +201,14 @@ class GCN(torch.nn.Module):
 
         self.dropout = dropout
         self.lin_prt_1 = torch.nn.Linear(hidden_channels, hidden_channels)
-        self.lin_prt_2 = torch.nn.Linear(hidden_channels, num_output_features_prt)
+        self.lin_prt_2 = torch.nn.Linear(hidden_channels, num_output_features_prt_class)
+
+        self.prt_embedding = torch.nn.Embedding(num_embeddings=num_output_features_prt_class,
+                                                embedding_dim=embedding_dim,
+                                                device=device)
+
+        self.lin_regr_prt_1 = torch.nn.Linear(hidden_channels + embedding_dim, hidden_channels)
+        self.lin_regr_prt_2 = torch.nn.Linear(hidden_channels, num_output_features_prt_regr)
 
     def forward(self, data):
 
@@ -215,13 +223,34 @@ class GCN(torch.nn.Module):
             x = conv(x, x_1, edge_index, edge_weight)
             x = x.relu()
 
+        x_final = x
+        # TODO: make the prt classification
         prt_x = self.lin_prt_1(x)
         prt_x = prt_x.relu()
         prt_x = self.lin_prt_2(prt_x)
+        prt_classification = F.log_softmax(prt_x, dim=1)
 
-        # Don't do any non-linear transformations due to regression problem setting
+        # TODO: get Prt classification embedding, and concat it to all nodes
 
-        return prt_x
+        if self.training:
+            # During training use true labels as input for regression for faster convergence
+            prt_argmax = data.y[:, 0].to(torch.long)
+        else:
+            # TODO: check if argmax is correct operation
+            # During inference, predict bucket internally
+            prt_argmax = torch.argmax(prt_classification, dim=1)
+
+        # Get embedding from true labels and concat to prev output
+        prt_class_embedding = self.prt_embedding(prt_argmax)
+        prt_regr_x = torch.cat([x_final, prt_class_embedding], dim=1)
+
+        # TODO: get PrT regression (using tanh due to data being -1 to 1)
+        prt_regr_x = self.lin_regr_prt_1(prt_regr_x)
+        prt_regr_x = prt_regr_x.relu()
+        prt_regr_x = self.lin_regr_prt_2(prt_regr_x)
+        prt_regr = prt_regr_x.tanh()
+
+        return prt_classification, prt_regr
 
 
 try:
@@ -232,13 +261,16 @@ try:
                   alpha=0.1, theta=1.5).to(device)
         gcn.train()
 
-        criterion1 = torch.nn.MSELoss()
+        criterion1 = torch.nn.NLLLoss()
+        criterion2 = torch.nn.MSELoss()
         optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0025)
 
         # Training
         running_loss = 0.0
         training_init_time = time.time()
         running_losses = []
+        running_losses_class = 0.0
+        running_losses_regr = 0.0
         running_maes = []
         num_epochs_no_improvement = 10
 
@@ -250,29 +282,38 @@ try:
                 optimizer.zero_grad()
 
                 # forward + backward + optimize
-                outputs_prt = gcn(data.to(device))
+                outputs_prt_class, outputs_prt_regr = gcn(data.to(device))
 
                 # take values which are <10 veh/h, and mask them out
                 final_mask = data.mask.to(torch.bool)
 
                 # Apply mask
-                outputs_prt = torch.squeeze(outputs_prt[final_mask, :])
-                y = data.y[:][final_mask]
+                outputs_prt_class = torch.squeeze(outputs_prt_class[final_mask, :])
+                outputs_prt_regr = torch.squeeze(outputs_prt_regr[final_mask, :])
+                y = data.y[final_mask]
 
-                loss_prt = criterion1(outputs_prt, y)
-                loss = loss_prt
+                loss_prt_class = criterion1(outputs_prt_class, y[:, 0].to(torch.long))
+                loss_prt_regr = criterion2(outputs_prt_regr, y[:, 1])
+
+                loss = loss_prt_class + loss_prt_regr
                 loss.backward()
                 optimizer.step()
 
                 # print statistics
                 running_loss += loss.item()
+                running_losses_class += loss_prt_class.item()
+                running_losses_regr += loss_prt_regr.item()
 
             running_loss = running_loss / len(training_loader)
             running_losses.append(float(running_loss))
-            print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
+            print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss) + " Classification loss: " +
+                  str(running_losses_class / len(training_loader)) + " Regression loss: " +
+                  str(running_losses_regr / len(training_loader)))
 
             # Every 10 iterations get validation score
             if epoch % 10 == 0:
+
+                # TODO: implement validation runner
                 rec_mae = grid_search_runner.do_regr_mae_prt_validation_score_direct_graph(validation_loader, model=gcn,
                                                                                            device=device, verbose=True,
                                                                                            dataset_validation_extras=dataset_validation_extras,
