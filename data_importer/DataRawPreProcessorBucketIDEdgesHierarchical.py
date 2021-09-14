@@ -23,13 +23,12 @@ class DataRawPreProcessorBucketIDEdgesHierarchical:
         Example:
             - bucket - [10, 500, 1000], val - "56" -> transformed bucket - "1", regressor - "-0.9"
 
-
         :param data_in: List of tuples (index, networkx digraph). Each item is one sample to be used in training.
         :return: List of tuples (index, networkx digraph). Each item is one sample to be used in training and a list
         of new attribute names added in. Deletes old attribute
         """
 
-        print("DataRawPreProcessorBucketID Edges: Creating buckets and transforming IDs for data.")
+        print("DataRawPreProcessorBucketIDEdgesHierarchical: Creating buckets and transforming IDs for data.")
 
         new_attr_bucket_names = [a + "_bucket" for a in self.bucket_mapping.keys()]
         new_attr_regr_names = [a + "_regr" for a in self.bucket_mapping.keys()]
@@ -40,18 +39,18 @@ class DataRawPreProcessorBucketIDEdgesHierarchical:
             for edge in graph_edges:
                 for attribute, attr_idx in zip(self.bucket_mapping.keys(), range(len(self.bucket_mapping.keys()))):
 
+                    # Calculate bucket value
                     val = graph.edges[edge][attribute]
                     bucket_id = np.digitize(val, bins=self.bucket_mapping[attribute])  # Contains only 1 item
 
                     graph.edges[edge][new_attr_bucket_names[attr_idx]] = bucket_id
 
-                    # TODO: calculate the regressor value
+                    # Calculate the regressor value
                     lower_val = 0 if bucket_id == 0 else self.bucket_mapping[attribute][bucket_id - 1]
-                    high_val = self.bucket_mapping[attribute][bucket_id + 1]
+                    high_val = self.bucket_mapping[attribute][bucket_id]
                     regr_val = (2.0 * (val - lower_val) / (high_val - lower_val)) - 1.0
                     graph.edges[edge][new_attr_regr_names[attr_idx]] = regr_val
 
-                    # TODO: test
                     del graph.edges[edge][attribute]
 
         return data_in, new_attr_bucket_names, new_attr_regr_names

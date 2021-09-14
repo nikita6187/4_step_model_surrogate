@@ -72,7 +72,7 @@ def load_in_data(indices_check=None):
         "link_prt_capacity": 10000,
         "link_prt_v0": 50.0,
         "link_prt_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
-        "link_put_volume_without_walk": 0.0,  # TODO:      maybe make this the sum of incoming volumes
+        # "link_put_volume_without_walk": 0.0,  # TODO:      maybe make this the sum of incoming volumes
         "forward": 0.0,  # TODO: make this smarter
     }
 
@@ -81,8 +81,8 @@ def load_in_data(indices_check=None):
         "link_type": -1.0,
         "link_length": 0,
         "link_prt_capacity": 0,
-        "link_put_volume_without_walk": 0.0,
-        "link_prt_volume": 0.0,
+        "link_prt_volume_bucket": 0,
+        "link_prt_volume_regr": 0.0,
         "link_prt_v0": 0,
         "forward": -1.0,
         "x_dir": 0.0,
@@ -115,21 +115,22 @@ def load_in_data(indices_check=None):
                                                                              'link_prt_t0', 'like_prt_tcur',
                                                                              'link_put_tcur_bus', 'link_put_tcur_walk',
                                                                              'headway',
-                                                                             'link_put_volume'])(dataset)
+                                                                             'link_put_volume',
+                                                                             'link_put_volume_without_walk'])(dataset)
     dataset = DataRawPreProcessorCreateZoneNodes(default_edge_fill_in_data=default_edge_fill_in_data)(dataset)
     dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
 
     dataset, new_attr_bucket_names, new_attr_regr_names = DataRawPreProcessorBucketIDEdgesHierarchical(
-        {"link_prt_volume": [100, 1000, 4000]})(dataset)
+        {"link_prt_volume": [100, 1000, 4500]})(dataset)
     output_attrs = new_attr_bucket_names
     output_attrs.extend(new_attr_regr_names)
 
     dataset_pre_directgraph = copy.deepcopy(dataset)
-    dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
+    dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume_bucket")(dataset)
     dataset = DataRawPreProcessorAddEdgeDirection()(dataset)
     dataset = DataRawPreProcessorDirectGraph(default_node_attributes=for_node_attributes,
                                              default_edge_attributes=for_edge_attributes)(dataset)
-    dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
+    dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume_bucket")(dataset)
     dataset, input_feature_names, output_feature_name = DataNumpyConverter(
         output_attributes=output_attrs)(dataset, raw_dataset_as_extra=dataset_pre_directgraph)
     dataset = DataFinalProcessorGraphHistogram()(dataset)
@@ -150,13 +151,13 @@ def load_in_data(indices_check=None):
     print("Finished loading in dataset")
 
     return dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, \
-           input_feature_names, output_feature_name, valid_indices, output_scaling_prt, output_scaling_put
+           input_feature_names, output_feature_name, valid_indices
 
 
 cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
                              dataset_cache_folder_path="linux")
 dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
-    output_feature_name, valid_indices, output_scaling_prt, output_scaling_put = cache_manager(load_in_data)
+    output_feature_name, valid_indices = cache_manager(load_in_data)
 cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
