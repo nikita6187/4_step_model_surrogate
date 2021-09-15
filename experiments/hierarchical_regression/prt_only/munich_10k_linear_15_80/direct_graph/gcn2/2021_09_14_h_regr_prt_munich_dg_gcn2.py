@@ -319,7 +319,7 @@ try:
             # Every 10 iterations get validation score
             if epoch % 10 == 0:
 
-                # TODO: implement validation runner
+                # implement validation runner
                 rec_mae = grid_search_runner.do_hierarchical_regr_mae_prt_validation_score_direct_graph(
                     validation_loader, model=gcn,
                     device=device, verbose=True,

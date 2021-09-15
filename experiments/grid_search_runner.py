@@ -546,7 +546,7 @@ class GridSearchRunner:
                                                             mask_below_val=mask_below_val,
                                                             plot_scatter_pred=plot_scatter_pred)
 
-    def _hierarchical_regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device, buckets,
+    def _hierarchical_regr_mae_validation_score_direct_graph(self, validation_loader, model, device, buckets,
                                                             mask_below_val=0.0,
                                                             verbose=True, visualizations=False, dataset_validation_extras=None,
                                                             logger=None, vis_edge_attr_weight="link_prt_volume",
@@ -581,10 +581,11 @@ class GridSearchRunner:
 
         def convert_array_to_real_values(classification, regression):
             true_val = []
-            for idx in range(y_masked_regr.shape[0]):
+            classification = classification.to(torch.long)
+            for idx in range(regression.shape[0]):
                 high_val = buckets[classification[idx]]
                 low_val = 0 if classification[idx] == 0 else buckets[classification[idx] - 1]
-                val = regression[idx]
+                val = np.squeeze(regression[idx].cpu().item())
                 new_val = (((val + 1) * 0.5) * (high_val - low_val)) + low_val
                 true_val.append(new_val)
             true_val = np.asarray(true_val)
@@ -598,7 +599,7 @@ class GridSearchRunner:
 
                 _, pred_class = pred_class.cpu().max(dim=1)
                 data = data.cpu()
-                y = data.y[:, dimension]
+                y = data.y
 
                 data.mask = data.mask.to(torch.bool)
 
@@ -607,7 +608,7 @@ class GridSearchRunner:
                 pred_regr_masked = pred_regr[data.mask]
                 y_masked = y[data.mask, :]
 
-                # TODO: process output and true targets to correct format
+                # process output and true targets to correct format
                 pred_true_val = convert_array_to_real_values(pred_class_masked, pred_regr_masked)
 
                 y_masked_class = y_masked[:, 0]
@@ -625,7 +626,7 @@ class GridSearchRunner:
                 y_masked_class = y_masked_class[y_low_mask]
                 y_masked_regr = y_true_val[y_low_mask]
 
-                # TODO: note down classification results as well
+                # note down classification results as well
                 predicted_outputs_prt_class.append(pred_class_masked)
                 predicted_outputs_prt_regr.append(pred_true_val_masked)
 
@@ -698,7 +699,7 @@ class GridSearchRunner:
         rec_r2 = r2_score(true_outputs_prt_regr, predicted_outputs_prt_regr)
         rec_mape = mean_absolute_percentage_error(true_outputs_prt_regr, predicted_outputs_prt_regr)
 
-        # TODO: calculate classification statistics as well
+        # calculate classification statistics as well
         true_outputs_prt_class = np.concatenate(true_outputs_prt_class, axis=0)
         predicted_outputs_prt_class = np.concatenate(predicted_outputs_prt_class, axis=0)
 
@@ -737,7 +738,7 @@ class GridSearchRunner:
             print("R^2: " + str(rec_r2))
             print("MAPE: " + str(rec_mape))
 
-            # TODO: print classification statistics as well
+            # print classification statistics as well
             print("Confusion Matrix:")
             print(confusion_matrix(true_outputs_prt_class, predicted_outputs_prt_class))
 
@@ -755,7 +756,7 @@ class GridSearchRunner:
                                                                    visualizations=False, dataset_validation_extras=None,
                                                                    logger=None,
                                                                    plot_scatter_pred=False):
-        return self._hierarchical_regr_mae_validation_score_direct_graph(dimension=0, validation_loader=validation_loader,
+        return self._hierarchical_regr_mae_validation_score_direct_graph(validation_loader=validation_loader,
                                                                         model=model,
                                                                         visualizations=visualizations,
                                                                         dataset_validation_extras=dataset_validation_extras,
