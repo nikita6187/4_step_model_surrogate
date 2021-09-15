@@ -546,8 +546,8 @@ class GridSearchRunner:
                                                             mask_below_val=mask_below_val,
                                                             plot_scatter_pred=plot_scatter_pred)
 
-    def _hierarchical_regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
-                                                            output_scaling, mask_below_val=0.0,
+    def _hierarchical_regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device, buckets,
+                                                            mask_below_val=0.0,
                                                             verbose=True, visualizations=False, dataset_validation_extras=None,
                                                             logger=None, vis_edge_attr_weight="link_prt_volume",
                                                             plot_scatter_pred=False):
@@ -558,7 +558,7 @@ class GridSearchRunner:
         :param validation_loader: loader instance with validation data, contains both PrT (index 0), and PuT (index 1).
         :param model: Assumes that PrT is output
         :param device: Pytorch device instance
-        :param output_scaling: The scaling factor to apply to outputs.
+        :param buckets: Buckets for the classification values
         :param log_preprocess: Whether a log preprocess was used. If set to true, values will be exponentiated before
         error calculation. This ensures that the error values are in veh/h units.
         :param mask_below_val: All target values below this value will be masked out as well. Value should be in veh/h.
@@ -570,53 +570,76 @@ class GridSearchRunner:
         :return: Returns final MAE score.
         """
 
-        predicted_outputs_prt = []
-        true_outputs_prt = []
+        predicted_outputs_prt_class = []
+        true_outputs_prt_class = []
+        predicted_outputs_prt_regr = []
+        true_outputs_prt_regr = []
 
         post_processing = DataPostProcessorPyTorchGeo()
 
         model.eval()
 
+        def convert_array_to_real_values(classification, regression):
+            true_val = []
+            for idx in range(y_masked_regr.shape[0]):
+                high_val = buckets[classification[idx]]
+                low_val = 0 if classification[idx] == 0 else buckets[classification[idx] - 1]
+                val = regression[idx]
+                new_val = (((val + 1) * 0.5) * (high_val - low_val)) + low_val
+                true_val.append(new_val)
+            true_val = np.asarray(true_val)
+            return true_val
+
         # First PrT
         with torch.no_grad():
             for idx, data in zip(range(len(validation_loader)), validation_loader):
                 # Do prediction on validation set
-                pred = model(data.to(device))
+                pred_class, pred_regr = model(data.to(device))
 
-                pred = pred.cpu()
+                _, pred_class = pred_class.cpu().max(dim=1)
                 data = data.cpu()
                 y = data.y[:, dimension]
 
                 data.mask = data.mask.to(torch.bool)
 
                 # Apply post processing
-                pred_masked = pred[data.mask]
-                y_masked = y[data.mask]
+                pred_class_masked = pred_class[data.mask]
+                pred_regr_masked = pred_regr[data.mask]
+                y_masked = y[data.mask, :]
 
                 # TODO: process output and true targets to correct format
+                pred_true_val = convert_array_to_real_values(pred_class_masked, pred_regr_masked)
 
-                pred_masked = pred_masked * output_scaling
-                y_masked = y_masked * output_scaling
+                y_masked_class = y_masked[:, 0]
+                y_true_val = convert_array_to_real_values(y_masked_class, y_masked[:, 1])
 
                 if visualizations:
-                    pred_output_vis = pred_masked.numpy().copy()
+                    pred_output_vis = pred_true_val.copy()
 
                 # Mask low values out
-                y_low_mask = y_masked >= mask_below_val
-                y_masked = y_masked[y_low_mask]
-                pred_masked = pred_masked[y_low_mask]
+                y_low_mask = y_true_val >= mask_below_val
 
-                predicted_outputs_prt.append(pred_masked)
-                true_outputs_prt.append(y_masked)
+                pred_class_masked = pred_class_masked[y_low_mask]
+                pred_true_val_masked = pred_true_val[y_low_mask]
+
+                y_masked_class = y_masked_class[y_low_mask]
+                y_masked_regr = y_true_val[y_low_mask]
 
                 # TODO: note down classification results as well
+                predicted_outputs_prt_class.append(pred_class_masked)
+                predicted_outputs_prt_regr.append(pred_true_val_masked)
+
+                true_outputs_prt_class.append(y_masked_class)
+                true_outputs_prt_regr.append(y_masked_regr)
+
+                # TODO: test it all out
 
                 # Do visualizations
                 if visualizations:
 
                     # Do post processing viz
                     data_extras = dataset_validation_extras[idx]
-                    pred_np = pred.numpy().astype(float)
+                    pred_np = pred_regr.numpy().astype(float)   # TODO: check this
 
                     data_extras["networkx_obj"] = post_processing.apply_values_to_networkx_nodes(
                         data_extras["networkx_obj"],
@@ -665,22 +688,26 @@ class GridSearchRunner:
                                                           edge_colour_coefficient=1.0 / 200)
 
         # Calculate scores PrT
-        true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
-        predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
+        true_outputs_prt_regr = np.concatenate(true_outputs_prt_regr, axis=0)
+        predicted_outputs_prt_regr = np.concatenate(predicted_outputs_prt_regr, axis=0)
 
         # Record MAE
-        rec_mae = mean_absolute_error(true_outputs_prt, predicted_outputs_prt)
-        rec_mse = mean_squared_error(true_outputs_prt, predicted_outputs_prt, squared=True)
-        rec_rmse = mean_squared_error(true_outputs_prt, predicted_outputs_prt, squared=False)
-        rec_r2 = r2_score(true_outputs_prt, predicted_outputs_prt)
-        rec_mape = mean_absolute_percentage_error(true_outputs_prt, predicted_outputs_prt, )
+        rec_mae = mean_absolute_error(true_outputs_prt_regr, predicted_outputs_prt_regr)
+        rec_mse = mean_squared_error(true_outputs_prt_regr, predicted_outputs_prt_regr, squared=True)
+        rec_rmse = mean_squared_error(true_outputs_prt_regr, predicted_outputs_prt_regr, squared=False)
+        rec_r2 = r2_score(true_outputs_prt_regr, predicted_outputs_prt_regr)
+        rec_mape = mean_absolute_percentage_error(true_outputs_prt_regr, predicted_outputs_prt_regr)
 
         # TODO: calculate classification statistics as well
+        true_outputs_prt_class = np.concatenate(true_outputs_prt_class, axis=0)
+        predicted_outputs_prt_class = np.concatenate(predicted_outputs_prt_class, axis=0)
+
+        rec_f1_prt = f1_score(true_outputs_prt_class, predicted_outputs_prt_class, average='macro')
 
         if plot_scatter_pred:
 
             # First predicted vs true output
-            plt.scatter(predicted_outputs_prt, true_outputs_prt, s=0.1, c="black")
+            plt.scatter(predicted_outputs_prt_regr, true_outputs_prt_regr, s=0.1, c="black")
             plt.axline((0, 0), (3000, 3000))
             plt.xlabel('Predicted Output')
             plt.ylabel('True output')
@@ -688,7 +715,8 @@ class GridSearchRunner:
             plt.show()
 
             # Next residual plot
-            plt.scatter(predicted_outputs_prt, true_outputs_prt - np.squeeze(predicted_outputs_prt), s=0.1, c="black")
+            plt.scatter(predicted_outputs_prt_regr, true_outputs_prt_regr - np.squeeze(predicted_outputs_prt_regr),
+                        s=0.1, c="black")
             plt.xlabel('Predicted Outputs')
             plt.ylabel('Residual')
             plt.title("Residual Plot")
@@ -698,10 +726,10 @@ class GridSearchRunner:
             # print out MAE, MSE, RMSE, R2
 
             print("True outputs")
-            ExperimentLogger.print_histogram(true_outputs_prt)
+            ExperimentLogger.print_histogram(true_outputs_prt_regr)
 
             print("Predicted outputs")
-            ExperimentLogger.print_histogram(predicted_outputs_prt)
+            ExperimentLogger.print_histogram(predicted_outputs_prt_regr)
 
             print("MAE: " + str(rec_mae))
             print("MSE: " + str(rec_mse))
@@ -710,9 +738,31 @@ class GridSearchRunner:
             print("MAPE: " + str(rec_mape))
 
             # TODO: print classification statistics as well
+            print("Confusion Matrix:")
+            print(confusion_matrix(true_outputs_prt_class, predicted_outputs_prt_class))
+
+            print("Validation scores PrT:")
+            print(classification_report(true_outputs_prt_class, predicted_outputs_prt_class))
 
         model.train()
 
         return float(rec_mae)
+
+    def do_hierarchical_regr_mae_prt_validation_score_direct_graph(self, validation_loader, model, device,
+                                                                   buckets,
+                                                                   verbose=True, log_preprocess=True,
+                                                                   mask_below_val=0.0,
+                                                                   visualizations=False, dataset_validation_extras=None,
+                                                                   logger=None,
+                                                                   plot_scatter_pred=False):
+        return self._hierarchical_regr_mae_validation_score_direct_graph(dimension=0, validation_loader=validation_loader,
+                                                                        model=model,
+                                                                        visualizations=visualizations,
+                                                                        dataset_validation_extras=dataset_validation_extras,
+                                                                        logger=logger, device=device, verbose=verbose,
+                                                                        vis_edge_attr_weight="link_prt_volume",
+                                                                        buckets=buckets,
+                                                                        mask_below_val=mask_below_val,
+                                                                        plot_scatter_pred=plot_scatter_pred)
 
 

@@ -65,6 +65,10 @@ def load_in_data(indices_check=None):
     :return: dataset and meta info
     """
 
+    min_pred_val = 10.0
+
+    link_prt_buckets = [100, 1000, 4500]
+
     default_edge_fill_in_data = {
         "bus_line": True,
         "link_type": 1.0,
@@ -121,7 +125,7 @@ def load_in_data(indices_check=None):
     dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
 
     dataset, new_attr_bucket_names, new_attr_regr_names = DataRawPreProcessorBucketIDEdgesHierarchical(
-        {"link_prt_volume": [100, 1000, 4500]})(dataset)
+        {"link_prt_volume": link_prt_buckets})(dataset)
     output_attrs = new_attr_bucket_names
     output_attrs.extend(new_attr_regr_names)
 
@@ -151,14 +155,16 @@ def load_in_data(indices_check=None):
     print("Finished loading in dataset")
 
     return dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, \
-           input_feature_names, output_feature_name, valid_indices
+           input_feature_names, output_feature_name, valid_indices, min_pred_val, link_prt_buckets
 
 
 cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
                              dataset_cache_folder_path="linux")
 dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
-    output_feature_name, valid_indices = cache_manager(load_in_data)
+    output_feature_name, valid_indices, min_pred_val, link_prt_buckets = cache_manager(load_in_data)
 cache_manager.save_check_indices(valid_indices)
+
+
 # GCN model here
 
 # First hyperparams
@@ -314,14 +320,15 @@ try:
             if epoch % 10 == 0:
 
                 # TODO: implement validation runner
-                rec_mae = grid_search_runner.do_regr_mae_prt_validation_score_direct_graph(validation_loader, model=gcn,
-                                                                                           device=device, verbose=True,
-                                                                                           dataset_validation_extras=dataset_validation_extras,
-                                                                                           logger=logger,
-                                                                                           visualizations=False,
-                                                                                           output_scaling=output_scaling_prt,
-                                                                                           log_preprocess=False,
-                                                                                           mask_below_val=min_pred_val)
+                rec_mae = grid_search_runner.do_hierarchical_regr_mae_prt_validation_score_direct_graph(
+                    validation_loader, model=gcn,
+                    device=device, verbose=True,
+                    dataset_validation_extras=dataset_validation_extras,
+                    logger=logger,
+                    visualizations=False,
+                    mask_below_val=min_pred_val,
+                    buckets=link_prt_buckets)
+
                 running_maes.append(rec_mae)
                 print("Current MAE score: " + str(rec_mae))
 
