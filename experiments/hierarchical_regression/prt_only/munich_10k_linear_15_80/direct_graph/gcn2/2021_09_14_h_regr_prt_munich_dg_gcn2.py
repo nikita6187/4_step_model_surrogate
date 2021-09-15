@@ -168,7 +168,7 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 48
+batch_size = 32
 
 # Next data loading
 import torch.nn
@@ -283,6 +283,9 @@ try:
         for epoch in range(300):  # loop over the dataset multiple times
 
             running_loss = 0.0
+            running_losses_class = 0.0
+            running_losses_regr = 0.0
+
             for i, data in enumerate(training_loader, 0):
                 # zero the parameter gradients
                 optimizer.zero_grad()
@@ -312,22 +315,32 @@ try:
 
             running_loss = running_loss / len(training_loader)
             running_losses.append(float(running_loss))
-            print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss) + " Classification loss: " +
-                  str(running_losses_class / len(training_loader)) + " Regression loss: " +
+            print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss) + " \t Classification loss: " +
+                  str(running_losses_class / len(training_loader)) + " \t Regression loss: " +
                   str(running_losses_regr / len(training_loader)))
 
             # Every 10 iterations get validation score
             if epoch % 10 == 0:
 
-                # implement validation runner
-                rec_mae = grid_search_runner.do_hierarchical_regr_mae_prt_validation_score_direct_graph(
-                    validation_loader, model=gcn,
-                    device=device, verbose=True,
-                    dataset_validation_extras=dataset_validation_extras,
-                    logger=logger,
-                    visualizations=False,
-                    mask_below_val=min_pred_val,
-                    buckets=link_prt_buckets)
+                # validation runner
+                def validation(min_pred_value_to_use):
+                    rec_mae = grid_search_runner.do_hierarchical_regr_mae_prt_validation_score_direct_graph(
+                        validation_loader, model=gcn,
+                        device=device, verbose=True,
+                        dataset_validation_extras=dataset_validation_extras,
+                        logger=logger,
+                        visualizations=False,
+                        mask_below_val=min_pred_value_to_use,
+                        buckets=link_prt_buckets)
+                    return rec_mae
+
+                # first print out version without any min pred value
+                print("Full Validation Eval:")
+                validation(min_pred_value_to_use=0.0)
+
+                # Next to validation only with >10.0 veh/h targets
+                print("Validation for targets >10 veh/h - Used for model eval")
+                rec_mae = validation(min_pred_value_to_use=min_pred_val)
 
                 running_maes.append(rec_mae)
                 print("Current MAE score: " + str(rec_mae))

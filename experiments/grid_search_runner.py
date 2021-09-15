@@ -633,10 +633,10 @@ class GridSearchRunner:
                 true_outputs_prt_class.append(y_masked_class)
                 true_outputs_prt_regr.append(y_masked_regr)
 
-                # TODO: test it all out
-
                 # Do visualizations
                 if visualizations:
+
+                    # TODO: test out viz
 
                     # Do post processing viz
                     data_extras = dataset_validation_extras[idx]
