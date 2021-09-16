@@ -48,6 +48,7 @@ sys.stderr = logger
 grid_search_params = {
     "num_layers": [70],
     "hidden_channels": [512],
+    "loss_weight_regr": [4.0, 6.0],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -258,12 +259,14 @@ class GCN(torch.nn.Module):
         return prt_classification, prt_regr
 
 
-loss_weight_class = 1.0
-loss_weight_regr = 4.0
-
 try:
     for idx in range(grid_search_runner.num_permutations):
         index, parameters = grid_search_runner.get_next_permutation()
+
+        loss_weight_class = 1.0
+        loss_weight_regr = parameters["loss_weight_regr"]
+        print("Using weighted loss - classification: " + str(loss_weight_class) + " and regression: " +
+              str(loss_weight_regr))
 
         gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
                   alpha=0.1, theta=1.5).to(device)
