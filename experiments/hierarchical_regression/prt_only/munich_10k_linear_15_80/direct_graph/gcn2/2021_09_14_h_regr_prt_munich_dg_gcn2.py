@@ -230,19 +230,18 @@ class GCN(torch.nn.Module):
             x = x.relu()
 
         x_final = x
-        # TODO: make the prt classification
+        # make the prt classification
         prt_x = self.lin_prt_1(x)
         prt_x = prt_x.relu()
         prt_x = self.lin_prt_2(prt_x)
         prt_classification = F.log_softmax(prt_x, dim=1)
 
-        # TODO: get Prt classification embedding, and concat it to all nodes
+        # get Prt classification embedding, and concat it to all nodes
 
         if self.training:
             # During training use true labels as input for regression for faster convergence
             prt_argmax = data.y[:, 0].to(torch.long)
         else:
-            # TODO: check if argmax is correct operation
             # During inference, predict bucket internally
             prt_argmax = torch.argmax(prt_classification, dim=1)
 
@@ -250,7 +249,7 @@ class GCN(torch.nn.Module):
         prt_class_embedding = self.prt_embedding(prt_argmax)
         prt_regr_x = torch.cat([x_final, prt_class_embedding], dim=1)
 
-        # TODO: get PrT regression (using tanh due to data being -1 to 1)
+        # get PrT regression (using tanh due to data being -1 to 1)
         prt_regr_x = self.lin_regr_prt_1(prt_regr_x)
         prt_regr_x = prt_regr_x.relu()
         prt_regr_x = self.lin_regr_prt_2(prt_regr_x)
