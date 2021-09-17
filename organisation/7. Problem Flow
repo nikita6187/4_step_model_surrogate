@@ -126,7 +126,7 @@ Problems -> what happens
 33. regr having problems modelling output -> try graph norm instead of dropout   -> works much better (2021_09_06___19_37_53) [x]
 
 
-
+35. H-Regr: classification loss much higher than regression, so more focus is given on it  (2021_09_15___13_59_44)   ->    add higher weight to regression loss   ->  doesn't help (2021_09_16___14_27_29)  [x]
 
 
 ============================ Archived Problems/Flow ===========================================
@@ -167,11 +167,8 @@ Problems -> what happens
 
 
 
-35. H-Regr: classification loss much higher than regression, so more focus is given on it  (2021_09_15___13_59_44)   ->    add higher weight to regression loss 
 
-
-
-
+36. H Regr not predicting well regression  ->  try no activation function 
 
 
 
