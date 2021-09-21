@@ -67,7 +67,7 @@ def load_in_data(indices_check=None):
 
     min_pred_val = 10.0
 
-    link_prt_buckets = [10, 100, 500, 1000, 2000, 4500]
+    link_prt_buckets = [10, 100, 200, 500, 1000, 2000, 4500]
 
     default_edge_fill_in_data = {
         "bus_line": True,
@@ -373,9 +373,9 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')
 
 
 
