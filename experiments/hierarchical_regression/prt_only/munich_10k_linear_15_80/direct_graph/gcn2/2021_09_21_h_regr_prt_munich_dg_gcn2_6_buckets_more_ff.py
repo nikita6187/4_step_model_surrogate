@@ -301,7 +301,7 @@ try:
 
         criterion1 = torch.nn.NLLLoss()
         criterion2 = torch.nn.MSELoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0025)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0005)
 
         # Training
         running_loss = 0.0
