@@ -48,7 +48,7 @@ sys.stderr = logger
 grid_search_params = {
     "num_layers": [70],
     "hidden_channels": [512],
-    "num_ff": [3, 6],
+    "num_ff": [6, 3],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -68,7 +68,7 @@ def load_in_data(indices_check=None):
 
     min_pred_val = 10.0
 
-    link_prt_buckets = [10, 100, 200, 500, 1000, 2000, 4500]
+    link_prt_buckets = [10, 100, 500, 1000, 2000, 4500]
 
     default_edge_fill_in_data = {
         "bus_line": True,
@@ -169,13 +169,13 @@ cache_manager.save_check_indices(valid_indices)
 # GCN model here
 
 # First hyperparams
-batch_size = 12
+batch_size = 10
 
 # Next data loading
 import torch.nn
 import torch_geometric
 from torch_geometric.data import DataLoader
-from torch_geometric.nn import GCN2Conv
+from torch_geometric.nn import GCN2Conv, GraphNorm
 import torch.nn.functional as F
 import torch.optim
 from sklearn.metrics import classification_report
@@ -208,6 +208,7 @@ class GCN(torch.nn.Module):
             )
 
         self.dropout = dropout
+        self.alpha = alpha
 
         self.linears_1 = torch.nn.ModuleList()
         for layer in range(num_feed_forward):
@@ -224,11 +225,11 @@ class GCN(torch.nn.Module):
         self.linears_2 = torch.nn.ModuleList()
         for layer in range(num_feed_forward):
             self.linears_2.extend([
-                torch.nn.Linear(hidden_channels, hidden_channels),
-                torch.nn.Linear(hidden_channels, hidden_channels)
+                torch.nn.Linear(hidden_channels + embedding_dim, hidden_channels + embedding_dim),
+                torch.nn.Linear(hidden_channels + embedding_dim, hidden_channels + embedding_dim)
             ])
 
-        self.lin_regr_prt_2 = torch.nn.Linear(hidden_channels, num_output_features_prt_regr)
+        self.lin_regr_prt_2 = torch.nn.Linear(hidden_channels + embedding_dim, num_output_features_prt_regr)
 
     def forward(self, data):
 
@@ -274,12 +275,12 @@ class GCN(torch.nn.Module):
         prt_regr_x = torch.cat([x_final, prt_class_embedding], dim=1)
 
         # get PrT regression (using tanh due to data being -1 to 1)
-        for idx in range(0, len(self.linears_1), 2):
+        for idx in range(0, len(self.linears_2), 2):
             prev_x = prt_regr_x
-            prt_regr_x = self.linears_1[idx](prt_regr_x)
+            prt_regr_x = self.linears_2[idx](prt_regr_x)
             prt_regr_x = prt_regr_x.relu()
 
-            prt_regr_x = self.linears_1[idx + 1](prt_regr_x)
+            prt_regr_x = self.linears_2[idx + 1](prt_regr_x)
             prt_regr_x = (1 - self.alpha) * prt_regr_x + (self.alpha * prev_x)
 
             prt_regr_x = prt_regr_x.relu()
@@ -295,7 +296,7 @@ try:
         index, parameters = grid_search_runner.get_next_permutation()
 
         gcn = GCN(hidden_channels=parameters["hidden_channels"], num_layers=parameters["num_layers"],
-                  alpha=0.1, theta=1.5).to(device)
+                  alpha=0.1, theta=1.5, num_feed_forward=parameters["num_ff"]).to(device)
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
