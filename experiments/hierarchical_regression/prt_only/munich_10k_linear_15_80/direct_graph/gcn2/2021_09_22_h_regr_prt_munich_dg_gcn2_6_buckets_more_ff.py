@@ -48,7 +48,7 @@ sys.stderr = logger
 grid_search_params = {
     "num_layers": [70],
     "hidden_channels": [512],
-    "num_ff": [6, 3],
+    "num_ff": [3],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -355,7 +355,7 @@ try:
             if epoch % 10 == 0:
 
                 # validation runner
-                def validation(min_pred_value_to_use):
+                def validation(min_pred_value_to_use, eval_mode=True):
                     rec_mae = grid_search_runner.do_hierarchical_regr_mae_prt_validation_score_direct_graph(
                         validation_loader, model=gcn,
                         device=device, verbose=True,
@@ -363,12 +363,18 @@ try:
                         logger=logger,
                         visualizations=False,
                         mask_below_val=min_pred_value_to_use,
-                        buckets=link_prt_buckets)
+                        buckets=link_prt_buckets,
+                        eval_mode=eval_mode)
                     return rec_mae
 
                 # first print out version without any min pred value
                 print("Full Validation Eval:")
                 validation(min_pred_value_to_use=0.0)
+
+                # next print version in training mode to check how well regression is working, if the classification
+                # were perfect
+                print("Validation for targets >10 veh/h Training Mode (OVEROPTIMISTIC, do not use for evaluation):")
+                validation(min_pred_value_to_use=min_pred_val, eval_mode=False)
 
                 # Next to validation only with >10.0 veh/h targets
                 print("Validation for targets >10 veh/h - Used for model eval")

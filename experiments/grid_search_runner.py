@@ -550,7 +550,7 @@ class GridSearchRunner:
                                                             mask_below_val=0.0,
                                                             verbose=True, visualizations=False, dataset_validation_extras=None,
                                                             logger=None, vis_edge_attr_weight="link_prt_volume",
-                                                            plot_scatter_pred=False):
+                                                            plot_scatter_pred=False, eval_mode=True):
         """
         NOTE: THIS IS FOR LINEGRAPH CONVERSION om a regression setting and returns MAE!
         Evaluates a model on the given validation set, looking online at the PrT results (index 0).
@@ -567,6 +567,7 @@ class GridSearchRunner:
         :param dataset_validation_extras: List of dictionaries with extra information, used for visualizations
         :param logger: experiment_logger instance.
         :param plot_scatter_pred: If set to true, will plot the output vs true labels
+        :param eval_mode: If set to false, will evaluate in training mode, i.e. regression using true values
         :return: Returns final MAE score.
         """
 
@@ -577,7 +578,11 @@ class GridSearchRunner:
 
         post_processing = DataPostProcessorPyTorchGeo()
 
-        model.eval()
+        if eval_mode:
+            model.eval()
+        else:
+            print("Warning: evaluating in training mode!")
+            model.train()
 
         def convert_array_to_real_values(classification, regression):
             true_val = []
@@ -607,6 +612,9 @@ class GridSearchRunner:
                 pred_class_masked = pred_class[data.mask]
                 pred_regr_masked = pred_regr[data.mask]
                 y_masked = y[data.mask, :]
+
+                if eval_mode is False:
+                    pred_class_masked = y_masked[:, 0]
 
                 # process output and true targets to correct format
                 pred_true_val = convert_array_to_real_values(pred_class_masked, pred_regr_masked)
@@ -688,6 +696,16 @@ class GridSearchRunner:
                                                           edge_weight_coefficient=1.0 / 200,
                                                           edge_colour_coefficient=1.0 / 200)
 
+        def within_n_percent_error(true, prediction, n=0.1):
+            mask = true > 1.0   # Only select those which aren't small values, as they perturbate the output
+            true = true[mask]
+            prediction = prediction[mask]
+            difference = np.abs(true - prediction)
+            error = difference / true
+            error_within_n = np.sum(error < n)
+            total_num = error.shape[0]
+            return error_within_n/total_num
+
         # Calculate scores PrT
         true_outputs_prt_regr = np.concatenate(true_outputs_prt_regr, axis=0)
         predicted_outputs_prt_regr = np.concatenate(predicted_outputs_prt_regr, axis=0)
@@ -698,6 +716,7 @@ class GridSearchRunner:
         rec_rmse = mean_squared_error(true_outputs_prt_regr, predicted_outputs_prt_regr, squared=False)
         rec_r2 = r2_score(true_outputs_prt_regr, predicted_outputs_prt_regr)
         rec_mape = mean_absolute_percentage_error(true_outputs_prt_regr, predicted_outputs_prt_regr)
+        rec_within_10_perc = within_n_percent_error(true_outputs_prt_regr, predicted_outputs_prt_regr, n=0.1)
 
         # calculate classification statistics as well
         true_outputs_prt_class = np.concatenate(true_outputs_prt_class, axis=0)
@@ -737,6 +756,7 @@ class GridSearchRunner:
             print("RMSE: " + str(rec_rmse))
             print("R^2: " + str(rec_r2))
             print("MAPE: " + str(rec_mape))
+            print("% of non-zero samples within 10 percent error:" + str(rec_within_10_perc))
 
             # print classification statistics as well
             print("Confusion Matrix:")
@@ -755,7 +775,7 @@ class GridSearchRunner:
                                                                    mask_below_val=0.0,
                                                                    visualizations=False, dataset_validation_extras=None,
                                                                    logger=None,
-                                                                   plot_scatter_pred=False):
+                                                                   plot_scatter_pred=False, eval_mode=True):
         return self._hierarchical_regr_mae_validation_score_direct_graph(validation_loader=validation_loader,
                                                                         model=model,
                                                                         visualizations=visualizations,
@@ -764,6 +784,7 @@ class GridSearchRunner:
                                                                         vis_edge_attr_weight="link_prt_volume",
                                                                         buckets=buckets,
                                                                         mask_below_val=mask_below_val,
-                                                                        plot_scatter_pred=plot_scatter_pred)
+                                                                        plot_scatter_pred=plot_scatter_pred,
+                                                                         eval_mode= eval_mode)
 
 
