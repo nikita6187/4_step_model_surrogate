@@ -340,7 +340,7 @@ try:
 
                 # next print version in training mode to check how well regression is working, if the classification
                 # were perfect
-                print("Full Validation Training Mode:")
+                print("Validation for targets >10 veh/h Training Mode (OVEROPTIMISTIC, do not use for evaluation):")
                 validation(min_pred_value_to_use=0.0, eval_mode=False)
 
                 # Next to validation only with >10.0 veh/h targets

@@ -137,6 +137,10 @@ Problems -> what happens
 
 36. H Regr not predicting well regression  (2021_09_15___13_59_44)    ->    try no activation function   -> only marginal improvements (2021_09_17___10_37_43) [x]
 
+
+37. H Regr not predicting well with 3 buckets (2021_09_15___13_59_44)  -> try more FF -> doesn't converge well (2021_09_22___16_19_29) [x]
+
+
 ============================ Archived Problems/Flow ===========================================
 
 
@@ -167,7 +171,10 @@ Problems -> what happens
 
 
 
-37. H Regr not predicting well with 3 buckets (2021_09_15___13_59_44)   ->   try 7 buckets   -> slight improvement, but some buckets suffering and more distribution (2021_09_21___09_39_51)   -> try 6 buckets and more FF 
+
+
+38. H Regr not predicting well with 3 buckets (2021_09_15___13_59_44)   ->   try 7 buckets   -> slight improvement, but some buckets suffering and more distribution (2021_09_21___09_39_51)   -> try various buckets ->
+							    
 
 
 
