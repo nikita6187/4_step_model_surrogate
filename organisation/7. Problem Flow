@@ -141,6 +141,11 @@ Problems -> what happens
 37. H Regr not predicting well with 3 buckets (2021_09_15___13_59_44)  -> try more FF -> doesn't converge well (2021_09_22___16_19_29) [x]
 
 
+38. H Regr not predicting well with 3 buckets (2021_09_15___13_59_44)   ->   try 7 buckets   -> slight improvement, but some buckets suffering and more distribution (2021_09_21___09_39_51)   -> try various buckets ->  45 buckets is better overall (roughly same MAE, better % within 10% error), however, requires good classification (2021_09_29___11_51_17) [x]
+
+
+
+
 ============================ Archived Problems/Flow ===========================================
 
 
@@ -162,6 +167,8 @@ Problems -> what happens
 25. Combined GAT + GCN seems to be able to model best more complex effects such as congestion even though its score isn't the highest  -> think of alternative metrics
 
 
+40. H-regr with res net for residual seems to be better for regression (maybe overfitting) -> use it later
+
 
 
 
@@ -169,11 +176,14 @@ Problems -> what happens
 
 
 
+39. Need to compare using % within 10% error on all models   ->  
 
 
 
+40. Classification with finer bins needed  ->  
 
-38. H Regr not predicting well with 3 buckets (2021_09_15___13_59_44)   ->   try 7 buckets   -> slight improvement, but some buckets suffering and more distribution (2021_09_21___09_39_51)   -> try various buckets ->
+
+
 							    
 
 
