@@ -103,6 +103,5 @@ plot(a_percent_lines_non_zero, "% within 10% error for targets >10 veh/h", "Epoc
 # Plot MAE
 plot(a_mae_lines, "MAE", "Epoch", "MAE", ylim=(0, 250))
 
-# TODO: checkout 2021_09_22, 2021_09_23
 
 
