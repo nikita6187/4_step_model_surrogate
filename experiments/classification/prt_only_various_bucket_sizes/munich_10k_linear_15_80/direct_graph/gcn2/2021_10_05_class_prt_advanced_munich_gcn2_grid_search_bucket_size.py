@@ -44,143 +44,312 @@ sys.stderr = logger
 
 
 grid_search_params = {
-    # TODO: finish this
+    "num_res_feed_forward_layers": [3],
+    "link_prt_volume_buckets": [list(range(0, 4500, 50)),
+                                list(range(0, 4500, 100)),
+                                list(range(0, 4600, 200)),
+                                list(range(0, 4500, 250))],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
 
-# DATA FORMAT:
-# Node attrs to use as input: x_coord, y_coord, is_zone, employed_car, employed_no_car, workplaces,
-#                             shopping, others, is_stop
-# Edge attrs to use as input: bus_line, link_type, link_length, link_prt_capacity, link_prt_v0, forward, x_dir, y_dir
-# Output: edge att 'link_prt_volume'
+try:
+    for idx in range(grid_search_runner.num_permutations):
+        index, parameters = grid_search_runner.get_next_permutation()
 
-def load_in_data(indices_check=None):
-    """
-    :param indices_check: Tuple of three lists [train_indices, valid_indices, test_indices]. If none, then generates
-    them. Should only be done once, as cache manager then makes sure that indices stay the same.
-    :return: dataset and meta info
-    """
+        print("===================================== NEW RUN ==================================")
+        print("With parameters: ")
+        print(parameters)
 
-    # TODO: check step by step if it makes sense
+        # DATA FORMAT:
+        # Node attrs to use as input: x_coord, y_coord, is_zone, employed_car, employed_no_car, workplaces,
+        #                             shopping, others, is_stop
+        # Edge attrs to use as input: bus_line, link_type, link_length, link_prt_capacity, link_prt_v0, forward, x_dir,
+        # y_dir
+        # Output: edge att 'link_prt_volume'
 
-    link_prt_volume_buckets = []
-    link_put_volume_buckets = [10, 300, 1000000]   # Not used right now
+        def load_in_data(indices_check=None):
+            """
+            :param indices_check: Tuple of three lists [train_indices, valid_indices, test_indices]. If none, then generates
+            them. Should only be done once, as cache manager then makes sure that indices stay the same.
+            :return: dataset and meta info
+            """
+            min_pred_val = 10.0
 
-    default_edge_fill_in_data = {
-        "bus_line": True,
-        "link_type": 1.0,
-        "link_length": 0.0,
-        "link_prt_capacity": 10000,
-        "link_prt_v0": 50.0,
-        "link_prt_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
-        "link_put_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
-        "forward": 0.0,  # TODO: make this smarter
-    }
+            link_prt_volume_buckets = parameters["link_prt_volume_buckets"]
+            link_put_volume_buckets = [10, 300, 1000000]  # Not used right now
 
-    for_node_attributes = {
-        "bus_line": False,
-        "link_type": -1.0,
-        "link_length": 0,
-        "link_prt_capacity": 0,
-        "link_put_volume": 0.0,
-        "link_prt_volume": 0.0,
-        "link_prt_v0": 0,
-        "forward": -1.0,
-        "x_dir": 0.0,
-        "y_dir": 0.0,
-        "is_node": 1.0,
-    }
+            default_edge_fill_in_data = {
+                "bus_line": True,
+                "link_type": 1.0,
+                "link_length": 0.0,
+                "link_prt_capacity": 10000,
+                "link_prt_v0": 50.0,
+                "link_prt_volume": 0.0,  # TODO:   maybe make this the sum of incoming volumes
+                "link_put_volume_without_walk": 0.0,  # TODO:      maybe make this the sum of incoming volumes
+                "forward": 0.0,  # TODO: make this smarter
+            }
 
-    for_edge_attributes = {
-        "x_coord" : 0.0,
-        "y_coord": 0.0,
-        "is_zone": False,
-        "employed_car": 0.0,
-        "employed_no_car": 0.0,
-        "workplaces": 0.0,
-        "shopping": 0.0,
-        "others": 0.0,
-        "is_stop": 0.0,
-        "is_node": 0.0,
-    }
+            for_node_attributes = {
+                "bus_line": False,
+                "link_type": -1.0,
+                "link_length": 0,
+                "link_prt_capacity": 0,
+                "link_put_volume_without_walk": 0.0,
+                "link_prt_volume": 0.0,
+                "link_prt_v0": 0,
+                "forward": -1.0,
+                "x_dir": 0.0,
+                "y_dir": 0.0,
+                "is_node": 1.0,
+            }
 
-    # Load in Data
-    dataset = DataLoader(
-        path_to_pickle_dataset=r"/home/nikita/TSE/4_step_model_surrogate/experiments/data/munich_10k_linear_15_80/2021_07_28/2021_07_28_10k_munich.pickle")()
+            for_edge_attributes = {
+                "x_coord": 0.0,
+                "y_coord": 0.0,
+                "is_zone": False,
+                "employed_car": 0.0,
+                "employed_no_car": 0.0,
+                "workplaces": 0.0,
+                "shopping": 0.0,
+                "others": 0.0,
+                "is_stop": 0.0,
+                "is_node": 0.0,
+            }
 
-    dataset = DataRawPreProcessorGraphSizeHistogram()(dataset)
-    dataset = DataRawPreProcessorRemoveAttributes(node_attributes_to_remove=["num_links", "pax_board", "pax_alight",
-                                                                             "connected_nodes"],
-                                                  edge_attributes_to_remove=["origin_node_id", "destination_node_id",
-                                                                             "link_numlanes", "link_prt_vcur",
-                                                                             'link_prt_t0', 'like_prt_tcur',
-                                                                             'link_put_tcur_bus', 'link_put_tcur_walk',
-                                                                             'headway',
-                                                                             'link_put_volume_without_walk'])(dataset)
-    dataset = DataRawPreProcessorCreateZoneNodes(default_edge_fill_in_data=default_edge_fill_in_data)(dataset)
-    dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
-    dataset = DataRawPreProcessorBucketIDEdges({"link_prt_volume": link_prt_volume_buckets,
-                                                "link_put_volume": link_put_volume_buckets})(dataset)
-    dataset_pre_directgraph = copy.deepcopy(dataset)
-    dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
-    dataset = DataRawPreProcessorAddEdgeDirection()(dataset)
-    dataset = DataRawPreProcessorDirectGraph(default_node_attributes=for_node_attributes,
-                                             default_edge_attributes=for_edge_attributes)(dataset)
-    dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(dataset)
-    dataset, input_feature_names, output_feature_name = DataNumpyConverter(
-        output_attributes=["link_prt_volume", "link_put_volume"])(dataset, raw_dataset_as_extra=dataset_pre_directgraph)
-    dataset = DataFinalProcessorGraphHistogram()(dataset)
-    dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
-    dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset, plot_data=False)
-    dataset = DataFinalProcessorGraphHistogram()(dataset)
-    dataset_training, dataset_validation, dataset_test, valid_indices = DataSplitter(
-        training_split=0.6, validation_split=0.2, test_split=0.2, debug_output=False)(dataset, indices_check)
-    print("Finished Loading data in!")
+            # Load in Data
+            dataset = DataLoader(
+                path_to_pickle_dataset=r"/home/nikita/TSE/4_step_model_surrogate/experiments/data/munich_10k_linear_15_80/2021_07_28/2021_07_28_10k_munich.pickle")()
 
-    # Final data processing
-    data_helper = DataHelper()
-    dataset_training, dataset_training_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_training)
-    dataset_validation, dataset_validation_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_validation)
+            dataset = DataRawPreProcessorGraphSizeHistogram()(dataset)
+            dataset = DataRawPreProcessorRemoveAttributes(
+                node_attributes_to_remove=["num_links", "pax_board", "pax_alight",
+                                           "connected_nodes"],
+                edge_attributes_to_remove=["origin_node_id", "destination_node_id",
+                                           "link_numlanes", "link_prt_vcur",
+                                           'link_prt_t0', 'like_prt_tcur',
+                                           'link_put_tcur_bus', 'link_put_tcur_walk',
+                                           'headway',
+                                           'link_put_volume'])(dataset)
+            dataset = DataRawPreProcessorCreateZoneNodes(default_edge_fill_in_data=default_edge_fill_in_data)(dataset)
+            dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
+            dataset = DataRawPreProcessorBucketIDEdges({"link_prt_volume": link_prt_volume_buckets,
+                                                        "link_put_volume_without_walk": link_put_volume_buckets})(dataset)
+            dataset_pre_directgraph = copy.deepcopy(dataset)
+            dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(
+                dataset)
+            dataset = DataRawPreProcessorAddEdgeDirection()(dataset)
+            dataset = DataRawPreProcessorDirectGraph(default_node_attributes=for_node_attributes,
+                                                     default_edge_attributes=for_edge_attributes)(dataset)
+            dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(
+                dataset)
+            dataset, input_feature_names, output_feature_name = DataNumpyConverter(
+                output_attributes=["link_prt_volume",
+                                   "link_put_volume_without_walk"])(dataset,
+                                                                    raw_dataset_as_extra=dataset_pre_directgraph)
+            dataset = DataFinalProcessorGraphHistogram()(dataset)
+            dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
+            dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset,
+                                                                                                   plot_data=False)
+            dataset = DataFinalProcessorGraphHistogram()(dataset)
+            dataset_training, dataset_validation, dataset_test, valid_indices = DataSplitter(
+                training_split=0.6, validation_split=0.2, test_split=0.2, debug_output=False)(dataset, indices_check)
+            print("Finished Loading data in!")
 
-    print("Finished loading in dataset")
+            # Final data processing
+            data_helper = DataHelper()
+            dataset_training, dataset_training_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_training)
+            dataset_validation, dataset_validation_extras = data_helper.convert_to_pytorch_geo_node_mask(
+                dataset_validation)
 
-    return dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, \
-           input_feature_names, output_feature_name, valid_indices
+            print("Finished loading in dataset")
 
-
-cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
-                             dataset_cache_folder_path="linux")
-dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
-    output_feature_name, valid_indices = cache_manager(load_in_data)
-cache_manager.save_check_indices(valid_indices)
-
-# GCN model here
-
-# First hyperparams
-batch_size = 32
-
-
-# Next data loading
-import torch.nn
-import torch_geometric
-from torch_geometric.data import DataLoader
-from torch_geometric.nn import GATv2Conv, GCN2Conv
-import torch.nn.functional as F
-import torch.optim
-from sklearn.metrics import classification_report
-from sklearn.metrics import f1_score
+            return dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, \
+                   input_feature_names, output_feature_name, valid_indices, min_pred_val, link_prt_volume_buckets
 
 
-num_input_features = dataset_training[0].num_node_features
-num_output_features_prt = torch.max(dataset_training[0].y[:, 0]) + 1
-num_output_features_put = torch.max(dataset_training[0].y[:, 1]) + 1
+        cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
+                                     dataset_cache_folder_path="linux")
+        dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
+        output_feature_name, valid_indices, min_pred_val, link_prt_buckets = cache_manager(load_in_data)
+        cache_manager.save_check_indices(valid_indices)
 
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        print("Finished data loading, now model specification")
 
-dataset_training = [x.to(device) for x in dataset_training]
-training_loader = DataLoader(dataset_training, batch_size=batch_size, shuffle=True)
-validation_loader = DataLoader(dataset_validation, batch_size=1, shuffle=False)
+        # First hyperparams
+        batch_size = 11
+
+        # Next data loading
+        import torch.nn
+        import torch_geometric
+        from torch_geometric.data import DataLoader
+        from torch_geometric.nn import GATv2Conv, GCN2Conv, GraphNorm
+        import torch.nn.functional as F
+        import torch.optim
+        from sklearn.metrics import classification_report
+        from sklearn.metrics import f1_score
+
+        num_input_features = dataset_training[0].num_node_features
+        num_output_features_prt = len(link_prt_buckets)
+        num_output_features_put = torch.max(dataset_training[0].y[:, 1]) + 1
+
+        device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+
+        dataset_training = [x.to(device) for x in dataset_training]
+        training_loader = DataLoader(dataset_training, batch_size=batch_size, shuffle=True)
+        validation_loader = DataLoader(dataset_validation, batch_size=1, shuffle=False)
 
 
+        class GCN(torch.nn.Module):
+            """Using basic setup from best regression model (2021_09_08___11_48_36)"""
+
+            def __init__(self, num_res_feed_forward, hidden_channels=512, num_layers=70, alpha=0.1, theta=1.5,
+                         dropout=0.25):
+                super(GCN, self).__init__()
+
+                self.lin1 = torch.nn.Linear(num_input_features, hidden_channels)
+
+                self.convs = torch.nn.ModuleList()
+
+                for layer in range(num_layers):
+                    self.convs.extend([
+                        GraphNorm(hidden_channels),
+                        GCN2Conv(hidden_channels, alpha=alpha, theta=theta, layer=layer + 1, shared_weights=True,
+                                 normalize=True)]
+                    )
+
+                self.linears = torch.nn.ModuleList()
+                for layer in range(num_res_feed_forward):
+                    self.linears.extend([
+                        torch.nn.Linear(hidden_channels, hidden_channels),
+                        torch.nn.Linear(hidden_channels, hidden_channels)
+                    ]
+                    )
+
+                self.dropout = dropout
+                self.alpha = alpha
+                self.lin_prt_final = torch.nn.Linear(hidden_channels, num_output_features_prt)
+
+            def forward(self, data):
+
+                x_0, edge_index, edge_weight = data.x, data.edge_index, data.edge_attr
+
+                x = x_1 = self.lin1(x_0)
+
+                for idx in range(0, len(self.convs), 2):
+                    norm = self.convs[idx]
+                    conv = self.convs[idx + 1]
+
+                    x = F.dropout(x, p=self.dropout, training=self.training)
+                    x = conv(x, x_1, edge_index, edge_weight)
+                    x = norm(x, batch=data.batch)
+                    x = x.relu()
+
+                # Do final residual feed forward
+                for idx in range(0, len(self.linears), 2):
+                    prev_x = x
+                    x = self.linears[idx](x)
+                    x = x.relu()
+
+                    x = self.linears[idx + 1](x)
+                    x = (1 - self.alpha) * x + (self.alpha * prev_x)
+
+                    x = x.relu()
+
+                prt_x = self.lin_prt_final(x)
+
+                return F.log_softmax(prt_x, dim=1)
+
+
+        gcn = GCN(num_res_feed_forward=parameters["num_res_feed_forward_layers"]).to(device)
+        gcn.train()
+
+        criterion1 = torch.nn.NLLLoss()
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
+
+        # Training
+        running_loss = 0.0
+        training_init_time = time.time()
+        running_losses = []
+        running_f1s = []
+        num_epochs_no_improvement = 10
+        print("Starting training")
+
+        for epoch in range(300):  # loop over the dataset multiple times
+
+            running_loss = 0.0
+            for i, data in enumerate(training_loader, 0):
+                # zero the parameter gradients
+                optimizer.zero_grad()
+
+                # forward + backward + optimize
+                outputs_prt = gcn(data.to(device))
+
+                # Apply mask
+                outputs_prt = outputs_prt[data.mask.to(torch.bool), :]
+                y = torch.reshape(data.y[:, 0], shape=(-1,))[data.mask.to(torch.bool)]
+
+                loss_prt = criterion1(outputs_prt, y)
+                loss = loss_prt
+                loss.backward()
+                optimizer.step()
+
+                # print statistics
+                running_loss += loss.item()
+
+            running_loss = running_loss / len(training_loader)
+            running_losses.append(float(running_loss))
+            print("Epoch: " + str(epoch) + " running_loss: " + str(running_loss))
+
+            # Every 10 iterations get validation score
+            if epoch % 10 == 0:
+
+                # validation runner
+                def validation():
+                    rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(validation_loader, model=gcn,
+                                                                                        device=device,
+                                                                                        verbose=True,
+                                                                                        visualizations=False,
+                                                                                        dataset_validation_extras=dataset_validation_extras,
+                                                                                        logger=logger)
+                    return rec_f1
+
+                print("Full Validation Eval:")
+                rec_f1 = validation()
+
+                running_f1s.append(rec_f1)
+                print("Current F1 score: " + str(rec_f1))
+
+                # Save model if its good
+                if max(running_f1s) == rec_f1:
+                    logger.save_model_pickle(gcn, model_appendix=str(index) + "_running_backup")
+
+            # Early stopping
+            if len(running_losses) > 2 * num_epochs_no_improvement:
+                min_loss = min(running_losses[:num_epochs_no_improvement])
+
+                if min(running_losses[-num_epochs_no_improvement:]) > min_loss or \
+                        math.isclose(min(running_losses[-num_epochs_no_improvement:]), min_loss, abs_tol=0.001):
+                    print("Early stopping due to no improvement!")
+                    break
+
+        print('Finished Training in minutes: ' + str((time.time() - training_init_time) / 60.0))
+
+        # Validation, take min of all epochs
+        rec_f1 = float(min(running_f1s))
+
+        print("Validation final F1: " + str(rec_f1))
+
+        score_dic = {
+            "f1": rec_f1,
+            "running_losses": running_losses,
+            "running_f1s": running_f1s,
+        }
+        grid_search_runner.save_permutation_score_and_model(index=index, score_dictionary=score_dic, model=gcn)
+
+except Exception as e:
+    traceback.print_exc()
+    os.system('systemctl poweroff')
+
+os.system('systemctl poweroff')
 

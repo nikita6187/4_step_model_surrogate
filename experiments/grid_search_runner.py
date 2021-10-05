@@ -2,6 +2,7 @@ import time
 
 import numpy as np
 import itertools
+import sys
 
 import torch
 from matplotlib import pyplot as plt
@@ -36,6 +37,8 @@ class GridSearchRunner:
         self.parameter_dictionary = parameter_dictionary
         self.logger = logger
         self.verbose = verbose
+
+        np.set_printoptions(threshold=sys.maxsize)
 
         self.num_permutations = np.prod([len(self.parameter_dictionary[k]) for k in self.parameter_dictionary.keys()])
         self._permutation_dictionary_keys = list(self.parameter_dictionary.keys())
