@@ -60,6 +60,7 @@ try:
         print("===================================== NEW RUN ==================================")
         print("With parameters: ")
         print(parameters)
+        print("Excluding all values where targets are in [0, 10] veh/h")
 
         # DATA FORMAT:
         # Node attrs to use as input: x_coord, y_coord, is_zone, employed_car, employed_no_car, workplaces,
@@ -141,9 +142,9 @@ try:
                                            'link_put_volume'])(dataset)
             dataset = DataRawPreProcessorCreateZoneNodes(default_edge_fill_in_data=default_edge_fill_in_data)(dataset)
             dataset = DataRawPreProcessorNormalizeAttribute(attributes_to_normalize=["x_coord", "y_coord"])(dataset)
+            dataset_pre_directgraph = copy.deepcopy(dataset)
             dataset = DataRawPreProcessorBucketIDEdges({"link_prt_volume": link_prt_volume_buckets,
                                                         "link_put_volume_without_walk": link_put_volume_buckets})(dataset)
-            dataset_pre_directgraph = copy.deepcopy(dataset)
             dataset = DataRawPreProcessorVisualize(id_to_visualize=4, node_attribute_to_visualize="link_prt_volume")(
                 dataset)
             dataset = DataRawPreProcessorAddEdgeDirection()(dataset)
@@ -327,7 +328,8 @@ try:
                                                                                         visualizations=False,
                                                                                         dataset_validation_extras=dataset_validation_extras,
                                                                                         logger=logger,
-                                                                                        bucket_to_ignore=bucket_to_ignore)
+                                                                                        bucket_to_ignore=bucket_to_ignore,
+                                                                                        buckets=link_prt_buckets)
                     return rec_f1
 
                 print("Full Validation Eval:")

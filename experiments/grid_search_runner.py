@@ -225,7 +225,8 @@ class GridSearchRunner:
 
     def _f1_validation_score_direct_graph(self, dimension, validation_loader, model, device, verbose=True,
                                           visualizations=False, dataset_validation_extras=None, logger=None,
-                                          vis_edge_attr_weight="link_prt_volume", bucket_to_ignore=None):
+                                          vis_edge_attr_weight="link_prt_volume", bucket_to_ignore=None,
+                                          buckets=None):
         """
         NOTE: THIS IS FOR DIRECT GRAPH CONVERSION!
         Evaluates a model on the given validation set, looking online at the PrT results (index 0).
@@ -238,17 +239,22 @@ class GridSearchRunner:
         :param dataset_validation_extras: List of dictionaries with extra information, used for visualizations
         :param logger: experiment_logger instance.
         :param bucket_to_ignore: if not None, ignores the values of predictions where the targets are with this id
+        :param buckets: list of bucket values. If provided, adds statistics from regression such as MAE
         :return: Returns final macro F1 score.
         """
 
         predicted_outputs_prt = []
         true_outputs_prt = []
 
+        # Use for getting true values and calculating regression type statistics
+        predicted_outputs_values = []
+        true_outputs_prt_values = []
+
         post_processing = DataPostProcessorPyTorchGeo()
 
         model.eval()
 
-        # First PrT
+        # Get values
         with torch.no_grad():
             for idx, data in zip(range(len(validation_loader)), validation_loader):
                 # Do prediction on validation set
@@ -261,17 +267,46 @@ class GridSearchRunner:
                 y = data.y[:, dimension]
 
                 data.mask = data.mask.to(torch.bool)
-                pred_masked = pred[data.mask]
-                y_masked = y[data.mask]
+                pred_masked_init = pred[data.mask]
+                y_masked_init = y[data.mask]
 
                 # apply bucket_to_ignore
                 if bucket_to_ignore is not None:
-                    new_mask = torch.ne(y_masked, bucket_to_ignore)
-                    y_masked = y_masked[new_mask]
-                    pred_masked = pred_masked[new_mask]
+                    new_mask = torch.ne(y_masked_init, bucket_to_ignore)
+                    y_masked = y_masked_init[new_mask]
+                    pred_masked = pred_masked_init[new_mask]
+                else:
+                    y_masked = y_masked_init
+                    pred_masked = pred_masked_init
 
                 predicted_outputs_prt.append(pred_masked)
                 true_outputs_prt.append(y_masked)
+
+                # Calculate true values if provided
+                if buckets is not None:
+                    data_extras = dataset_validation_extras[idx]
+                    pred_np = pred.cpu().numpy().astype(int)
+                    y_cpu = y.cpu().numpy().astype(int)
+
+                    # Get original target values
+                    for node_idx in range(y_cpu.shape[0]):
+                        if node_idx in data_extras["original_nodes_to_edges"]:
+                            # Ignore buckets
+                            if bucket_to_ignore is not None and y_cpu[node_idx] == bucket_to_ignore:
+                                continue
+
+                            u, v = data_extras["original_nodes_to_edges"][node_idx]
+                            edge_attr_name = "link_prt_volume" if dimension == 0 else "link_put_volume_without_walk"
+                            true_outputs_prt_values.append(
+                                data_extras["networkx_original"].get_edge_data(u, v)[edge_attr_name])
+
+                    # Also get average of predictions
+                    for node_idx in range(pred_np.shape[0]):
+                        if bucket_to_ignore is not None and y_cpu[node_idx] == bucket_to_ignore:
+                            continue
+                        upper_bound = buckets[pred_np[node_idx]]
+                        lower_bound = 0 if pred_np[node_idx] == 0 else buckets[pred_np[node_idx] - 1]
+                        predicted_outputs_values.append((upper_bound + lower_bound)/2.0)  # Use average of bucket
 
                 # Do visualizations
                 if visualizations:
@@ -331,12 +366,50 @@ class GridSearchRunner:
         true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
         predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
 
+        # If given, calculate regression scores, assuming the middle of each bucket
+        if buckets is not None:
+            true_outputs_prt_values = np.asarray(true_outputs_prt_values)
+            predicted_outputs_values = np.asarray(predicted_outputs_values)
+
+            def within_n_percent_error(true, prediction, n=0.1):
+                mask = true > 1.0  # Only select those which aren't small values, as they perturbate the output
+                true = true[mask]
+                prediction = prediction[mask]
+                difference = np.abs(true - prediction)
+                error = difference / true
+                error_within_n = np.sum(error < n)
+                total_num = error.shape[0]
+                return error_within_n / total_num
+
+            # Record MAE
+            rec_mae = mean_absolute_error(true_outputs_prt_values, predicted_outputs_values)
+            rec_mse = mean_squared_error(true_outputs_prt_values, predicted_outputs_values, squared=True)
+            rec_rmse = mean_squared_error(true_outputs_prt_values, predicted_outputs_values, squared=False)
+            rec_r2 = r2_score(true_outputs_prt_values, predicted_outputs_values)
+            rec_mape = mean_absolute_percentage_error(true_outputs_prt_values, predicted_outputs_values)
+            rec_within_10_perc = within_n_percent_error(true_outputs_prt_values, predicted_outputs_values, n=0.1)
+
         if verbose:
+
             print("Confusion Matrix:")
             print(confusion_matrix(true_outputs_prt, predicted_outputs_prt))
 
             print("Validation scores PrT:")
             print(classification_report(true_outputs_prt, predicted_outputs_prt))
+
+            if buckets is not None:
+                print("True outputs")
+                ExperimentLogger.print_histogram(true_outputs_prt_values)
+
+                print("Predicted outputs")
+                ExperimentLogger.print_histogram(predicted_outputs_values)
+
+                print("MAE: " + str(rec_mae))
+                print("MSE: " + str(rec_mse))
+                print("RMSE: " + str(rec_rmse))
+                print("R^2: " + str(rec_r2))
+                print("MAPE: " + str(rec_mape))
+                print("% of non-zero samples within 10 percent error:" + str(rec_within_10_perc))
 
         # Record f1 and save model
         rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
@@ -347,22 +420,25 @@ class GridSearchRunner:
 
     def do_prt_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
                                                 visualizations=False, dataset_validation_extras=None, logger=None,
-                                                bucket_to_ignore=None):
+                                                bucket_to_ignore=None, buckets=None):
         return self._f1_validation_score_direct_graph(dimension=0, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
                                                       logger=logger, device=device, verbose=verbose,
                                                       vis_edge_attr_weight="link_prt_volume",
-                                                      bucket_to_ignore=bucket_to_ignore)
+                                                      bucket_to_ignore=bucket_to_ignore,
+                                                      buckets=buckets)
 
     def do_put_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
-                                                visualizations=False, dataset_validation_extras=None, logger=None):
+                                                visualizations=False, dataset_validation_extras=None, logger=None,
+                                                bucket_to_ignore=None, buckets=None):
         return self._f1_validation_score_direct_graph(dimension=1, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
                                                       logger=logger, device=device, verbose=verbose,
                                                       vis_edge_attr_weight="link_put_volume_without_walk",
-                                                      bucket_to_ignore=bucket_to_ignore)
+                                                      bucket_to_ignore=bucket_to_ignore,
+                                                      buckets=buckets)
 
     def _regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
                                                 output_scaling, log_preprocess=True, mask_below_val=0.0,
