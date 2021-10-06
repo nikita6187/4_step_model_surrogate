@@ -225,7 +225,7 @@ class GridSearchRunner:
 
     def _f1_validation_score_direct_graph(self, dimension, validation_loader, model, device, verbose=True,
                                           visualizations=False, dataset_validation_extras=None, logger=None,
-                                          vis_edge_attr_weight="link_prt_volume"):
+                                          vis_edge_attr_weight="link_prt_volume", bucket_to_ignore=None):
         """
         NOTE: THIS IS FOR DIRECT GRAPH CONVERSION!
         Evaluates a model on the given validation set, looking online at the PrT results (index 0).
@@ -237,6 +237,7 @@ class GridSearchRunner:
         :param visualizations: Set to true to visualize after each example.
         :param dataset_validation_extras: List of dictionaries with extra information, used for visualizations
         :param logger: experiment_logger instance.
+        :param bucket_to_ignore: if not None, ignores the values of predictions where the targets are with this id
         :return: Returns final macro F1 score.
         """
 
@@ -262,6 +263,12 @@ class GridSearchRunner:
                 data.mask = data.mask.to(torch.bool)
                 pred_masked = pred[data.mask]
                 y_masked = y[data.mask]
+
+                # apply bucket_to_ignore
+                if bucket_to_ignore is not None:
+                    new_mask = torch.ne(y_masked, bucket_to_ignore)
+                    y_masked = y_masked[new_mask]
+                    pred_masked = pred_masked[new_mask]
 
                 predicted_outputs_prt.append(pred_masked)
                 true_outputs_prt.append(y_masked)
@@ -339,12 +346,14 @@ class GridSearchRunner:
         return rec_f1_prt
 
     def do_prt_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
-                                                visualizations=False, dataset_validation_extras=None, logger=None):
+                                                visualizations=False, dataset_validation_extras=None, logger=None,
+                                                bucket_to_ignore=None):
         return self._f1_validation_score_direct_graph(dimension=0, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
                                                       logger=logger, device=device, verbose=verbose,
-                                                      vis_edge_attr_weight="link_prt_volume")
+                                                      vis_edge_attr_weight="link_prt_volume",
+                                                      bucket_to_ignore=bucket_to_ignore)
 
     def do_put_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
                                                 visualizations=False, dataset_validation_extras=None, logger=None):
@@ -352,7 +361,8 @@ class GridSearchRunner:
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
                                                       logger=logger, device=device, verbose=verbose,
-                                                      vis_edge_attr_weight="link_put_volume_without_walk")
+                                                      vis_edge_attr_weight="link_put_volume_without_walk",
+                                                      bucket_to_ignore=bucket_to_ignore)
 
     def _regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
                                                 output_scaling, log_preprocess=True, mask_below_val=0.0,

@@ -144,6 +144,8 @@ Problems -> what happens
 38. H Regr not predicting well with 3 buckets (2021_09_15___13_59_44)   ->   try 7 buckets   -> slight improvement, but some buckets suffering and more distribution (2021_09_21___09_39_51)   -> try various buckets ->  45 buckets is better overall (roughly same MAE, better % within 10% error), however, requires good classification (2021_09_29___11_51_17) [x]
 
 
+39. Need to compare using % within 10% error on all models   -> all quite similar to previous results (extra_eval) 
+
 
 
 ============================ Archived Problems/Flow ===========================================
@@ -176,14 +178,13 @@ Problems -> what happens
 
 
 
-39. Need to compare using % within 10% error on all models   ->  
+
+
+41. Classification with finer bins needed  ->  Init runs show too high bias toward bin [0, 10] veh/h  (2021_10_05___12_54_01)   -> ignore first bin, as we already have a good predictor for that ->
 
 
 
-40. Classification with finer bins needed  ->  
-
-
-
+42. High values come up less, so maybe remove them from eval, or make single bucket (i.e. non-equidistant bucket sizes)   ->  
 							    
 
 
