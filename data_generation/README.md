@@ -30,14 +30,12 @@ The algorithm works as follows:
 
 1. Load graph info from `.TNTP` files
 2. Select a random start node and add to `edge_nodes`
-3. Perform a random step along link from `edge_nodes` and add to network
-    - Remove previously taken node from `edge_nodes` 
-    - If no steps possible, add existing network nodes to `edge_nodes` and continue from there
-    - Repeat until `n` nodes in network
+3. Perform Breadth First Search until n nodes are gathered
 4. Select a `n * node_to_zone_ratio` number of nodes to be zones
     - A simple heuristic algorithm is used where a number of possible zone selections are presented, and the one with highest min distance is selected
 5. Create zones
     - See `ZoneGenerator` class for details
+    - Generate realistic socio-economic data
 6. Create 'len(zones) * nr_buslines_per_zone' bus lines
     - By default `nr_buslines_per_zone` is 1
     - Select two zones randomly based on priority as defined in `ZoneGenerator` class
