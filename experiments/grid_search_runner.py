@@ -226,7 +226,7 @@ class GridSearchRunner:
     def _f1_validation_score_direct_graph(self, dimension, validation_loader, model, device, verbose=True,
                                           visualizations=False, dataset_validation_extras=None, logger=None,
                                           vis_edge_attr_weight="link_prt_volume", bucket_to_ignore=None,
-                                          buckets=None):
+                                          buckets=None, plots=False):
         """
         NOTE: THIS IS FOR DIRECT GRAPH CONVERSION!
         Evaluates a model on the given validation set, looking online at the PrT results (index 0).
@@ -240,6 +240,7 @@ class GridSearchRunner:
         :param logger: experiment_logger instance.
         :param bucket_to_ignore: if not None, ignores the values of predictions where the targets are with this id
         :param buckets: list of bucket values. If provided, adds statistics from regression such as MAE
+        :param plots: If set to true, will produce various plots to better analyze the output of the model.
         :return: Returns final macro F1 score.
         """
 
@@ -249,6 +250,7 @@ class GridSearchRunner:
         # Use for getting true values and calculating regression type statistics
         predicted_outputs_values = []
         true_outputs_prt_values = []
+        graph_sizes = []
 
         post_processing = DataPostProcessorPyTorchGeo()
 
@@ -269,6 +271,7 @@ class GridSearchRunner:
                 data.mask = data.mask.to(torch.bool)
                 pred_masked_init = pred[data.mask]
                 y_masked_init = y[data.mask]
+                graph_sizes.append(np.sum(~data.mask.cpu().numpy()))
 
                 # apply bucket_to_ignore
                 if bucket_to_ignore is not None:
@@ -411,6 +414,106 @@ class GridSearchRunner:
                 print("MAPE: " + str(rec_mape))
                 print("% of non-zero samples within 10 percent error:" + str(rec_within_10_perc))
 
+        if plots:
+
+            assert buckets is not None, "Bucket data required for plotting!"
+
+            # Using MAE as main error function
+
+            # we gather MAE for each graph
+            plots_mae_individual = np.abs(true_outputs_prt_values - predicted_outputs_values)
+            plots_mae_graph_level = []
+            prev_index = 0
+            for graph_idx in range(len(graph_sizes)):
+                graph_mae = plots_mae_individual[prev_index:prev_index + graph_sizes[graph_idx]]
+                plots_mae_graph_level.append(np.mean(graph_mae))
+                prev_index += graph_sizes[graph_idx]
+
+            # Terrors within graph size (scatter, x axis graph size, y axis error)
+            plt.scatter(graph_sizes, plots_mae_graph_level, s=0.1, c="darkgreen")
+            plt.xlabel('Graph Size')
+            plt.ylabel('MAE')
+            plt.title("Graph Size vs MAE")
+            plt.show()
+
+            # heatmap of confusion matrix
+            cm = confusion_matrix(true_outputs_prt, predicted_outputs_prt)
+            fig = plt.figure(dpi=500)
+            ax = fig.add_subplot(111)
+            cax = ax.matshow(cm, cmap="gray")
+            plt.title('Confusion matrix')
+            fig.colorbar(cax)
+            plt.xlabel('Predicted')
+            plt.ylabel('True')
+            plt.show()
+
+            # binary heatmap of confusion matrix
+            cm = confusion_matrix(true_outputs_prt, predicted_outputs_prt)
+            cm[cm > 1] = 1
+            fig = plt.figure(dpi=500)
+            ax = fig.add_subplot(111)
+            cax = ax.matshow(cm, cmap="gray")
+            plt.title('Binary Confusion matrix (only 0 and >=1)')
+            fig.colorbar(cax)
+            plt.xlabel('Predicted')
+            plt.ylabel('True')
+            plt.show()
+
+            # scatter plot predicted vs true
+            plt.scatter(predicted_outputs_values, true_outputs_prt_values, s=0.1, c="black")
+            plt.axline((0, 0), (3000, 3000))
+            plt.xlabel('Predicted Output')
+            plt.ylabel('True output')
+            plt.title("Predicted vs True Output")
+            plt.show()
+
+            # scatter plot true vs predicted
+            plt.scatter(true_outputs_prt_values, predicted_outputs_values, s=0.1, c="black")
+            plt.axline((0, 0), (3000, 3000))
+            plt.ylabel('Predicted Output')
+            plt.xlabel('True output')
+            plt.title("True Output vs Predicted")
+            plt.show()
+
+            # scatter plot predicted vs residual
+            plt.scatter(predicted_outputs_values, true_outputs_prt_values - predicted_outputs_values,
+                        s=0.1, c="black")
+            plt.xlabel('Predicted Outputs')
+            plt.ylabel('Residual')
+            plt.title("Residual Plot")
+            plt.show()
+
+            # scatter plot predicted vs MAE
+            plt.scatter(predicted_outputs_values, plots_mae_individual,
+                        s=0.1, c="cornflowerblue")
+            plt.xlabel('Predicted Outputs')
+            plt.ylabel('Absolute Error')
+            plt.title("Predicted Value vs Absolute Error")
+            plt.show()
+
+            # scatter plot MAE vs predicted (same data, but different perspective might help)
+            plt.scatter(plots_mae_individual, predicted_outputs_values,
+                        s=0.1, c="cornflowerblue")
+            plt.ylabel('Predicted Outputs')
+            plt.xlabel('Absolute Error')
+            plt.title("Absolute Error vs Predicted Value")
+            plt.show()
+
+            # scatter plot true vs MAE
+            plt.scatter(true_outputs_prt_values, plots_mae_individual,
+                        s=0.1, c="darkblue")
+            plt.xlabel('True Outputs')
+            plt.ylabel('Absolute Error')
+            plt.title("True Value vs Absolute Error")
+            plt.show()
+
+            # Histogram of AEs
+            plt.hist(plots_mae_individual, bins=30)
+            plt.xlabel('Absolute Error')
+            plt.ylabel('Count')
+            plt.title("Histogram of Absolute Error")
+            plt.show()
+
         # Record f1 and save model
         rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
 
@@ -420,25 +523,25 @@ class GridSearchRunner:
 
     def do_prt_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
                                                 visualizations=False, dataset_validation_extras=None, logger=None,
-                                                bucket_to_ignore=None, buckets=None):
+                                                bucket_to_ignore=None, buckets=None, plots=False):
         return self._f1_validation_score_direct_graph(dimension=0, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
                                                       logger=logger, device=device, verbose=verbose,
                                                       vis_edge_attr_weight="link_prt_volume",
                                                       bucket_to_ignore=bucket_to_ignore,
-                                                      buckets=buckets)
+                                                      buckets=buckets, plots=plots)
 
     def do_put_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
                                                 visualizations=False, dataset_validation_extras=None, logger=None,
-                                                bucket_to_ignore=None, buckets=None):
+                                                bucket_to_ignore=None, buckets=None, plots=False):
         return self._f1_validation_score_direct_graph(dimension=1, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
                                                       logger=logger, device=device, verbose=verbose,
                                                       vis_edge_attr_weight="link_put_volume_without_walk",
                                                       bucket_to_ignore=bucket_to_ignore,
-                                                      buckets=buckets)
+                                                      buckets=buckets, plots=plots)
 
     def _regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
                                                 output_scaling, log_preprocess=True, mask_below_val=0.0,

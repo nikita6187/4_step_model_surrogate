@@ -34,6 +34,8 @@ import numpy as np
 import torch
 import copy
 
+
+
 from experiments.grid_search_runner import GridSearchRunner
 
 torch.manual_seed(1337)
@@ -54,9 +56,6 @@ grid_search_params = {
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
-parameters = {"link_prt_volume_buckets": grid_search_params["grid_search_params"][0]}
-
-
 def load_in_data(indices_check=None):
     """
     :param indices_check: Tuple of three lists [train_indices, valid_indices, test_indices]. If none, then generates
@@ -66,7 +65,7 @@ def load_in_data(indices_check=None):
     min_pred_val = 10.0
     bucket_to_ignore = 0  # Ignore bucket [0, 10] veh/h
 
-    link_prt_volume_buckets = parameters["link_prt_volume_buckets"]
+    link_prt_volume_buckets = list(range(50, 4500, 50))
 
     # Insert min_pred_val to be bucket, and then ignore during training
     link_prt_volume_buckets.insert(0, min_pred_val)
@@ -166,11 +165,13 @@ def load_in_data(indices_check=None):
 cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
                              dataset_cache_folder_path="linux")
 dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
-output_feature_name, valid_indices, min_pred_val, link_prt_buckets, \
-bucket_to_ignore = cache_manager(load_in_data)
+    output_feature_name, valid_indices, min_pred_val, link_prt_buckets, \
+    bucket_to_ignore = cache_manager(load_in_data)
 cache_manager.save_check_indices(valid_indices)
 
 print("Finished data loading, now model specification")
+
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 # First hyperparams
 batch_size = 11
@@ -189,11 +190,9 @@ num_input_features = dataset_training[0].num_node_features
 num_output_features_prt = len(link_prt_buckets)
 num_output_features_put = torch.max(dataset_training[0].y[:, 1]) + 1
 
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
-dataset_training = [x.to(device) for x in dataset_training]
-training_loader = DataLoader(dataset_training, batch_size=batch_size, shuffle=True)
 validation_loader = DataLoader(dataset_validation, batch_size=1, shuffle=False)
+
 
 
 class GCN(torch.nn.Module):
@@ -258,14 +257,20 @@ class GCN(torch.nn.Module):
 
 
 # load in model
-with bz2.BZ2File("./logs/2021_08_17___10_37_15/model_0.pbz2", 'rb') as handle:
+with bz2.BZ2File("./logs/2021_10_06___14_10_34/model_0.pbz2", 'rb') as handle:
     gcn = pickle.load(handle)
 
 print("Running F1 on test set!")
 
-rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(test_loader, model=gcn, device=device,
+rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(validation_loader, model=gcn,
+                                                                    device=device,
                                                                     verbose=True,
                                                                     visualizations=False,
-                                                                    dataset_validation_extras=dataset_test_extras,
-                                                                    logger=logger)
+                                                                    dataset_validation_extras=dataset_validation_extras,
+                                                                    logger=logger,
+                                                                    bucket_to_ignore=bucket_to_ignore,
+                                                                    buckets=link_prt_buckets,
+                                                                    plots=True)
+
+
 
