@@ -182,8 +182,11 @@ try:
                                      dataset_cache_folder_path="linux")
         dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
             output_feature_name, valid_indices, min_pred_val, link_prt_buckets, \
-            bucket_to_ignore = cache_manager(load_in_data)
+            bucket_to_ignore = cache_manager(load_in_data,
+                                             force_fresh_load=True)  # We have to load in fresh, due to buckets
         cache_manager.save_check_indices(valid_indices)
+
+        print("Final buckets: " + str(link_prt_buckets))
 
         print("Finished data loading, now model specification")
 
