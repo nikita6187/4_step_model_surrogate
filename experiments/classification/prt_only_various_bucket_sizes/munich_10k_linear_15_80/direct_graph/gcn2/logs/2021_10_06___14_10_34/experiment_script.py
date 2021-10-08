@@ -354,7 +354,7 @@ try:
         print('Finished Training in minutes: ' + str((time.time() - training_init_time) / 60.0))
 
         # Validation, take min of all epochs
-        rec_f1 = float(min(running_f1s))
+        rec_f1 = float(max(running_f1s))
 
         print("Validation final F1: " + str(rec_f1))
 
