@@ -180,17 +180,15 @@ Problems -> what happens
 
 
 
-41. Classification with finer bins needed  ->  Init runs show too high bias toward bin [0, 10] veh/h  (2021_10_05___12_54_01)   -> ignore first bin, as we already have a good predictor for that ->
+41. Classification with finer bins needed  ->  Init runs show too high bias toward bin [0, 10] veh/h  (2021_10_05___12_54_01)   -> ignore first bin, as we already have a good predictor for that -> get better results, but still only at level of regression (2021_10_06___14_10_34)  -> try out further bin combinations -> 
 
 
 
-42. High values come up less, so maybe remove them from eval, or make single bucket (i.e. non-equidistant bucket sizes)   ->  
+42. High values come up less, so maybe remove them from eval, or make single bucket (i.e. non-equidistant bucket sizes), supported by visualizations in (plots/90_buckets)  ->  
 							    
 
 
 43. Potentially when looking only at >10 veh/h with lots of buckets we have too little data   ->   incorporate second dataset from synthetic algorithm  ->  
-
-
 
 
 
