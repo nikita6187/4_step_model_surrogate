@@ -562,6 +562,77 @@ class GridSearchRunner:
             plt.title("Histogram of Absolute Error")
             plt.show()
 
+            # ########################### Using WEIGHTED MAE as main error function ############################
+            plots_mae_individual = np.abs(true_outputs_prt_values - predicted_outputs_prt_weighted)
+            plots_mae_graph_level = []
+            prev_index = 0
+            for graph_idx in range(len(graph_sizes)):
+                graph_mae = plots_mae_individual[prev_index:prev_index + graph_sizes[graph_idx]]
+                plots_mae_graph_level.append(np.mean(graph_mae))
+                prev_index += graph_sizes[graph_idx]
+
+            # Terrors within graph size (scatter, x axis graph size, y axis error)
+            plt.scatter(graph_sizes, plots_mae_graph_level, s=0.1, c="darkgreen")
+            plt.xlabel('Graph Size')
+            plt.ylabel('Weighted MAE')
+            plt.title("Graph Size vs Weighted MAE")
+            plt.show()
+
+            # scatter plot predicted vs true
+            plt.scatter(predicted_outputs_prt_weighted, true_outputs_prt_values, s=0.1, c="black")
+            plt.axline((0, 0), (3000, 3000))
+            plt.xlabel('Weighted Predicted Output')
+            plt.ylabel('True output')
+            plt.title("Weighted Predicted vs True Output")
+            plt.show()
+
+            # scatter plot true vs predicted
+            plt.scatter(true_outputs_prt_values, predicted_outputs_prt_weighted, s=0.1, c="black")
+            plt.axline((0, 0), (3000, 3000))
+            plt.ylabel('Weighted Predicted Output')
+            plt.xlabel('True output')
+            plt.title("True Output vs Weighted Predicted")
+            plt.show()
+
+            # scatter plot predicted vs residual
+            plt.scatter(predicted_outputs_prt_weighted, true_outputs_prt_values - predicted_outputs_prt_weighted,
+                        s=0.1, c="black")
+            plt.xlabel('Predicted Outputs')
+            plt.ylabel('Weighted Residual')
+            plt.title("Weighted Residual Plot")
+            plt.show()
+
+            # scatter plot predicted vs MAE
+            plt.scatter(predicted_outputs_prt_weighted, plots_mae_individual,
+                        s=0.1, c="cornflowerblue")
+            plt.xlabel('Weighted Predicted Outputs')
+            plt.ylabel('Absolute Error')
+            plt.title("Weighted Predicted Value vs Absolute Error")
+            plt.show()
+
+            # scatter plot MAE vs predicted (same data, but different perspective might help)
+            plt.scatter(plots_mae_individual, predicted_outputs_values,
+                        s=0.1, c="cornflowerblue")
+            plt.ylabel('Weighted Predicted Outputs')
+            plt.xlabel('Absolute Error')
+            plt.title("Absolute Error vs Weighted Predicted Value")
+            plt.show()
+
+            # scatter plot true vs MAE
+            plt.scatter(true_outputs_prt_values, plots_mae_individual,
+                        s=0.1, c="darkblue")
+            plt.xlabel('True Outputs')
+            plt.ylabel('Weighted Absolute Error')
+            plt.title("True Value vs Weighted Absolute Error")
+            plt.show()
+
+            # Histogram of AEs
+            plt.hist(plots_mae_individual, bins=30)
+            plt.xlabel('Weighted Absolute Error')
+            plt.ylabel('Count')
+            plt.title("Histogram of Weighted Absolute Error")
+            plt.show()
+
         # Record f1 and save model
         rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
 

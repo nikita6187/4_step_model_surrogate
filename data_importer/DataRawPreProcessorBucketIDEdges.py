@@ -28,6 +28,7 @@ class DataRawPreProcessorBucketIDEdges:
         """
 
         print("DataRawPreProcessorBucketID Edges: Creating buckets and transforming IDs for data.")
+        print("Using bins: " + str(self.bucket_mapping))
 
         for index, graph in progressbar.progressbar(data_in):
             for edge in graph.edges:
