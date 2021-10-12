@@ -1,0 +1,286 @@
+Cache Manager: data loading fresh
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID Edges: Creating buckets and transforming IDs for data.
+DataRawPreProcessorAddEdgeDirection: Adding edge directions
+DataRawPreProcessorDirectGraph: Starting direct graph conversion
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 0.0
+Standardizing inputs
+Splitting Dataset
+Size of train dataset: 6398
+Size of validation dataset: 1600
+Size of test dataset: 2000
+Finished Loading data in!
+Data Helper: Converting to PyTorch Geo objects
+Data Helper: Converting to PyTorch Geo objects
+Finished loading in dataset
+Cache Manager: finished loading data, post processing cache
+Finished data loading, now model specification
+Running F1 on test set!
+Confusion Matrix:
+[[12296  1999   543   947   111   232    28    79    39    27    16     3
+      5     5     0     4     1     3     0     0     0     0     0     0
+      0     0     0     0     0     0     0     0     0     0     0     1
+      0]
+ [ 2001  2956  1129  1012   129   222    35    61    29    31    13     8
+      7     4     0     1     0     2     0     0     0     0     0     0
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0]
+ [  709   852  1830  1617   281   447    70   113    43    33    12     6
+      8     5     0     0     4     1     0     0     0     0     0     0
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0]
+ [  458   368   729  2484   574   650   138   196    54    56    28     6
+     19     5     1     1     0     0     5     0     1     0     0     0
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0]
+ [  340   177   284  1213  1591  1054   136   262   110   109    67    14
+     40    15     0     1     1    10     2     0     1     0     0     0
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0]
+ [  260   105   156   726   475  1856   500   365   149   143    99    29
+     44    26     6     4     0     3     0     0     0     1     0     0
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0]
+ [  124    60   109   514   192   742  1442   741   207   190   104    39
+     86    32     7    10     4    10     3     0     0     0     0     1
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0]
+ [   89    39    46   264   122   488   361  1483   733   246   135    47
+    112    54    30    20     9    12     4     0     1     0     0     0
+      0     0     1     0     0     2     0     0     0     0     0     0
+      0]
+ [   71    24    30   173   104   345   114   459  1256   677   161    51
+    180    70    14    33     7    21     9     0     1     0     0     3
+      0     0     1     0     0     0     0     0     0     0     0     0
+      0]
+ [   52    21    17   115    52   283    77   282   275  1323   415    56
+    176    83    11    27    19    26    17     0     1     0     0     0
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0]
+ [   33    14     4    67    14   158    58   212   135   374  1094   224
+    208    70    17    24    17    39     9     4     6     1     2     0
+      0     0     1     0     0     0     0     0     0     0     0     0
+      0]
+ [   10     5    14    50    13   111    40   105    63   144   327   695
+    378    99    21    31    38    46    17     0     7     1     0     5
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0]
+ [   20     5     3    14     8    50    26   110    67   145   110   167
+    744   260    31    40    44    34    23     4     2     1     0     1
+      0     0     0     0     0     1     0     0     0     0     0     0
+      0]
+ [    8     5     1     3     4    26    12    78    42    68    74    30
+    260   413   102    87    57    55    33     1     4     0     2     6
+      0     1     0     0     0     0     0     0     0     0     0     0
+      0]
+ [    3     3     0    10     2    20     7    43    27    38    45    15
+    118   186   211   219    70    52    27     2     0     0     0     5
+      0     0     3     0     0     1     0     0     0     0     0     0
+      0]
+ [    2     1     2     4     1    14     5    20    25    27    36    17
+     61    64    30   216   147    58    45     0     2     2     1    12
+      0     0     2     0     0     3     0     0     0     0     0     0
+      0]
+ [    3     0     0     0     0    13    10    14    24    22    16    11
+     56    52     4    70   201    89    70     1     3     2     0    14
+      0     0     5     0     0     1     0     0     0     0     0     0
+      0]
+ [    2     1     0     1     0     4     6     7     9    25    18    11
+     20    28    13    32    95   110   120     7     5     3     3    12
+      0     2     2     0     0     4     2     0     0     0     0     0
+      0]
+ [    1     0     0     0     1     6     3     4     6    12    13     5
+     20    17     1    13    32    52   127    14     4     0     2    13
+      0     6     3     0     0     2     0     0     0     0     0     0
+      0]
+ [    1     0     0     0     2     1     0     1     4    12     7     9
+     24    29     5    18    34    44    75    35     5     1     3    21
+      0     4     2     0     0     1     0     0     0     0     0     0
+      0]
+ [    7     3     0     0     0     0     0     4     0    10    10     4
+     20    13     2    14    16    14    69    21    16     6     7    21
+      0     3     3     0     0     0     0     0     0     0     0     2
+      0]
+ [    0     0     0     0     0     2     1     0     1     2     2     1
+      7    11     0     6    11    24    37    11     8     3    18    19
+      0     1     1     0     0     3     0     0     0     0     0     0
+      0]
+ [    2     0     0     1     0     1     0     6     1     1     0     2
+      8     1     1     1     8    12    32     3    10     4    37    28
+      0     6     6     0     0     2     2     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     2     0     0     0     1
+      7     3     1     1     4     8     6     4     4     1    10    21
+      0     4     5     0     0     0     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     0     1
+      1     3     0     1     4     9    25     4     2     1     0    10
+      0     4     1     0     0     0     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     2     1
+      1     3     0     2     4     8    13     1     1     1     6     5
+      0     0     3     0     0     3     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     4     1
+      1     6     1     2     0     5     8     0     0     1     3     8
+      0     0     1     0     0     5     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     0     0
+      0     0     1     1     4     1     3     0     0     0     1    13
+      0     2     2     0     0     0     1     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     1     0     0     0     0     0     0
+      0     1     0     0     0     1     0     0     0     0     1     5
+      0     0     1     0     0     3     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     0     0
+      0     0     0     0     0     1     0     1     4     0     1     1
+      0     0     1     0     0     1     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     0     0
+      0     1     0     0     1     4     2     0     0     0     1     5
+      0     0     0     0     0     1     4     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     1     0
+      2     0     0     2     0     0     0     1     1     1     1     1
+      0     0     1     0     0     2     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     1     1
+      1     0     0     0     0     0     0     0     0     0     0     0
+      0     0     0     0     0     8     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     0     0
+      0     0     0     0     0     0     0     0     0     0     0     2
+      0     0     0     0     0     2     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     0     0
+      0     0     0     0     0     0     0     0     0     0     0     1
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     0     0
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0     0     0     0     0     0     0     0     0     0     0     0
+      0]
+ [    0     0     0     0     0     0     0     0     0     0     0     0
+      0     0     0     0     0     0     1     0     0     0     0     2
+      0     0     0     0     0     2     0     0     0     0     0     0
+      0]]
+Validation scores PrT:
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Recall and F-score are ill-defined and being set to 0.0 in labels with no true samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Recall and F-score are ill-defined and being set to 0.0 in labels with no true samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/sklearn/metrics/_classification.py:1248: UndefinedMetricWarning: Recall and F-score are ill-defined and being set to 0.0 in labels with no true samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+           1       0.75      0.75      0.75     16339
+           2       0.45      0.39      0.41      7640
+           3       0.37      0.30      0.33      6031
+           4       0.27      0.43      0.33      5773
+           5       0.43      0.29      0.35      5427
+           6       0.28      0.38      0.32      4947
+           7       0.47      0.31      0.38      4617
+           8       0.32      0.35      0.33      4298
+           9       0.38      0.33      0.35      3804
+          10       0.36      0.40      0.38      3328
+          11       0.39      0.39      0.39      2785
+          12       0.48      0.31      0.38      2220
+          13       0.28      0.39      0.33      1910
+          14       0.26      0.30      0.28      1372
+          15       0.41      0.19      0.26      1107
+          16       0.25      0.27      0.26       797
+          17       0.24      0.30      0.27       681
+          18       0.15      0.20      0.17       542
+          19       0.16      0.36      0.22       357
+          20       0.31      0.10      0.15       338
+          21       0.18      0.06      0.09       265
+          22       0.10      0.02      0.03       169
+          23       0.37      0.21      0.27       175
+          24       0.09      0.26      0.13        82
+          25       0.00      0.00      0.00        66
+          26       0.00      0.00      0.00        54
+          27       0.02      0.02      0.02        46
+          28       0.00      0.00      0.00        29
+          29       0.00      0.00      0.00        13
+          30       0.02      0.10      0.04        10
+          31       0.44      0.21      0.29        19
+          32       0.00      0.00      0.00        13
+          33       0.00      0.00      0.00        11
+          34       0.00      0.00      0.00         4
+          36       0.00      0.00      0.00         1
+          37       0.00      0.00      0.00         0
+          38       0.00      0.00      0.00         5
+
+    accuracy                           0.43     75275
+   macro avg       0.22      0.21      0.20     75275
+weighted avg       0.45      0.43      0.43     75275
+
+True outputs
+        0.00  | ###################################################################### 16339
+      100.00  | ################################                                       7640
+      200.00  | #########################                                              6031
+      300.00  | ########################                                               5773
+      400.00  | #######################                                                5427
+      500.00  | #####################                                                  4947
+      600.00  | ###################                                                    4617
+      700.00  | ##################                                                     4298
+      800.00  | ################                                                       3804
+      900.00  | ##############                                                         3328
+     1000.00  | ###########                                                            2785
+     1100.00  | #########                                                              2220
+     1200.00  | ########                                                               1910
+     1300.00  | #####                                                                  1372
+     1400.00  | ####                                                                   1107
+     1500.00  | ###                                                                    797
+     1600.00  | ##                                                                     681
+     1700.00  | ##                                                                     542
+     1800.00  | #                                                                      357
+     1900.00  |
+Predicted outputs
+        0.00  | ###################################################################### 16492
+      100.00  | ############################                                           6638
+      200.00  | ####################                                                   4897
+      300.00  | #######################################                                9215
+      400.00  | ###############                                                        3676
+      500.00  | ############################                                           6726
+      600.00  | #############                                                          3069
+      700.00  | ###################                                                    4647
+      800.00  | ##############                                                         3299
+      900.00  | ###############                                                        3715
+     1000.00  | ###########                                                            2810
+     1100.00  | ######                                                                 1455
+     1200.00  | ###########                                                            2614
+     1300.00  | ######                                                                 1559
+     1400.00  | ##                                                                     510
+     1500.00  | ###                                                                    881
+     1600.00  | ###                                                                    832
+     1700.00  | ###                                                                    754
+     1800.00  | ###                                                                    782
+     1900.00  |
+MAE: 146.98819684742952
+MSE: 59878.46894206581
+RMSE: 244.70077429805124
+R^2: 0.7532295400391245
+MAPE: 0.7937389728688464
+% of non-zero samples within 10 percent error:0.3008037196944537
+% of samples within 50 veh/h error:0.4352042510793756
+======= Output Distribution Weighted ==========
+Weighted MAE: 140.10927293612653
+Weighted R^2: 0.7832592138775769
+Weighted MAPE: 0.8862687928213231
+Weighted % of non-zero samples within 10 percent error:0.31497841248754566
+Weighted % of samples within 50 veh/h error:0.43180338757887743
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/numpy/core/fromnumeric.py:3440: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/home/nikita/TSE/venvs/4sm_venv/lib/python3.8/site-packages/numpy/core/_methods.py:189: RuntimeWarning: invalid value encountered in double_scalars
+  ret = ret.dtype.type(ret / rcount)
