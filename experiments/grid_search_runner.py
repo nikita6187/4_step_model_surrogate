@@ -389,12 +389,12 @@ class GridSearchRunner:
         # Calculate scores PrT
         true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
         predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
-        predicted_outputs_prt_weighted = np.asarray(predicted_outputs_values_weighted)
 
         # If given, calculate regression scores, assuming the middle of each bucket
         if buckets is not None:
             true_outputs_prt_values = np.asarray(true_outputs_prt_values)
             predicted_outputs_values = np.asarray(predicted_outputs_values)
+            predicted_outputs_prt_weighted = np.asarray(predicted_outputs_values_weighted)
 
             def within_n_percent_error(true, prediction, n=0.1):
                 mask = true > 1.0  # Only select those which aren't small values, as they perturbate the output
@@ -446,6 +446,9 @@ class GridSearchRunner:
 
                 print("Predicted outputs")
                 ExperimentLogger.print_histogram(predicted_outputs_values)
+
+                print("Weighted Predicted outputs")
+                ExperimentLogger.print_histogram(predicted_outputs_prt_weighted)
 
                 print("MAE: " + str(rec_mae))
                 print("MSE: " + str(rec_mse))
