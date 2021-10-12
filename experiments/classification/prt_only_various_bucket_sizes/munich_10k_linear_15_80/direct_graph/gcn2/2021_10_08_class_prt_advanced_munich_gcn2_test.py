@@ -65,7 +65,7 @@ def load_in_data(indices_check=None):
     min_pred_val = 10.0
     bucket_to_ignore = 0  # Ignore bucket [0, 10] veh/h
 
-    link_prt_volume_buckets = list(range(100, 4500, 100))
+    link_prt_volume_buckets = list(range(200, 4600, 200))
 
     # Insert min_pred_val to be bucket, and then ignore during training
     link_prt_volume_buckets.insert(0, min_pred_val)
@@ -256,7 +256,7 @@ class GCN(torch.nn.Module):
 
 
 # load in model
-with bz2.BZ2File("./logs/2021_10_06___14_10_34/model_1.pbz2", 'rb') as handle:
+with bz2.BZ2File("./logs/2021_10_06___14_10_34/model_2.pbz2", 'rb') as handle:
     gcn = pickle.load(handle)
 
 print("Running F1 on test set!")
