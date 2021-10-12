@@ -194,7 +194,6 @@ num_output_features_put = torch.max(dataset_training[0].y[:, 1]) + 1
 validation_loader = DataLoader(dataset_validation, batch_size=1, shuffle=False)
 
 
-
 class GCN(torch.nn.Module):
     """Using basic setup from best regression model (2021_09_08___11_48_36)"""
 

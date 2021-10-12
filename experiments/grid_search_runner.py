@@ -255,13 +255,10 @@ class GridSearchRunner:
 
         # Pre-process buckets
         if buckets is not None:
-            # TODO: check
             buckets_average = []
             for idx in range(len(buckets)):
-                if bucket_to_ignore is not None and idx == bucket_to_ignore:
-                    continue
                 upper_bound = buckets[idx]
-                lower_bound = 0 if idx == 0 else buckets[idx]
+                lower_bound = 0 if idx == 0 else buckets[idx - 1]
                 buckets_average.append((upper_bound + lower_bound) / 2.0)
             buckets_average = np.asarray(buckets_average)
 
@@ -324,12 +321,16 @@ class GridSearchRunner:
                         lower_bound = 0 if pred_np[node_idx] == 0 else buckets[pred_np[node_idx] - 1]
                         predicted_outputs_values.append((upper_bound + lower_bound)/2.0)  # Use average of bucket
 
-                    # TODO: get weighted average predictions
-                    output_distribution = torch.exp(out).cpu().numpy()
+                    # get weighted average predictions
+                    out = out.cpu().numpy()
+                    if bucket_to_ignore is not None:
+                        rows_to_select = y_cpu != bucket_to_ignore
+                        out = out[rows_to_select, :]
+                    output_distribution = np.exp(out)
                     buckets_average_extra_dim = np.expand_dims(buckets_average, axis=0)
                     output_weighted = np.multiply(output_distribution, buckets_average_extra_dim)
                     output_weighted = np.sum(output_weighted, axis=1, keepdims=False)
-                    predicted_outputs_values_weighted.append(output_weighted)
+                    predicted_outputs_values_weighted.extend(output_weighted.tolist())
 
                 # Do visualizations
                 if visualizations:
@@ -388,7 +389,7 @@ class GridSearchRunner:
         # Calculate scores PrT
         true_outputs_prt = np.concatenate(true_outputs_prt, axis=0)
         predicted_outputs_prt = np.concatenate(predicted_outputs_prt, axis=0)
-        predicted_outputs_prt_weighted = np.concatenate(predicted_outputs_values_weighted, axis=0)
+        predicted_outputs_prt_weighted = np.asarray(predicted_outputs_values_weighted)
 
         # If given, calculate regression scores, assuming the middle of each bucket
         if buckets is not None:
@@ -405,6 +406,14 @@ class GridSearchRunner:
                 total_num = error.shape[0]
                 return error_within_n / total_num
 
+            def within_n_prediction(true, prediction, n=50):
+                difference = np.abs(true - prediction)
+                within_n = difference <= n
+                within = np.sum(within_n)
+                total_num = true.shape[0]
+                perc_within_n = within/total_num
+                return perc_within_n
+
             # Record MAE
             rec_mae = mean_absolute_error(true_outputs_prt_values, predicted_outputs_values)
             rec_mse = mean_squared_error(true_outputs_prt_values, predicted_outputs_values, squared=True)
@@ -412,13 +421,16 @@ class GridSearchRunner:
             rec_r2 = r2_score(true_outputs_prt_values, predicted_outputs_values)
             rec_mape = mean_absolute_percentage_error(true_outputs_prt_values, predicted_outputs_values)
             rec_within_10_perc = within_n_percent_error(true_outputs_prt_values, predicted_outputs_values, n=0.1)
+            rec_within_50_veh_h = within_n_prediction(true_outputs_prt_values, predicted_outputs_values, n=50)
 
-            # TODO: get weighted MAE
+            # get weighted MAE
             rec_mae_weighted = mean_absolute_error(true_outputs_prt_values, predicted_outputs_prt_weighted)
             rec_within_10_perc_weighted = within_n_percent_error(true_outputs_prt_values,
                                                                  predicted_outputs_prt_weighted, n=0.1)
             rec_r2_weighted = r2_score(true_outputs_prt_values, predicted_outputs_prt_weighted)
             rec_mape_weighted = mean_absolute_percentage_error(true_outputs_prt_values, predicted_outputs_prt_weighted)
+            rec_within_50_veh_h_weighted = within_n_prediction(true_outputs_prt_values, predicted_outputs_prt_weighted,
+                                                               n=50)
 
         if verbose:
 
@@ -441,12 +453,14 @@ class GridSearchRunner:
                 print("R^2: " + str(rec_r2))
                 print("MAPE: " + str(rec_mape))
                 print("% of non-zero samples within 10 percent error:" + str(rec_within_10_perc))
+                print("% of samples within 50 veh/h error:" + str(rec_within_50_veh_h))
 
                 print("======= Output Distribution Weighted ==========")
                 print("Weighted MAE: " + str(rec_mae_weighted))
                 print("Weighted R^2: " + str(rec_r2_weighted))
                 print("Weighted MAPE: " + str(rec_mape_weighted))
                 print("Weighted % of non-zero samples within 10 percent error:" + str(rec_within_10_perc_weighted))
+                print("Weighted % of samples within 50 veh/h error:" + str(rec_within_50_veh_h_weighted))
 
         if plots:
 
