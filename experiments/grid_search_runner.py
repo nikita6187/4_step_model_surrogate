@@ -226,7 +226,8 @@ class GridSearchRunner:
     def _f1_validation_score_direct_graph(self, dimension, validation_loader, model, device, verbose=True,
                                           visualizations=False, dataset_validation_extras=None, logger=None,
                                           vis_edge_attr_weight="link_prt_volume", bucket_to_ignore=None,
-                                          buckets=None, plots=False):
+                                          buckets=None, plots=False, skip_classification=False,
+                                          min_pred_value=None, y_scale=None):
         """
         NOTE: THIS IS FOR DIRECT GRAPH CONVERSION!
         Evaluates a model on the given validation set, looking online at the PrT results (index 0).
@@ -241,6 +242,9 @@ class GridSearchRunner:
         :param bucket_to_ignore: if not None, ignores the values of predictions where the targets are with this id
         :param buckets: list of bucket values. If provided, adds statistics from regression such as MAE
         :param plots: If set to true, will produce various plots to better analyze the output of the model.
+        :param skip_classification: If set to true, will skip all classification evaluation.
+        :param min_pred_value: If set to a value, only samples with targets over this value will be evaluated
+        :param if y scale is not set to None, scale y outputs using this. Only if skip_classification = True
         :return: Returns final macro F1 score.
         """
 
@@ -285,7 +289,14 @@ class GridSearchRunner:
 
                 # apply bucket_to_ignore
                 if bucket_to_ignore is not None:
-                    new_mask = torch.ne(y_masked_init, bucket_to_ignore)
+                    if skip_classification:
+                        if y_scale is not None:
+                            y_masked_check = y_masked_init * y_scale
+                        else:
+                            y_masked_check = y_masked_init
+                        new_mask = torch.gt(y_masked_check, min_pred_value)
+                    else:
+                        new_mask = torch.ne(y_masked_init, bucket_to_ignore)
                     y_masked = y_masked_init[new_mask]
                     pred_masked = pred_masked_init[new_mask]
                 else:
@@ -299,33 +310,50 @@ class GridSearchRunner:
                 if buckets is not None:
                     data_extras = dataset_validation_extras[idx]
                     pred_np = pred.cpu().numpy().astype(int)
+                    y_cpu_raw = y.cpu().numpy()
                     y_cpu = y.cpu().numpy().astype(int)
 
                     # Get original target values
-                    for node_idx in range(y_cpu.shape[0]):
-                        if node_idx in data_extras["original_nodes_to_edges"]:
-                            # Ignore buckets
-                            if bucket_to_ignore is not None and y_cpu[node_idx] == bucket_to_ignore:
-                                continue
+                    if skip_classification:
+                        if y_scale is not None:
+                            y_vals_regr = y_masked.numpy() * y_scale
+                        else:
+                            y_vals_regr = y_masked.numpy()
+                        true_outputs_prt_values.extend(y_vals_regr.tolist())
+                    else:
+                        for node_idx in range(y_cpu.shape[0]):
+                            if node_idx in data_extras["original_nodes_to_edges"]:
+                                # Ignore buckets
+                                if bucket_to_ignore is not None and y_cpu[node_idx] == bucket_to_ignore:
+                                    continue
 
-                            u, v = data_extras["original_nodes_to_edges"][node_idx]
-                            edge_attr_name = "link_prt_volume" if dimension == 0 else "link_put_volume_without_walk"
-                            true_outputs_prt_values.append(
-                                data_extras["networkx_original"].get_edge_data(u, v)[edge_attr_name])
+                                u, v = data_extras["original_nodes_to_edges"][node_idx]
+                                edge_attr_name = "link_prt_volume" if dimension == 0 else "link_put_volume_without_walk"
+                                true_outputs_prt_values.append(
+                                    data_extras["networkx_original"].get_edge_data(u, v)[edge_attr_name])
 
                     # Also get average of predictions
                     for node_idx in range(pred_np.shape[0]):
-                        if bucket_to_ignore is not None and y_cpu[node_idx] == bucket_to_ignore:
-                            continue
+                        if skip_classification:
+                            if min_pred_value is not None and y_cpu_raw[node_idx] * y_scale <= min_pred_value:
+                                continue
+                        else:
+                            if bucket_to_ignore is not None and y_cpu[node_idx] == bucket_to_ignore:
+                                continue
                         upper_bound = buckets[pred_np[node_idx]]
                         lower_bound = 0 if pred_np[node_idx] == 0 else buckets[pred_np[node_idx] - 1]
                         predicted_outputs_values.append((upper_bound + lower_bound)/2.0)  # Use average of bucket
 
                     # get weighted average predictions
                     out = out.cpu().numpy()
-                    if bucket_to_ignore is not None:
-                        rows_to_select = y_cpu != bucket_to_ignore
-                        out = out[rows_to_select, :]
+                    if skip_classification:
+                        if min_pred_value is not None:
+                            rows_to_select = y_cpu_raw * y_scale > min_pred_value
+                            out = out[rows_to_select]
+                    else:
+                        if bucket_to_ignore is not None:
+                            rows_to_select = y_cpu != bucket_to_ignore
+                            out = out[rows_to_select, :]
                     output_distribution = np.exp(out)
                     buckets_average_extra_dim = np.expand_dims(buckets_average, axis=0)
                     output_weighted = np.multiply(output_distribution, buckets_average_extra_dim)
@@ -453,11 +481,12 @@ class GridSearchRunner:
 
         if verbose:
 
-            print("Confusion Matrix:")
-            print(confusion_matrix(true_outputs_prt, predicted_outputs_prt))
+            if not skip_classification:
+                print("Confusion Matrix:")
+                print(confusion_matrix(true_outputs_prt, predicted_outputs_prt))
 
-            print("Validation scores PrT:")
-            print(classification_report(true_outputs_prt, predicted_outputs_prt))
+                print("Validation scores PrT:")
+                print(classification_report(true_outputs_prt, predicted_outputs_prt))
 
             if buckets is not None:
                 print("True outputs")
@@ -509,28 +538,29 @@ class GridSearchRunner:
             plt.title("Graph Size vs MAE")
             plt.show()
 
-            # heatmap of confusion matrix
-            cm = confusion_matrix(true_outputs_prt, predicted_outputs_prt)
-            fig = plt.figure(dpi=500)
-            ax = fig.add_subplot(111)
-            cax = ax.matshow(cm, cmap="gray")
-            plt.title('Confusion matrix')
-            fig.colorbar(cax)
-            plt.xlabel('Predicted')
-            plt.ylabel('True')
-            plt.show()
+            if not skip_classification:
+                # heatmap of confusion matrix
+                cm = confusion_matrix(true_outputs_prt, predicted_outputs_prt)
+                fig = plt.figure(dpi=500)
+                ax = fig.add_subplot(111)
+                cax = ax.matshow(cm, cmap="gray")
+                plt.title('Confusion matrix')
+                fig.colorbar(cax)
+                plt.xlabel('Predicted')
+                plt.ylabel('True')
+                plt.show()
 
-            # binary heatmap of confusion matrix
-            cm = confusion_matrix(true_outputs_prt, predicted_outputs_prt)
-            cm[cm > 1] = 1
-            fig = plt.figure(dpi=500)
-            ax = fig.add_subplot(111)
-            cax = ax.matshow(cm, cmap="gray")
-            plt.title('Binary Confusion matrix (only 0 and >=1)')
-            fig.colorbar(cax)
-            plt.xlabel('Predicted')
-            plt.ylabel('True')
-            plt.show()
+                # binary heatmap of confusion matrix
+                cm = confusion_matrix(true_outputs_prt, predicted_outputs_prt)
+                cm[cm > 1] = 1
+                fig = plt.figure(dpi=500)
+                ax = fig.add_subplot(111)
+                cax = ax.matshow(cm, cmap="gray")
+                plt.title('Binary Confusion matrix (only 0 and >=1)')
+                fig.colorbar(cax)
+                plt.xlabel('Predicted')
+                plt.ylabel('True')
+                plt.show()
 
             # scatter plot predicted vs true
             plt.scatter(predicted_outputs_values, true_outputs_prt_values, s=0.1, c="black")
@@ -658,8 +688,11 @@ class GridSearchRunner:
             plt.title("Histogram of Weighted Absolute Error")
             plt.show()
 
-        # Record f1 and save model
-        rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
+        if skip_classification:
+            rec_f1_prt = rec_mae
+        else:
+            # Record f1 and save model
+            rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')
 
         model.train()
 
@@ -667,25 +700,33 @@ class GridSearchRunner:
 
     def do_prt_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
                                                 visualizations=False, dataset_validation_extras=None, logger=None,
-                                                bucket_to_ignore=None, buckets=None, plots=False):
+                                                bucket_to_ignore=None, buckets=None, plots=False,
+                                                skip_classification=False, min_pred_value=None, y_scale=None):
         return self._f1_validation_score_direct_graph(dimension=0, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
                                                       logger=logger, device=device, verbose=verbose,
                                                       vis_edge_attr_weight="link_prt_volume",
                                                       bucket_to_ignore=bucket_to_ignore,
-                                                      buckets=buckets, plots=plots)
+                                                      buckets=buckets, plots=plots,
+                                                      skip_classification=skip_classification,
+                                                      min_pred_value=min_pred_value,
+                                                      y_scale=y_scale)
 
     def do_put_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
                                                 visualizations=False, dataset_validation_extras=None, logger=None,
-                                                bucket_to_ignore=None, buckets=None, plots=False):
+                                                bucket_to_ignore=None, buckets=None, plots=False,
+                                                skip_classification=False, min_pred_value=None, y_scale=None):
         return self._f1_validation_score_direct_graph(dimension=1, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
                                                       logger=logger, device=device, verbose=verbose,
                                                       vis_edge_attr_weight="link_put_volume_without_walk",
                                                       bucket_to_ignore=bucket_to_ignore,
-                                                      buckets=buckets, plots=plots)
+                                                      buckets=buckets, plots=plots,
+                                                      skip_classification=skip_classification,
+                                                      min_pred_value=min_pred_value,
+                                                      y_scale=y_scale)
 
     def _regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
                                                 output_scaling, log_preprocess=True, mask_below_val=0.0,
