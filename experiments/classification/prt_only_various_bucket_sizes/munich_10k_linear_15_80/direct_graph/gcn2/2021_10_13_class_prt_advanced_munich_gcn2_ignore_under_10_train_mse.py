@@ -204,8 +204,7 @@ try:
         dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
             output_feature_name, valid_indices, min_pred_val, link_prt_buckets, \
             bucket_to_ignore, output_scaling_prt, output_scaling_put = cache_manager(load_in_data,
-                                                                                     force_fresh_load=False)  # TODO: We have to load in fresh, due to buckets
-        # TODO: make force_fresh_load true!!!!!!
+                                                                                     force_fresh_load=True)  # We have to load in fresh, due to buckets
         cache_manager.save_check_indices(valid_indices)
 
         print("Final buckets: " + str(link_prt_buckets))
@@ -301,7 +300,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.MSELoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.005)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0001)
 
         # Preprocess buckets
         buckets_average = []
@@ -344,10 +343,8 @@ try:
                 # apply weighted prediction, then use MSE loss
                 output_distribution = torch.exp(outputs_prt)
                 output_weighted = torch.multiply(output_distribution, buckets_average_extra_dim)
-                output_weighted = torch.sum(output_weighted, dim=1, keepdim=False)
-                output_weighted = output_weighted * (1.0/output_scaling_prt)
-
-                # TODO: converges poorly
+                output_weighted_raw = torch.sum(output_weighted, dim=1, keepdim=False)
+                output_weighted = output_weighted_raw * (1.0/output_scaling_prt)
 
                 loss_prt = criterion1(output_weighted, y)
                 loss = loss_prt
@@ -366,8 +363,6 @@ try:
 
                 # validation runner
                 def validation():
-                    # TODO: adapt as needed
-                    # TODO: add scaling
                     rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(validation_loader, model=gcn,
                                                                                         device=device,
                                                                                         verbose=True,
