@@ -414,6 +414,18 @@ class GridSearchRunner:
                 perc_within_n = within/total_num
                 return perc_within_n
 
+            def within_n_error_or_prediction(true, prediction, n_error=0.1, n_value=50):
+                mask = true > 1.0  # Only select those which aren't small values, as they perturbate the output
+                difference = np.abs(true - prediction)
+                error = difference[mask] / true[mask]
+                selection_error = error < n_error
+                selection_diff = difference <= n_value
+                selection_final = selection_error | selection_diff
+                error_within_n = np.sum(selection_final)
+                total_num = error.shape[0]
+                error_final = error_within_n / total_num
+                return error_final
+
             # Record MAE
             rec_mae = mean_absolute_error(true_outputs_prt_values, predicted_outputs_values)
             rec_mse = mean_squared_error(true_outputs_prt_values, predicted_outputs_values, squared=True)
@@ -422,6 +434,9 @@ class GridSearchRunner:
             rec_mape = mean_absolute_percentage_error(true_outputs_prt_values, predicted_outputs_values)
             rec_within_10_perc = within_n_percent_error(true_outputs_prt_values, predicted_outputs_values, n=0.1)
             rec_within_50_veh_h = within_n_prediction(true_outputs_prt_values, predicted_outputs_values, n=50)
+            rec_within_50_veh_h_or_10_perc = within_n_error_or_prediction(true_outputs_prt_values,
+                                                                          predicted_outputs_values, n_error=0.1,
+                                                                          n_value=50)
 
             # get weighted MAE
             rec_mae_weighted = mean_absolute_error(true_outputs_prt_values, predicted_outputs_prt_weighted)
@@ -431,6 +446,10 @@ class GridSearchRunner:
             rec_mape_weighted = mean_absolute_percentage_error(true_outputs_prt_values, predicted_outputs_prt_weighted)
             rec_within_50_veh_h_weighted = within_n_prediction(true_outputs_prt_values, predicted_outputs_prt_weighted,
                                                                n=50)
+            rec_within_50_veh_h_or_10_perc_weighted = within_n_error_or_prediction(true_outputs_prt_values,
+                                                                                   predicted_outputs_prt_weighted,
+                                                                                   n_error=0.1,
+                                                                                   n_value=50)
 
         if verbose:
 
@@ -457,6 +476,7 @@ class GridSearchRunner:
                 print("MAPE: " + str(rec_mape))
                 print("% of non-zero samples within 10 percent error:" + str(rec_within_10_perc))
                 print("% of samples within 50 veh/h error:" + str(rec_within_50_veh_h))
+                print("% of samples within 50 veh/h or 10 percent error: " + str(rec_within_50_veh_h_or_10_perc))
 
                 print("======= Output Distribution Weighted ==========")
                 print("Weighted MAE: " + str(rec_mae_weighted))
@@ -464,6 +484,8 @@ class GridSearchRunner:
                 print("Weighted MAPE: " + str(rec_mape_weighted))
                 print("Weighted % of non-zero samples within 10 percent error:" + str(rec_within_10_perc_weighted))
                 print("Weighted % of samples within 50 veh/h error:" + str(rec_within_50_veh_h_weighted))
+                print("Weighted % of samples within 50 veh/h or 10 percent error: " + str(
+                    rec_within_50_veh_h_or_10_perc_weighted))
 
         if plots:
 
