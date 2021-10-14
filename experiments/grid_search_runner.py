@@ -689,7 +689,7 @@ class GridSearchRunner:
             plt.show()
 
         if skip_classification:
-            rec_f1_prt = rec_mae
+            rec_f1_prt = rec_mae_weighted
         else:
             # Record f1 and save model
             rec_f1_prt = f1_score(true_outputs_prt, predicted_outputs_prt, average='macro')

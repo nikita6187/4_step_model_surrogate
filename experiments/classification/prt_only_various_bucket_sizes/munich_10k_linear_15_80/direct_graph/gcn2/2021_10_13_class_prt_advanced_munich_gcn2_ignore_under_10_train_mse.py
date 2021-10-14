@@ -44,25 +44,9 @@ sys.stdout = logger
 sys.stderr = logger
 
 
-# Bucket 1: go in steps of 25 from 0 to 250, steps of 50 from 250 to 1000, steps of 100 from 1000 to 1500, rest in steps
-# of 500
-bucket_1 = list(range(25, 250, 25))
-bucket_1.extend(list(range(250, 1000, 50)))
-bucket_1.extend(list(range(1000, 1500, 100)))
-bucket_1.extend(list(range(1500, 4501, 500)))
-
-# Bucket 2: go in steps of 25 from 0 to 500, steps of 50 from 500 to 1500, steps of 100 from 1500 to 2000, rest in steps
-# of 500
-bucket_2 = list(range(25, 500, 25))
-bucket_2.extend(list(range(500, 1500, 50)))
-bucket_2.extend(list(range(1500, 2000, 100)))
-bucket_2.extend(list(range(2000, 4501, 500)))
-
-
 grid_search_params = {
     "num_res_feed_forward_layers": [3],
-    "link_prt_volume_buckets": [bucket_2,
-                                bucket_1],
+    "link_prt_volume_buckets": [list(range(50, 4500, 50))]
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -96,8 +80,8 @@ try:
             """
             min_pred_val = 10.0
             bucket_to_ignore = 0  # Ignore bucket [0, 10] veh/h
-            output_scaling_prt = 250.0
-            output_scaling_put = 250.0
+            output_scaling_prt = 500.0
+            output_scaling_put = 500.0
 
             link_prt_volume_buckets = parameters["link_prt_volume_buckets"]
 
@@ -205,6 +189,7 @@ try:
             output_feature_name, valid_indices, min_pred_val, link_prt_buckets, \
             bucket_to_ignore, output_scaling_prt, output_scaling_put = cache_manager(load_in_data,
                                                                                      force_fresh_load=True)  # We have to load in fresh, due to buckets
+        # TODO: SET FORCE FRESH DATA TO TRUE!!!!!!!!!!!
         cache_manager.save_check_indices(valid_indices)
 
         print("Final buckets: " + str(link_prt_buckets))
@@ -300,7 +285,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.MSELoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0001)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0005)
 
         # Preprocess buckets
         buckets_average = []
@@ -411,7 +396,7 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')
 
