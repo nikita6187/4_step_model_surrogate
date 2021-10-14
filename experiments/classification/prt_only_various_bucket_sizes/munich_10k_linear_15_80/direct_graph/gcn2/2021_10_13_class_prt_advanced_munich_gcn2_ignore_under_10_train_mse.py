@@ -285,7 +285,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.MSELoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0005)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
 
         # Preprocess buckets
         buckets_average = []
