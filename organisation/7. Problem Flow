@@ -153,6 +153,23 @@ Problems -> what happens
 
 
 
+
+42. High values come up less, so maybe remove them from eval, or make single bucket (i.e. non-equidistant bucket sizes), supported by visualizations in (plots/90_buckets)  ->  no performance improvement (2021_10_12___12_12_15 ) [x]
+
+
+
+
+
+44. Using output probability distribution to create estimated output value provides best result (2021_10_12___10_21_52)  ->  train on expected value with MSE   ->  doesn't converge (2021_10_14___10_50_17)  [x]
+
+
+
+45. Smallest buckets (step size 50) showed better performance  (2021_10_06___14_10_34)  ->  try even smaller buckets   ->  stops improving performance after bucket size <50 (2021_10_14___16_48_47, 2021_10_14___16_48_47), though potentially more data and more layers might help     [x]
+
+
+
+
+
 ============================ Archived Problems/Flow ===========================================
 
 
@@ -185,7 +202,6 @@ Problems -> what happens
 
 
 
-42. High values come up less, so maybe remove them from eval, or make single bucket (i.e. non-equidistant bucket sizes), supported by visualizations in (plots/90_buckets)  ->  
 							    
 
 
@@ -193,11 +209,9 @@ Problems -> what happens
 
 
 
-44. Using output probability distribution to create estimated output value provides best result (2021_10_12___10_21_52)  ->  train on expected value with MSE   ->  
 
 
 
-45. Smallest buckets (step size 50) showed better performance  (2021_10_06___14_10_34)  ->  try even smaller buckets   
 
 
 
