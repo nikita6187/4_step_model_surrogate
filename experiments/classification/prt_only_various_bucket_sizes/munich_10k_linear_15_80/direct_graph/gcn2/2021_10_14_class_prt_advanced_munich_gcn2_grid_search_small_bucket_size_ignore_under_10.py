@@ -46,7 +46,7 @@ sys.stderr = logger
 grid_search_params = {
     "num_res_feed_forward_layers": [3],
     "link_prt_volume_buckets": [list(range(25, 4500, 25)),
-                                list(range(10, 4500, 10))],
+                                list(range(20, 4500, 10))],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
