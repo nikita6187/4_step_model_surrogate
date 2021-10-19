@@ -35,6 +35,8 @@ class DataSplitter:
 
         print("Splitting Dataset")
 
+        # TODO: add functionality for multi-indices and using previous validation dataset
+
         data_indices = [x[0] for x in data_in]
         graph_sizes = np.asarray([x[1].shape[0] for x in data_in])
 
@@ -49,6 +51,7 @@ class DataSplitter:
 
         # Split train+validation and test set
         if indices_check is None:
+            # In case no external indices provided
             train_valid_indices, test_indices = train_test_split(data_indices, test_size=self.test_split,
                                                                  random_state=self.seed, stratify=graph_sizes,
                                                                  shuffle=True)
@@ -66,6 +69,7 @@ class DataSplitter:
                                                             random_state=self.seed, stratify=graph_sizes_train_valid,
                                                             shuffle=True)
         else:
+            # In case we have well defined all indices
             train_indices, valid_indices, test_indices = indices_check
             assert set(train_indices).intersection(set(valid_indices)) == set(), \
                 "Data Splitter: Train and validation indices set overlap!"

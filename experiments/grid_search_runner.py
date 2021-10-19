@@ -330,7 +330,8 @@ class GridSearchRunner:
                                 u, v = data_extras["original_nodes_to_edges"][node_idx]
                                 edge_attr_name = "link_prt_volume" if dimension == 0 else "link_put_volume_without_walk"
                                 true_outputs_prt_values.append(
-                                    data_extras["networkx_original"].get_edge_data(u, v)[edge_attr_name])
+                                    data_extras[edge_attr_name][(u, v)])
+                                # TODO: check if works
 
                     # Also get average of predictions
                     for node_idx in range(pred_np.shape[0]):

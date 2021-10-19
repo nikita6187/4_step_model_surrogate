@@ -105,3 +105,8 @@ class CacheManager:
     def get_dataset_name_munich_10k_linear_15_80():
         return "munich_10k_linear_15_80"
 
+    @staticmethod
+    def get_dataset_name_combined_munich_synthetic_10k_linear_15_80():
+        # Same as above so to use munich dataset validation and test indices
+        return "munich_10k_linear_15_80"
+
