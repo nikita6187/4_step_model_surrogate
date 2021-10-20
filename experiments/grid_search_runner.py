@@ -287,6 +287,8 @@ class GridSearchRunner:
                 y_masked_init = y[data.mask]
                 graph_sizes.append(np.sum(~data.mask.cpu().numpy()))
 
+                print(graph_sizes[-1])  # TODO: remove this
+
                 # apply bucket_to_ignore
                 if bucket_to_ignore is not None:
                     if skip_classification:
@@ -331,7 +333,6 @@ class GridSearchRunner:
                                 edge_attr_name = "link_prt_volume" if dimension == 0 else "link_put_volume_without_walk"
                                 true_outputs_prt_values.append(
                                     data_extras[edge_attr_name][(u, v)])
-                                # TODO: check if works
 
                     # Also get average of predictions
                     for node_idx in range(pred_np.shape[0]):

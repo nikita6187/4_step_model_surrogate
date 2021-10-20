@@ -96,8 +96,10 @@ class DataSplitter:
 
         # shuffle individual datasets
         random.shuffle(dataset_train)
-        random.shuffle(dataset_validation)
-        random.shuffle(dataset_test)
+
+        # Do not shuffle other sets as they are to be used only for eval
+        # random.shuffle(dataset_validation)
+        # random.shuffle(dataset_test)
 
         # Extra debugs
         if self.debug_output:

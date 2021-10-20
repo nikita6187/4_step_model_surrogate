@@ -52,8 +52,6 @@ grid_search_params = {
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
 
-# TODO: update processing pipeline
-
 
 try:
     for idx in range(grid_search_runner.num_permutations):
@@ -92,7 +90,6 @@ try:
             dataset_index_for_validation = 0
             indices_check[1] = [(dataset_index_for_validation, x) for x in indices_check[1]]
             indices_check[2] = [(dataset_index_for_validation, x) for x in indices_check[2]]
-            # TODO: check
 
             # Insert min_pred_val to be bucket, and then ignore during training
             link_prt_volume_buckets.insert(0, min_pred_val)
@@ -342,8 +339,6 @@ try:
 
                 # validation runner
                 def validation():
-                    # TODO: double check that the validation set is the same
-                    # TODO: check that it works with the RAM optimizations
                     rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(validation_loader, model=gcn,
                                                                                         device=device,
                                                                                         verbose=True,
