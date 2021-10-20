@@ -142,7 +142,7 @@ try:
                              r"/home/nikita/TSE/4_step_model_surrogate/experiments/data/synthetic_10k/2021_07_29/2021_07_29_10k_synthetic.pickle"]
 
             dataset = DataLoader(path_to_pickle_dataset=dataset_paths)()
-            dataset = DataRawPreProcessorGraphSizeHistogram()(dataset)
+            # dataset = DataRawPreProcessorGraphSizeHistogram()(dataset)
             dataset = DataRawPreProcessorRemoveAttributes(
                 node_attributes_to_remove=["num_links", "pax_board", "pax_alight",
                                            "connected_nodes"],
@@ -157,23 +157,23 @@ try:
             dataset_pre_directgraph = copy.deepcopy(dataset)
             dataset = DataRawPreProcessorBucketIDEdges({"link_prt_volume": link_prt_volume_buckets,
                                                         "link_put_volume_without_walk": link_put_volume_buckets})(dataset)
-            dataset = DataRawPreProcessorVisualize(id_to_visualize=(0, 4), node_attribute_to_visualize="link_prt_volume")(
+            # dataset = DataRawPreProcessorVisualize(id_to_visualize=(0, 4), node_attribute_to_visualize="link_prt_volume")(
                 dataset)
             dataset = DataRawPreProcessorAddEdgeDirection()(dataset)
             dataset = DataRawPreProcessorDirectGraph(default_node_attributes=for_node_attributes,
                                                      default_edge_attributes=for_edge_attributes)(dataset)
-            dataset = DataRawPreProcessorVisualize(id_to_visualize=(0, 4), node_attribute_to_visualize="link_prt_volume")(
+            # dataset = DataRawPreProcessorVisualize(id_to_visualize=(0, 4), node_attribute_to_visualize="link_prt_volume")(
                 dataset)
             dataset, input_feature_names, output_feature_name = DataNumpyConverter(
                 output_attributes=["link_prt_volume",
                                    "link_put_volume_without_walk"])(dataset,
                                                                     raw_dataset_as_extra=dataset_pre_directgraph,
                                                                     ram_saving=True)
-            dataset = DataFinalProcessorGraphHistogram()(dataset)
+            # dataset = DataFinalProcessorGraphHistogram()(dataset)
             dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
             dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset,
                                                                                                    plot_data=False)
-            dataset = DataFinalProcessorGraphHistogram()(dataset)
+            # dataset = DataFinalProcessorGraphHistogram()(dataset)
 
             # TODO: update data splitter for multiple datasets
             # TODO: add indices processing
@@ -185,9 +185,10 @@ try:
 
             # Final data processing
             data_helper = DataHelper()
-            dataset_training, dataset_training_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_training)
-            dataset_validation, dataset_validation_extras = data_helper.convert_to_pytorch_geo_node_mask(
-                dataset_validation)
+            dataset_training, dataset_training_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_training,
+                                                                                                     zone_adj_matrix=False)
+            dataset_validation, dataset_validation_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_validation,
+                                                                                                     zone_adj_matrix=False)
 
             print("Finished loading in dataset")
 

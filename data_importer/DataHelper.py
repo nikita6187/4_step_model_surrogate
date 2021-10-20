@@ -143,7 +143,7 @@ class DataHelper:
 
         return data_out_inp, data_out_out
 
-    def convert_to_pytorch_geo_node_mask(self, data_in, classification=True):
+    def convert_to_pytorch_geo_node_mask(self, data_in, classification=True, zone_adj_matrix=True):
         """
         Converts given dataset to pytroch geo Data list.
 
@@ -151,6 +151,7 @@ class DataHelper:
         (index, adjacency_matrix, input_feature_matrix, output_feature_matrix, extras_dic)
         :param classification: Whether it is classification setting or not. For classification converts output to long,
         else to float32
+        :param zone_adj_matrix: If set to True, then will also add in zone adj matrix into pytorch object.
 
         :return: List of pytroch data objects
         """
@@ -188,10 +189,11 @@ class DataHelper:
             output_list.append(new_data_obj)
 
             # add zone adjacency matrix
-            zone_edge_index, zone_edge_weight = torch_geometric.utils.from_scipy_sparse_matrix(
-                data_in[idx][4]["zone_adjacency_matrix"])
-            new_data_obj.zone_edge_index = zone_edge_index.to(torch.int64)
-            new_data_obj.zone_edge_weight = zone_edge_weight.to(torch.float32)
+            if zone_adj_matrix:
+                zone_edge_index, zone_edge_weight = torch_geometric.utils.from_scipy_sparse_matrix(
+                    data_in[idx][4]["zone_adjacency_matrix"])
+                new_data_obj.zone_edge_index = zone_edge_index.to(torch.int64)
+                new_data_obj.zone_edge_weight = zone_edge_weight.to(torch.float32)
 
         # Add extras to output list as well
         output_list_extras = [x[4] for x in data_in]
