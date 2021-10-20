@@ -20,7 +20,6 @@ class DataNumpyConverter:
     def __init__(self, output_attributes):
         self.output_attributes = output_attributes
 
-    @profile
     def __call__(self, dataset_in, raw_dataset_as_extra=None, original_node_identifier="is_node", ram_saving=False):
         """
         Converts the Networkx objects into numpy arrays.
@@ -160,10 +159,11 @@ class DataNumpyConverter:
             if ram_saving:
                 del network
 
+            """
             # TODO: remove this after finishing testing
             if running_idx > 1000:
                 return None, None, None
-
+            """
 
         prev_used_input_features = [a for a, b in prev_used_input_features]
         prev_used_output_features = [a for a, b in prev_used_output_features]

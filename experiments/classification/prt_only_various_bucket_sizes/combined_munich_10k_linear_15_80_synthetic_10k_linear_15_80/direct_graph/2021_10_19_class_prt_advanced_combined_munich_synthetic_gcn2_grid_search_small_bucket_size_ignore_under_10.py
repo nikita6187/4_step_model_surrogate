@@ -169,7 +169,6 @@ try:
                                    "link_put_volume_without_walk"])(dataset,
                                                                     raw_dataset_as_extra=dataset_pre_directgraph,
                                                                     ram_saving=True)
-            sys.exit()  # TODO: remove
             dataset = DataFinalProcessorGraphHistogram()(dataset)
             dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
             dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset,
@@ -179,7 +178,6 @@ try:
             # TODO: update data splitter for multiple datasets
             # TODO: add indices processing
             indices_check[0] = [x[0] for x in dataset if x[0] not in indices_check[1] and x[0] not in indices_check[2]]
-            print(indices_check[0])
 
             dataset_training, dataset_validation, dataset_test, valid_indices = DataSplitter(
                 training_split=0.6, validation_split=0.2, test_split=0.2, debug_output=False)(dataset, indices_check)
@@ -346,6 +344,7 @@ try:
 
                 # validation runner
                 def validation():
+                    # TODO: check that it works with the RAM optimizations
                     rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(validation_loader, model=gcn,
                                                                                         device=device,
                                                                                         verbose=True,

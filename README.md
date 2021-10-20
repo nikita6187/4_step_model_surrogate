@@ -20,3 +20,9 @@ Develop a deep learning surrogate for the 4 step model focusing on the following
 - Experiments - All experiments are in this folder
 - Literature Review - Various papers and overview
 - Organisation - Various resources for master thesis organisation
+
+
+### Command Line Running
+
+If not running in Pycharm, run ```export PYTHONPATH=$PATHONPATH:`pwd` ``` before the python command.
+

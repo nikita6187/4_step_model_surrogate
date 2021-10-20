@@ -163,6 +163,7 @@ class DataHelper:
         output_list = []
 
         for idx in progressbar.progressbar(range(len(data_in))):
+
             # convert adj matrix to sparse matrices
             sparse_adj_matrix = scipy.sparse.coo_matrix(data_in[idx][1])
 
