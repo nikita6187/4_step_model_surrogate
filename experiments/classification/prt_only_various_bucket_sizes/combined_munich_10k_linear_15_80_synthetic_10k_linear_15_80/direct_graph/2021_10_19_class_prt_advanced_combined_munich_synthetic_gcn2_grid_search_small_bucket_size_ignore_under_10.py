@@ -157,13 +157,11 @@ try:
             dataset_pre_directgraph = copy.deepcopy(dataset)
             dataset = DataRawPreProcessorBucketIDEdges({"link_prt_volume": link_prt_volume_buckets,
                                                         "link_put_volume_without_walk": link_put_volume_buckets})(dataset)
-            # dataset = DataRawPreProcessorVisualize(id_to_visualize=(0, 4), node_attribute_to_visualize="link_prt_volume")(
-                dataset)
+            # dataset = DataRawPreProcessorVisualize(id_to_visualize=(0, 4), node_attribute_to_visualize="link_prt_volume")(dataset)
             dataset = DataRawPreProcessorAddEdgeDirection()(dataset)
             dataset = DataRawPreProcessorDirectGraph(default_node_attributes=for_node_attributes,
                                                      default_edge_attributes=for_edge_attributes)(dataset)
-            # dataset = DataRawPreProcessorVisualize(id_to_visualize=(0, 4), node_attribute_to_visualize="link_prt_volume")(
-                dataset)
+            # dataset = DataRawPreProcessorVisualize(id_to_visualize=(0, 4), node_attribute_to_visualize="link_prt_volume")(dataset)
             dataset, input_feature_names, output_feature_name = DataNumpyConverter(
                 output_attributes=["link_prt_volume",
                                    "link_put_volume_without_walk"])(dataset,
@@ -175,8 +173,7 @@ try:
                                                                                                    plot_data=False)
             # dataset = DataFinalProcessorGraphHistogram()(dataset)
 
-            # TODO: update data splitter for multiple datasets
-            # TODO: add indices processing
+            # add multi indices processing
             indices_check[0] = [x[0] for x in dataset if x[0] not in indices_check[1] and x[0] not in indices_check[2]]
 
             dataset_training, dataset_validation, dataset_test, valid_indices = DataSplitter(
@@ -345,6 +342,7 @@ try:
 
                 # validation runner
                 def validation():
+                    # TODO: double check that the validation set is the same
                     # TODO: check that it works with the RAM optimizations
                     rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(validation_loader, model=gcn,
                                                                                         device=device,
