@@ -287,8 +287,6 @@ class GridSearchRunner:
                 y_masked_init = y[data.mask]
                 graph_sizes.append(np.sum(~data.mask.cpu().numpy()))
 
-                print(graph_sizes[-1])  # TODO: remove this
-
                 # apply bucket_to_ignore
                 if bucket_to_ignore is not None:
                     if skip_classification:

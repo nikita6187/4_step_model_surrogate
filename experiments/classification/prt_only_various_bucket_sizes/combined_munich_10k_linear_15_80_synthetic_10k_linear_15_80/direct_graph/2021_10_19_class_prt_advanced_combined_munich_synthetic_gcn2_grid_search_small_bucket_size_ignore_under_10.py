@@ -384,7 +384,7 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')
 
