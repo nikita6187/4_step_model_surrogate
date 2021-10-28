@@ -53,7 +53,7 @@ bucket_2.extend(list(range(2000, 4501, 500)))
 
 grid_search_params = {
     "num_res_feed_forward_layers": [3],
-    "link_prt_volume_buckets": [list(range(50, 4500, 50))],
+    "link_prt_volume_buckets": [bucket_2],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
