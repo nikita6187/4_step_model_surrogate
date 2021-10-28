@@ -296,7 +296,7 @@ for idx in range(grid_search_runner.num_permutations):
             return F.log_softmax(prt_x, dim=1)
 
 
-    with bz2.BZ2File("./logs/2021_10_20___11_27_41/model_0_running_backup.pbz2", 'rb') as handle:
+    with bz2.BZ2File("/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_various_bucket_sizes/combined_munich_10k_linear_15_80_synthetic_10k_linear_15_80/direct_graph/logs/2021_10_20___11_27_41/model_0_running_backup.pbz2", 'rb') as handle:
         gcn = pickle.load(handle)
 
     print("============================================================ VALIDATION SCORES ============================")
