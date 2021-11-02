@@ -146,6 +146,7 @@ Problems -> what happens
 
 39. Need to compare using % within 10% error on all models   -> all quite similar to previous results (extra_eval) 
 
+40. H-regr with res net for residual seems to be better for regression (maybe overfitting) -> use it later  [x]
 
 
 41. Classification with finer bins needed  ->  Init runs show too high bias toward bin [0, 10] veh/h  (2021_10_05___12_54_01)   -> ignore first bin, as we already have a good predictor for that -> get better results, but still only at level of regression (2021_10_06___14_10_34)  -> try out further bin combinations ->   having more bins (90) proves to be even better than regression (2021_10_12___10_21_52), however still not good enough [x]
@@ -167,6 +168,9 @@ Problems -> what happens
 45. Smallest buckets (step size 50) showed better performance  (2021_10_06___14_10_34)  ->  try even smaller buckets   ->  stops improving performance after bucket size <50 (2021_10_14___16_48_47, 2021_10_14___16_48_47), though potentially more data and more layers might help     [x]
 
 
+
+
+43. Potentially when looking only at >10 veh/h with lots of buckets we have too little data   ->   incorporate second dataset from synthetic algorithm  ->  works much better, but still not close to 10% errors (2021_10_20___11_27_41)   [x]
 
 
 
@@ -191,7 +195,7 @@ Problems -> what happens
 25. Combined GAT + GCN seems to be able to model best more complex effects such as congestion even though its score isn't the highest  -> think of alternative metrics
 
 
-40. H-regr with res net for residual seems to be better for regression (maybe overfitting) -> use it later
+
 
 
 
@@ -203,13 +207,11 @@ Problems -> what happens
 
 
 							    
-
-
-43. Potentially when looking only at >10 veh/h with lots of buckets we have too little data   ->   incorporate second dataset from synthetic algorithm  ->  
-
+46. Non linear buckets (vs step 50 buckets) with more data perform better (2021_10_28___11_13_01)    ->   
 
 
 
+47. GCN performs well, but MAE is linearly increasing with graph size (2021_10_28___10_35_51)  ->   Try GAT and combined GCN + GAT 
 
 
 
