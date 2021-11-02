@@ -299,7 +299,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.005)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0001)
 
         # Training
         running_loss = 0.0
@@ -310,6 +310,7 @@ try:
 
         # Check if we can load
         gcn, epoch_start = grid_search_runner.load_iteration_model(index=index, default_model=gcn)
+        gcn = gcn.to(device)
 
         print("Starting training")
 
@@ -366,7 +367,6 @@ try:
                 print("Current F1 score: " + str(rec_f1))
 
                 # Save backup model
-                # TODO: finish this
                 grid_search_runner.save_iteration_model(index=index, epoch=epoch, model=gcn)
 
                 # Save model if its good
