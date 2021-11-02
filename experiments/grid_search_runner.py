@@ -87,6 +87,36 @@ class GridSearchRunner:
         # save scores locally
         self.logger.save_dictionary(name=self.save_dictionary_name, data=self.save_dictionary)
 
+    def save_iteration_model(self, index, epoch, model):
+        # save model
+        self.logger.save_model_pickle(model, model_appendix=str(index) + "_running_epoch_backup")
+
+        # save meta data
+        self.save_dictionary["running_index"] = index
+        self.save_dictionary["running_epoch"] = epoch
+
+        # save scores locally
+        self.logger.save_dictionary(name=self.save_dictionary_name, data=self.save_dictionary)
+
+    def load_iteration_model(self, index, default_model):
+
+        # TODO: check if backup model exists
+        if "running_epoch" in self.save_dictionary.keys():
+            # TODO: load it
+            current_epoch = self.save_dictionary["running_epoch"]
+
+            print("Loading model from epoch: " + str(current_epoch))
+
+            model = self.logger.load_model_pickle(model_appendix=str(index) + "_running_epoch_backup")
+        else:
+            # TODO: else provide defaults back
+            print("No model found, starting from 0")
+            current_epoch = 0
+            model = default_model
+
+        return model, current_epoch
+
+
     def do_prt_put_f1_validation_score(self, validation_loader, model, device, verbose=True):
         """
         Evaluates a model on the given validation set.

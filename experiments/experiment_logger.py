@@ -70,6 +70,16 @@ class ExperimentLogger:
         with bz2.BZ2File(self.logs_folder + "model_" + str(model_appendix) + ".pbz2", 'wb') as handle:
             pickle.dump(model, handle)
 
+    def load_model_pickle(self, model_appendix=""):
+        """
+        Saves the model as pickle file.
+        :param model_appendix: appendix to add to model loading
+        """
+        print("Logger: loading model")
+        with bz2.BZ2File(self.logs_folder + "model_" + str(model_appendix) + ".pbz2", 'rb') as handle:
+            model = pickle.load(handle)
+        return model
+
     def visualization_path(self):
         self.num_viz += 1
         return self.logs_folder + "viz_" + str(self.num_viz) + ".html"
