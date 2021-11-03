@@ -174,6 +174,15 @@ Problems -> what happens
 
 
 
+
+46. Non linear buckets (vs step 50 buckets) with more data perform better (2021_10_28___11_13_01)    ->   try them for the evaluation [x]
+
+
+
+
+48. GAT with graphnorm + residual final connections doesn't converge on synthetic data (2021_11_02___09_36_04)  ->  try without graphnorm   -> much worse performance (2021_11_02___11_43_56)  [x]
+
+
 ============================ Archived Problems/Flow ===========================================
 
 
@@ -207,7 +216,6 @@ Problems -> what happens
 
 
 							    
-46. Non linear buckets (vs step 50 buckets) with more data perform better (2021_10_28___11_13_01)    ->   
 
 
 
@@ -215,7 +223,7 @@ Problems -> what happens
 
 
 
-48. GAT with graphnorm + residual final connections doesn't converge on synthetic data (2021_11_02___09_36_04)  ->  try without graphnorm
+
 
 
 
