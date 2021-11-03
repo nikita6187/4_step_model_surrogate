@@ -278,7 +278,7 @@ try:
                     x = x.relu()
 
                 # Do final residual feed forward
-                for idx in range(0, len(self.linears), 2):
+                for idx in range(0, len(self.linears), 1):
                     prev_x = x
                     x = self.linears[idx](x)
                     x = x.relu()
