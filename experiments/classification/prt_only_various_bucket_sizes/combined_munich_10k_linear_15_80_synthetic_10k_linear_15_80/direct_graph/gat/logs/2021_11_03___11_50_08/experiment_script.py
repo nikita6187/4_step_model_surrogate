@@ -299,7 +299,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0002)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.00003)
 
         # Training
         running_loss = 0.0
@@ -372,15 +372,6 @@ try:
                 # Save model if its good
                 if max(running_f1s) == rec_f1:
                     logger.save_model_pickle(gcn, model_appendix=str(index) + "_running_best_backup")
-
-            # Early stopping
-            if len(running_losses) > 2 * num_epochs_no_improvement:
-                min_loss = min(running_losses[:num_epochs_no_improvement])
-
-                if min(running_losses[-num_epochs_no_improvement:]) > min_loss or \
-                        math.isclose(min(running_losses[-num_epochs_no_improvement:]), min_loss, abs_tol=0.001):
-                    print("Early stopping due to no improvement!")
-                    break
 
         print('Finished Training in minutes: ' + str((time.time() - training_init_time) / 60.0))
 

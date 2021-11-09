@@ -236,7 +236,7 @@ try:
             """Using basic setup from best regression model (2021_09_08___11_48_36)"""
 
             def __init__(self, num_res_feed_forward, hidden_channels=512, num_layers=20, alpha=0.1, num_heads=2,
-                         dropout=0.5):
+                         dropout=0.25):
                 super(GCN, self).__init__()
 
                 self.lin1 = torch.nn.Linear(num_input_features, hidden_channels)
@@ -245,6 +245,7 @@ try:
 
                 for layer in range(num_layers):
                     self.convs.extend([
+                        GraphNorm(hidden_channels),
                         GATv2Conv(in_channels=hidden_channels, out_channels=hidden_channels, heads=num_heads,
                                   concat=False,
                                   add_self_loops=True)]
@@ -268,17 +269,18 @@ try:
 
                 x = x_1 = self.lin1(x_0)
 
-                for idx in range(0, len(self.convs), 1):
-
-                    conv = self.convs[idx]
+                for idx in range(0, len(self.convs), 2):
+                    norm = self.convs[idx]
+                    conv = self.convs[idx + 1]
 
                     x = F.dropout(x, p=self.dropout, training=self.training)
                     x = conv(x, edge_index)
                     x = (1 - self.alpha) * x + self.alpha * x_1
+                    x = norm(x, batch=data.batch)
                     x = x.relu()
 
                 # Do final residual feed forward
-                for idx in range(0, len(self.linears), 1):
+                for idx in range(0, len(self.linears), 2):
                     prev_x = x
                     x = self.linears[idx](x)
                     x = x.relu()
@@ -297,7 +299,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0002)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.00003)
 
         # Training
         running_loss = 0.0
@@ -370,15 +372,6 @@ try:
                 # Save model if its good
                 if max(running_f1s) == rec_f1:
                     logger.save_model_pickle(gcn, model_appendix=str(index) + "_running_best_backup")
-
-            # Early stopping
-            if len(running_losses) > 2 * num_epochs_no_improvement:
-                min_loss = min(running_losses[:num_epochs_no_improvement])
-
-                if min(running_losses[-num_epochs_no_improvement:]) > min_loss or \
-                        math.isclose(min(running_losses[-num_epochs_no_improvement:]), min_loss, abs_tol=0.001):
-                    print("Early stopping due to no improvement!")
-                    break
 
         print('Finished Training in minutes: ' + str((time.time() - training_init_time) / 60.0))
 
