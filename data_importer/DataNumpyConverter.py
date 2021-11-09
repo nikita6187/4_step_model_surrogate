@@ -141,7 +141,7 @@ class DataNumpyConverter:
                 "link_prt_volume": nx.get_edge_attributes(raw_dataset_as_extra[running_idx][1], "link_prt_volume"),
                 "link_put_volume_without_walk": nx.get_edge_attributes(raw_dataset_as_extra[running_idx][1],
                                                                        "link_prt_volume"),
-                "zone_adjacency_matrix": self._generate_zone_adj_matrix(network) if not ram_saving else None,
+                "zone_adjacency_matrix": self._generate_zone_adj_matrix(network),
             }
             if raw_dataset_as_extra is not None:
                 assert network_idx == raw_dataset_as_extra[running_idx][0], "Data Numpy Converter: incorrect indexing"
