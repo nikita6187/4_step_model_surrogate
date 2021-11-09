@@ -249,7 +249,7 @@ try:
                 # averaging the heads instead!
                 for layer in range(num_layers_gat):
                     self.gats.extend([
-                        GraphNorm(hidden_channels_gcn),
+                        GraphNorm(hidden_channels_gat),
                         GATv2Conv(in_channels=hidden_channels_gat, out_channels=hidden_channels_gat, heads=num_heads,
                                   concat=False, add_self_loops=True),
                     ])
@@ -268,6 +268,7 @@ try:
                 self.dropout = dropout
                 self.alpha = alpha
 
+                self.linears = torch.nn.ModuleList()
                 for layer in range(num_res_feed_forward):
                     self.linears.extend([
                         torch.nn.Linear(hidden_channels_gcn, hidden_channels_gcn),
@@ -338,7 +339,8 @@ try:
 
         # Check if we can load
         default_model = (gcn, optimizer)
-        (gcn, optimizer), epoch_start = grid_search_runner.load_iteration_model(index=index, default_model=default_model)
+        ret_model, epoch_start = grid_search_runner.load_iteration_model(index=index, default_model=default_model)
+        gcn, optimizer = ret_model
         gcn = gcn.to(device)
 
         print("Starting training")
@@ -418,7 +420,7 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    os.system('systemctl poweroff')
+    # os.system('systemctl poweroff')
 
-os.system('systemctl poweroff')
+# os.system('systemctl poweroff')
 
