@@ -328,7 +328,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0001)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
 
         # Training
         running_loss = 0.0
@@ -420,7 +420,7 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')
 
