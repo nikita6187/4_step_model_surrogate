@@ -489,7 +489,7 @@ class GridSearchRunner:
                 error = difference[mask] / true[mask]
                 selection_error = error < n_error
                 selection_diff = difference <= n_value
-                selection_final = selection_error | selection_diff
+                selection_final = selection_error | selection_diff[mask]
                 error_within_n = np.sum(selection_final)
                 total_num = error.shape[0]
                 error_final = error_within_n / total_num
