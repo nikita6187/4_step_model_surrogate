@@ -307,6 +307,12 @@ try:
         num_epochs_no_improvement = 10
         print("Starting training")
 
+        # Check if we can load
+        default_model = (gcn, optimizer)
+        ret_model, epoch_start = grid_search_runner.load_iteration_model(index=index, default_model=default_model)
+        gcn, optimizer = ret_model
+        gcn = gcn.to(device)
+
         for epoch in range(300):  # loop over the dataset multiple times
 
             running_loss = 0.0
@@ -360,6 +366,9 @@ try:
                 running_f1s.append(rec_f1)
                 print("Current F1 score: " + str(rec_f1))
 
+                # Save backup model
+                grid_search_runner.save_iteration_model(index=index, epoch=epoch, model=(gcn, optimizer))
+
                 # Save model if its good
                 if max(running_f1s) == rec_f1:
                     logger.save_model_pickle(gcn, model_appendix=str(index) + "_running_backup")
@@ -389,7 +398,7 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    # os.system('systemctl poweroff')
+    os.system('systemctl poweroff')
 
-# os.system('systemctl poweroff')
+os.system('systemctl poweroff')
 
