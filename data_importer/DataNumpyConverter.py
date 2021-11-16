@@ -140,7 +140,7 @@ class DataNumpyConverter:
                 "original_nodes_to_edges": original_edges,
                 "link_prt_volume": nx.get_edge_attributes(raw_dataset_as_extra[running_idx][1], "link_prt_volume"),
                 "link_put_volume_without_walk": nx.get_edge_attributes(raw_dataset_as_extra[running_idx][1],
-                                                                       "link_prt_volume"),
+                                                                       "link_put_volume_without_walk"),
                 "zone_adjacency_matrix": self._generate_zone_adj_matrix(network),
             }
             if raw_dataset_as_extra is not None:
