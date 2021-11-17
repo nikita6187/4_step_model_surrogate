@@ -299,7 +299,7 @@ try:
         gcn.train()
 
         criterion1 = torch.nn.NLLLoss()
-        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.001)
+        optimizer = torch.optim.Adam(gcn.parameters(), lr=0.0003)
 
         # Training
         running_loss = 0.0
