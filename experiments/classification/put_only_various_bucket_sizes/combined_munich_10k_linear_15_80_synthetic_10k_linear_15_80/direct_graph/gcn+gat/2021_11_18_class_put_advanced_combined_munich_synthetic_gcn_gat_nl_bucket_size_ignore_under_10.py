@@ -184,9 +184,9 @@ try:
             # Final data processing
             data_helper = DataHelper()
             dataset_training, dataset_training_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_training,
-                                                                                                     zone_adj_matrix=False)
+                                                                                                     zone_adj_matrix=True)
             dataset_validation, dataset_validation_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_validation,
-                                                                                                     zone_adj_matrix=False)
+                                                                                                     zone_adj_matrix=True)
 
             print("Finished loading in dataset")
 
