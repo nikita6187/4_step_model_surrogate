@@ -158,7 +158,7 @@ def load_in_data(indices_check=None):
 cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_10k_linear_15_80(),
                              dataset_cache_folder_path="linux")
 dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
-    output_feature_name, valid_indices, output_scaling_prt, output_scaling_put, dataset_test, dataset_test_extras = cache_manager(load_in_data)
+    output_feature_name, valid_indices, output_scaling_prt, output_scaling_put, dataset_test, dataset_test_extras = cache_manager(load_in_data, force_fresh_load=True)
 cache_manager.save_check_indices(valid_indices)
 
 # GCN model here
