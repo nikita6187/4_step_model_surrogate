@@ -1,4 +1,6 @@
+import bz2
 import math
+import pickle
 import time
 import traceback
 
@@ -179,26 +181,29 @@ for idx in range(grid_search_runner.num_permutations):
             training_split=0.6, validation_split=0.2, test_split=0.2, debug_output=False)(dataset, indices_check)
         print("Finished Loading data in!")
 
+        del dataset_training
+        del dataset
+
         # Final data processing
         data_helper = DataHelper()
-        dataset_training, dataset_training_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_training,
-                                                                                                 zone_adj_matrix=False)
         dataset_validation, dataset_validation_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_validation,
+                                                                                                 zone_adj_matrix=False)
+        dataset_test, dataset_test_extras = data_helper.convert_to_pytorch_geo_node_mask(dataset_test,
                                                                                                  zone_adj_matrix=False)
 
         print("Finished loading in dataset")
 
-        return dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, \
+        return dataset_validation, dataset_validation_extras, \
                input_feature_names, output_feature_name, valid_indices, min_pred_val, link_put_volume_buckets,\
-               bucket_to_ignore
+               bucket_to_ignore, dataset_test, dataset_test_extras
 
 
     cache_manager = CacheManager(
         dataset_name=CacheManager.get_dataset_name_combined_munich_synthetic_10k_linear_15_80(),
         dataset_cache_folder_path="linux")
-    dataset_training, dataset_training_extras, dataset_validation, dataset_validation_extras, input_feature_names, \
+    dataset_validation, dataset_validation_extras, input_feature_names, \
         output_feature_name, valid_indices, min_pred_val, link_put_volume_buckets, \
-        bucket_to_ignore = cache_manager(load_in_data,
+        bucket_to_ignore, dataset_test, dataset_test_extras = cache_manager(load_in_data,
                                          force_fresh_load=True)  # We have to load in fresh, due to buckets
     cache_manager.save_check_indices(valid_indices)
 
@@ -219,16 +224,14 @@ for idx in range(grid_search_runner.num_permutations):
     from sklearn.metrics import classification_report
     from sklearn.metrics import f1_score
 
-    num_input_features = dataset_training[0].num_node_features
+    num_input_features = dataset_validation[0].num_node_features
     num_output_features_put = len(link_put_volume_buckets)
     # num_output_features_prt = torch.max(dataset_training[0].y[:, 1]) + 1
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
-    dataset_training = [x.to(device) for x in dataset_training]
-    training_loader = DataLoader(dataset_training, batch_size=batch_size, shuffle=True)
     validation_loader = DataLoader(dataset_validation, batch_size=1, shuffle=False)
-
+    test_loader = DataLoader(dataset_test, batch_size=1, shuffle=False)
 
     class GCN(torch.nn.Module):
         """Using basic setup from best regression model (2021_09_08___11_48_36)"""
@@ -291,26 +294,11 @@ for idx in range(grid_search_runner.num_permutations):
             return F.log_softmax(prt_x, dim=1)
 
 
-    gcn = GCN(num_res_feed_forward=parameters["num_res_feed_forward_layers"]).to(device)
-    gcn.train()
+    with bz2.BZ2File("/home/nikita/TSE/4_step_model_surrogate/experiments/classification/put_only_various_bucket_sizes/combined_munich_10k_linear_15_80_synthetic_10k_linear_15_80/direct_graph/gcn/logs/2021_11_15___13_07_39/model_0_running_backup.pbz2", 'rb') as handle:
+        gcn = pickle.load(handle)
 
-    criterion1 = torch.nn.NLLLoss()
-    optimizer = torch.optim.Adam(gcn.parameters(), lr=0.005)
-
-    # Training
-    running_loss = 0.0
-    training_init_time = time.time()
-    running_losses = []
-    running_f1s = []
-    num_epochs_no_improvement = 10
-    print("Starting training")
-
-    # Check if we can load
-    default_model = (gcn, optimizer)
-    ret_model, epoch_start = grid_search_runner.load_iteration_model(index=index, default_model=default_model)
-    gcn, optimizer = ret_model
-    gcn = gcn.to(device)
-    rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(validation_loader, model=gcn,
+    print("============================================================ VALIDATION SCORES ============================")
+    rec_f1 = grid_search_runner.do_put_f1_validation_score_direct_graph(validation_loader, model=gcn,
                                                                         device=device,
                                                                         verbose=True,
                                                                         visualizations=False,
@@ -322,7 +310,7 @@ for idx in range(grid_search_runner.num_permutations):
 
     print("============================================================ TEST SCORES ============================")
 
-    tes_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(test_loader, model=gcn,
+    tes_f1 = grid_search_runner.do_put_f1_validation_score_direct_graph(test_loader, model=gcn,
                                                                         device=device,
                                                                         verbose=True,
                                                                         visualizations=False,
