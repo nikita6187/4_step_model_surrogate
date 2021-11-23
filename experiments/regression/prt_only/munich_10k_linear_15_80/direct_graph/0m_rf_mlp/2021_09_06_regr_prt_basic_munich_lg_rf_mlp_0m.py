@@ -286,6 +286,12 @@ def training_run(targets_tr, targets_val, targets_test):
 
     print("Finished 0-Model class experiment")
 
+    print("====================== DATASET STATISTICS ==========================")
+    training_targets_scaled, _ = scale_appr(targets_tr, np.ones(targets_tr.shape) * most_common_class)
+    print("Mean of training: " + str(np.mean(training_targets_scaled)))
+    print("Mean of validation: " + str(np.mean(rf_valid_targets)))
+    print("Mean of test: " + str(np.mean(majority_test_targets)))
+
     return rf_test_f1, majority_test_f1, mlp_test_f1
 
 
