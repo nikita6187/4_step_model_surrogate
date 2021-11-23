@@ -561,6 +561,9 @@ class GridSearchRunner:
 
             assert buckets is not None, "Bucket data required for plotting!"
 
+            plt.rcParams['figure.dpi'] = 300
+            plt.rcParams['savefig.dpi'] = 300
+
             # Using MAE as main error function
 
             # we gather MAE for each graph
