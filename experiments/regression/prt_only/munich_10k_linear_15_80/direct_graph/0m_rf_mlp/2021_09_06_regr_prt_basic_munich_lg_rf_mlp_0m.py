@@ -201,6 +201,21 @@ def training_run(targets_tr, targets_val, targets_test):
     regr.fit(training_input_np, targets_tr)
 
     print("Finished RF training")
+
+    print("=========== RF VALIDATION ========================================")
+    rf_valid_pred = regr.predict(validation_input_np)
+    rf_valid_targets, rf_valid_pred = scale_appr(targets_val, rf_valid_pred)
+    rf_valid_f1 = mean_absolute_error(rf_valid_targets, rf_valid_pred)
+    rf_valid_r2 = r2_score(rf_valid_targets, rf_valid_pred)
+
+    print("True outputs")
+    ExperimentLogger.print_histogram(rf_valid_targets)
+    print("Predicted outputs")
+    ExperimentLogger.print_histogram(rf_valid_pred)
+    print("MAE: " + str(rf_valid_f1))
+    print("R^2: " + str(rf_valid_r2))
+
+    print("=========== RF TEST ========================================")
     rf_test_pred = regr.predict(test_input_np)
     rf_test_targets, rf_test_pred = scale_appr(targets_test, rf_test_pred)
     rf_test_f1 = mean_absolute_error(rf_test_targets, rf_test_pred)
@@ -214,11 +229,25 @@ def training_run(targets_tr, targets_val, targets_test):
     print("R^2: " + str(rf_test_r2))
 
     print("Finished RF experiment")
-    """
+
     print("Starting MLP experiments")
     mlp_regr = MLPRegressor(verbose=True, random_state=0, n_iter_no_change=3, hidden_layer_sizes=(100, 100, 100))
     mlp_regr.fit(training_input_np, targets_tr)
 
+    print("=========== MLP VALIDATION ========================================")
+    mlp_valid_pred = mlp_regr.predict(validation_input_np)
+    mlp_valid_targets, mlp_valid_pred = scale_appr(targets_val, mlp_valid_pred)
+    mlp_valid_f1 = mean_absolute_error(mlp_valid_targets, mlp_valid_pred)
+    mlp_valid_r2 = r2_score(mlp_valid_targets, mlp_valid_pred)
+
+    print("True outputs")
+    ExperimentLogger.print_histogram(mlp_valid_targets)
+    print("Predicted outputs")
+    ExperimentLogger.print_histogram(mlp_valid_pred)
+    print("MAE: " + str(mlp_valid_f1))
+    print("R^2: " + str(mlp_valid_r2))
+
+    print("=========== MLP TEST ========================================")
     mlp_test_pred = mlp_regr.predict(test_input_np)
     mlp_test_targets, mlp_test_pred = scale_appr(targets_test, mlp_test_pred)
     mlp_test_f1 = mean_absolute_error(mlp_test_targets, mlp_test_pred)
@@ -230,10 +259,22 @@ def training_run(targets_tr, targets_val, targets_test):
     print("R^2: " + str(mlp_test_r2))
 
     print("Finished MLP experiments")
-    """
+
     print("Starting 0-Model class experiment")
 
     most_common_class = np.mean(targets_tr[targets_tr > mask_below_val_processed])
+
+    print("=========== MAJORITY VALIDATION ========================================")
+    majority_valid_pred = np.ones(targets_val.shape) * most_common_class
+    majority_valid_targets, majority_valid_pred = scale_appr(targets_val, majority_valid_pred)
+    majority_valid_f1 = mean_absolute_error(majority_valid_targets, majority_valid_pred)
+    majority_valid_r2 = r2_score(majority_valid_targets, majority_valid_pred)
+
+    ExperimentLogger.print_histogram(majority_valid_pred)
+    print("0-Model Validation scores:" + str(majority_valid_f1))
+    print("R^2 Validation: " + str(majority_valid_r2))
+
+    print("=========== MAJORITY TEST ========================================")
     majority_test_pred = np.ones(targets_test.shape) * most_common_class
     majority_test_targets, majority_test_pred = scale_appr(targets_test, majority_test_pred)
     majority_test_f1 = mean_absolute_error(majority_test_targets, majority_test_pred)
