@@ -1,0 +1,114 @@
+Cache Manager: data loading fresh
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorAddEdgeDirection: Adding edge directions
+DataRawPreProcessorDirectGraph: Starting direct graph conversion
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 0.0
+Standardizing inputs
+DataFinalProcessorScaleOutputManually: Scaling outputs
+Scaling factor used: 0.004
+Histogram of values post processed
+        0.00  | ###################################################################### 918882
+        0.85  | #####                                                                  77563
+        1.70  | #####                                                                  66207
+        2.55  | ####                                                                   56389
+        3.40  | ###                                                                    42564
+        4.26  | ##                                                                     28983
+        5.11  | #                                                                      18058
+        5.96  |                                                                        10488
+        6.81  |                                                                        6375
+        7.66  |                                                                        3466
+        8.51  |                                                                        2065
+        9.36  |                                                                        1283
+       10.21  |                                                                        733
+       11.06  |                                                                        335
+       11.91  |                                                                        192
+       12.77  |                                                                        87
+       13.62  |                                                                        50
+       14.47  |                                                                        26
+       15.32  |                                                                        1
+       16.17  |                                                                        5
+       17.02  |
+DataFinalProcessorScaleOutputManually: Scaling outputs
+Scaling factor used: 0.004
+Histogram of values post processed
+        0.00  | ###################################################################### 1076879
+        1.10  | #####                                                                  82465
+        2.20  | ##                                                                     43778
+        3.30  | #                                                                      18795
+        4.40  |                                                                        7595
+        5.51  |                                                                        2709
+        6.61  |                                                                        1046
+        7.71  |                                                                        334
+        8.81  |                                                                        103
+        9.91  |                                                                        32
+       11.01  |                                                                        9
+       12.11  |                                                                        0
+       13.21  |                                                                        1
+       14.31  |                                                                        0
+       15.41  |                                                                        0
+       16.52  |                                                                        0
+       17.62  |                                                                        0
+       18.72  |                                                                        2
+       19.82  |                                                                        0
+       20.92  |                                                                        4
+       22.02  |
+Splitting Dataset
+Size of train dataset: 6398
+Size of validation dataset: 1600
+Size of test dataset: 2000
+Finished Loading data in!
+Data Helper: Converting to PyTorch Geo objects
+Data Helper: Converting to PyTorch Geo objects
+Data Helper: Converting to PyTorch Geo objects
+Finished loading in dataset
+Cache Manager: finished loading data, post processing cache
+True outputs
+        0.00  | ###################################################################### 18424
+      100.00  | ###################################                                    9409
+      200.00  | ############################                                           7406
+      300.00  | #########################                                              6839
+      400.00  | ####################                                                   5452
+      500.00  | #################                                                      4577
+      600.00  | #############                                                          3482
+      700.00  | ##########                                                             2676
+      800.00  | ######                                                                 1809
+      900.00  | #####                                                                  1319
+     1000.00  | ###                                                                    933
+     1100.00  | ##                                                                     628
+     1200.00  | ##                                                                     566
+     1300.00  | #                                                                      364
+     1400.00  | #                                                                      278
+     1500.00  |                                                                        165
+     1600.00  |                                                                        93
+     1700.00  |                                                                        132
+     1800.00  |                                                                        60
+     1900.00  |
+Predicted outputs
+        0.00  | ##################################################################     12775
+      100.00  | ###################################################################### 13486
+      200.00  | #################################################                      9495
+      300.00  | #######################################                                7518
+      400.00  | ##########################                                             5048
+      500.00  | ##########################                                             5146
+      600.00  | #################                                                      3388
+      700.00  | ############                                                           2430
+      800.00  | ########                                                               1665
+      900.00  | #####                                                                  1076
+     1000.00  | ####                                                                   919
+     1100.00  | ###                                                                    734
+     1200.00  | ##                                                                     394
+     1300.00  | #                                                                      227
+     1400.00  |                                                                        169
+     1500.00  |                                                                        87
+     1600.00  |                                                                        65
+     1700.00  |                                                                        36
+     1800.00  |                                                                        8
+     1900.00  |
+MAE: 141.22289
+MSE: 44231.25
+RMSE: 210.31227
+R^2: 0.6059292424607317
+MAPE: 1.1942713
