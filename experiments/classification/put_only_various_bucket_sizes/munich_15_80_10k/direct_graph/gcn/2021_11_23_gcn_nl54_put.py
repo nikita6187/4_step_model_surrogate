@@ -335,7 +335,7 @@ try:
                                                                                         dataset_validation_extras=dataset_validation_extras,
                                                                                         logger=logger,
                                                                                         bucket_to_ignore=bucket_to_ignore,
-                                                                                        buckets=num_output_features_put)
+                                                                                        buckets=link_put_volume_buckets)
                     return rec_f1
 
                 print("Full Validation Eval:")
@@ -373,7 +373,3 @@ try:
 
 except Exception as e:
     traceback.print_exc()
-    os.system('systemctl poweroff')
-
-os.system('systemctl poweroff')
-
