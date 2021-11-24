@@ -46,16 +46,10 @@ logger = ExperimentLogger(os.path.abspath(__file__), grid_search=True)
 sys.stdout = logger
 sys.stderr = logger
 
-bucket_2 = list(range(25, 500, 25))
-bucket_2.extend(list(range(500, 1500, 50)))
-bucket_2.extend(list(range(1500, 2000, 100)))
-bucket_2.extend(list(range(2000, 4501, 500)))
-
-
 
 grid_search_params = {
     "num_res_feed_forward_layers": [3],
-    "link_prt_volume_buckets": [bucket_2],
+    "link_prt_volume_buckets": [list(range(50, 4500, 50))],
 }
 grid_search_runner = GridSearchRunner(grid_search_params, logger=logger, verbose=True)
 
@@ -173,7 +167,7 @@ cache_manager = CacheManager(dataset_name=CacheManager.get_dataset_name_munich_1
                              dataset_cache_folder_path="linux")
 dataset_validation, dataset_validation_extras, input_feature_names, \
     output_feature_name, valid_indices, min_pred_val, link_prt_buckets, \
-    bucket_to_ignore, dataset_test, dataset_test_extras = cache_manager(load_in_data)
+    bucket_to_ignore, dataset_test, dataset_test_extras = cache_manager(load_in_data, force_fresh_load=True)
 cache_manager.save_check_indices(valid_indices)
 
 print("Finished data loading, now model specification")
@@ -264,10 +258,8 @@ class GCN(torch.nn.Module):
 
 
 # load in model
-with bz2.BZ2File("/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_various_bucket_sizes/munich_10k_linear_15_80/direct_graph/gcn2/logs/2021_10_12___12_12_15/model_0_running_backup.pbz2", 'rb') as handle:
+with bz2.BZ2File("/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_various_bucket_sizes/munich_10k_linear_15_80/direct_graph/gcn2/logs/2021_10_06___14_10_34/model_0_running_backup.pbz2", 'rb') as handle:
     gcn = pickle.load(handle)
-
-print("Running F1 on test set!")
 
 print("============================================================ VALIDATION SCORES ============================")
 rec_f1 = grid_search_runner.do_prt_f1_validation_score_direct_graph(validation_loader, model=gcn,

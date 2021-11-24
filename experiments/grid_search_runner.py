@@ -678,7 +678,7 @@ class GridSearchRunner:
             plt.show()
 
             # scatter plot predicted vs true
-            plt.scatter(predicted_outputs_prt_weighted, true_outputs_prt_values, s=0.1, c="black")
+            plt.scatter(predicted_outputs_prt_weighted, true_outputs_prt_values, s=0.1, c="navy")
             plt.axline((0, 0), (3000, 3000))
             plt.xlabel('Weighted Predicted Output')
             plt.ylabel('True output')
@@ -686,7 +686,7 @@ class GridSearchRunner:
             plt.show()
 
             # scatter plot true vs predicted
-            plt.scatter(true_outputs_prt_values, predicted_outputs_prt_weighted, s=0.1, c="black")
+            plt.scatter(true_outputs_prt_values, predicted_outputs_prt_weighted, s=0.1, c="navy")
             plt.axline((0, 0), (3000, 3000))
             plt.ylabel('Weighted Predicted Output')
             plt.xlabel('True output')
@@ -695,7 +695,7 @@ class GridSearchRunner:
 
             # scatter plot predicted vs residual
             plt.scatter(predicted_outputs_prt_weighted, true_outputs_prt_values - predicted_outputs_prt_weighted,
-                        s=0.1, c="black")
+                        s=0.1, c="navy")
             plt.xlabel('Predicted Outputs')
             plt.ylabel('Weighted Residual')
             plt.title("Weighted Residual Plot")
@@ -703,7 +703,7 @@ class GridSearchRunner:
 
             # scatter plot predicted vs MAE
             plt.scatter(predicted_outputs_prt_weighted, plots_mae_individual,
-                        s=0.1, c="cornflowerblue")
+                        s=0.1, c="navy")
             plt.xlabel('Weighted Predicted Outputs')
             plt.ylabel('Absolute Error')
             plt.title("Weighted Predicted Value vs Absolute Error")
@@ -711,7 +711,7 @@ class GridSearchRunner:
 
             # scatter plot MAE vs predicted (same data, but different perspective might help)
             plt.scatter(plots_mae_individual, predicted_outputs_values,
-                        s=0.1, c="cornflowerblue")
+                        s=0.1, c="navy")
             plt.ylabel('Weighted Predicted Outputs')
             plt.xlabel('Absolute Error')
             plt.title("Absolute Error vs Weighted Predicted Value")
