@@ -1,0 +1,40 @@
+Current iteration: 1 / 1
+===================================== NEW RUN ==================================
+With parameters: 
+{'num_res_feed_forward_layers': 3, 'link_put_volume_buckets': [25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2500, 3000, 3500, 4000, 4500]}
+Excluding all values where targets are in [0, 10] veh/h
+Cache Manager: data loading fresh
+Loading data
+DataRawPreProcessorCreateZoneNodes: Creating new zone nodes
+DataRawPreProcessorNormalizeAttribute: Normalizing attributes - 2 parts
+DataRawPreProcessorBucketID Edges: Creating buckets and transforming IDs for data.
+Using bins: {'link_prt_volume': [10.0, 500, 1000], 'link_put_volume_without_walk': [10.0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2500, 3000, 3500, 4000, 4500]}
+DataRawPreProcessorAddEdgeDirection: Adding edge directions
+DataRawPreProcessorDirectGraph: Starting direct graph conversion
+Data Numpy Converter: Converting networkx to numpy.
+% Removed: 0.0
+Standardizing inputs
+Splitting Dataset
+Size of train dataset: 6398
+Size of validation dataset: 1600
+Size of test dataset: 2000
+Finished Loading data in!
+Data Helper: Converting to PyTorch Geo objects
+Data Helper: Converting to PyTorch Geo objects
+Finished loading in dataset
+Cache Manager: finished loading data, post processing cache
+Final buckets: [10.0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2500, 3000, 3500, 4000, 4500]
+Finished data loading, now model specification
+Starting training
+Epoch: 0 running_loss: 3.289531681955475
+Full Validation Eval:
+Traceback (most recent call last):
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/put_only_various_bucket_sizes/munich_15_80_10k/direct_graph/gcn/2021_11_23_gcn_nl54_put.py", line 342, in <module>
+    rec_f1 = validation()
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/put_only_various_bucket_sizes/munich_15_80_10k/direct_graph/gcn/2021_11_23_gcn_nl54_put.py", line 331, in validation
+    rec_f1 = grid_search_runner.do_put_f1_validation_score_direct_graph(validation_loader, model=gcn,
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/grid_search_runner.py", line 764, in do_put_f1_validation_score_direct_graph
+    return self._f1_validation_score_direct_graph(dimension=1, validation_loader=validation_loader, model=model,
+  File "/home/nikita/TSE/4_step_model_surrogate/experiments/grid_search_runner.py", line 304, in _f1_validation_score_direct_graph
+    for idx in range(len(buckets)):
+TypeError: object of type 'int' has no len()
