@@ -145,12 +145,15 @@ class DataNumpyConverter:
             }
             if raw_dataset_as_extra is not None:
                 assert network_idx == raw_dataset_as_extra[running_idx][0], "Data Numpy Converter: incorrect indexing"
-                extras_dic["networkx_original"] = raw_dataset_as_extra[running_idx][1] if not ram_saving else None
+                extras_dic["networkx_original"] = raw_dataset_as_extra[running_idx][1]  # if not ram_saving else None
 
+                # TODO: comment back in if doesn't work
+                """
                 if ram_saving:
                     t = raw_dataset_as_extra[running_idx][1]
                     raw_dataset_as_extra[running_idx] = (raw_dataset_as_extra[running_idx][0], None)
                     del t
+                """
 
             # add to total list
             dataset.append((network_idx, curr_adj, curr_input_features, curr_output_features, extras_dic))

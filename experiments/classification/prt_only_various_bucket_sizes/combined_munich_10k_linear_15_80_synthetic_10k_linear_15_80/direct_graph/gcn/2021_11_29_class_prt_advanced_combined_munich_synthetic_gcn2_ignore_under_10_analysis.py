@@ -167,7 +167,7 @@ for idx in range(grid_search_runner.num_permutations):
             output_attributes=["link_prt_volume",
                                "link_put_volume_without_walk"])(dataset,
                                                                 raw_dataset_as_extra=dataset_pre_directgraph,
-                                                                ram_saving=False)
+                                                                ram_saving=True)
         # dataset = DataFinalProcessorGraphHistogram()(dataset)
         dataset = DataFinalProcessorRemoveTooLargeGraphs(max_graph_size=10000)(dataset)
         dataset = DataFinalProcessorStandardizeInputs(dims_to_use=[1, 2, 7, 8, 9, 11, 12, 13])(dataset,
@@ -297,7 +297,7 @@ for idx in range(grid_search_runner.num_permutations):
 
 
     with bz2.BZ2File(
-            "/experiments/classification/prt_only_various_bucket_sizes/combined_munich_10k_linear_15_80_synthetic_10k_linear_15_80/direct_graph/gcn/logs/2021_10_26___09_44_41/model_0_running_backup.pbz2", 'rb') as handle:
+            "/home/nikita/TSE/4_step_model_surrogate/experiments/classification/prt_only_various_bucket_sizes/combined_munich_10k_linear_15_80_synthetic_10k_linear_15_80/direct_graph/gcn/logs/2021_10_26___09_44_41/model_0_running_backup.pbz2", 'rb') as handle:
         gcn = pickle.load(handle)
 
     print("============================================================ TEST SCORES ============================")
@@ -312,3 +312,8 @@ for idx in range(grid_search_runner.num_permutations):
                                                                                         buckets=link_prt_buckets,
                                                                                         plots=True,
                                                                                         return_edge_details=True)
+    # Save edge details for further analysis
+    logger.get_logs_folder()
+
+    with open(logger.get_logs_folder() + 'testset_edge_details.pickle', 'wb') as handle:
+        pickle.dump(edge_details, handle)

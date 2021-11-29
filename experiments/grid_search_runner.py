@@ -406,19 +406,23 @@ class GridSearchRunner:
                     # TODO: get details for predicted_outputs_values_weighted_detailed
                     if not skip_classification:
                         if "networkx_original" in data_extras:
+
                             curr_index = 0
                             for node_idx in range(pred_np.shape[0]):
                                 # Indexing
                                 if bucket_to_ignore is not None and y_cpu[node_idx] == bucket_to_ignore:
                                     continue
-                                curr_index += 1
 
                                 # TODO: get appropriate data
                                 u, v = data_extras["original_nodes_to_edges"][node_idx]
                                 edge_data = data_extras["networkx_original"].get_edge_data(u, v)
-                                predicted_outputs_values_weighted_detailed.append([data_extras[edge_attr_name][(u, v)],
+                                predicted_outputs_values_weighted_detailed.append((data_extras[edge_attr_name][(u, v)],
                                                                                    output_weighted[curr_index],
-                                                                                  edge_data])
+                                                                                  edge_data))
+
+                                # More indexing
+                                curr_index += 1
+
                 # Do visualizations
                 if visualizations:
                     # Do post processing viz
