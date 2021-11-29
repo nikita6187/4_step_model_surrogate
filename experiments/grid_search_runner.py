@@ -268,7 +268,7 @@ class GridSearchRunner:
                                           visualizations=False, dataset_validation_extras=None, logger=None,
                                           vis_edge_attr_weight="link_prt_volume", bucket_to_ignore=None,
                                           buckets=None, plots=False, skip_classification=False,
-                                          min_pred_value=None, y_scale=None):
+                                          min_pred_value=None, y_scale=None, return_edge_details=False):
         """
         NOTE: THIS IS FOR DIRECT GRAPH CONVERSION!
         Evaluates a model on the given validation set, looking online at the PrT results (index 0).
@@ -286,6 +286,7 @@ class GridSearchRunner:
         :param skip_classification: If set to true, will skip all classification evaluation.
         :param min_pred_value: If set to a value, only samples with targets over this value will be evaluated
         :param if y scale is not set to None, scale y outputs using this. Only if skip_classification = True
+        :param return_edge_details: Whether to also return edge details.
         :return: Returns final macro F1 score.
         """
 
@@ -296,6 +297,7 @@ class GridSearchRunner:
         predicted_outputs_values = []
         predicted_outputs_values_weighted = []
         true_outputs_prt_values = []
+        predicted_outputs_values_weighted_detailed = []
         graph_sizes = []
 
         # Pre-process buckets
@@ -401,6 +403,22 @@ class GridSearchRunner:
                     output_weighted = np.sum(output_weighted, axis=1, keepdims=False)
                     predicted_outputs_values_weighted.extend(output_weighted.tolist())
 
+                    # TODO: get details for predicted_outputs_values_weighted_detailed
+                    if not skip_classification:
+                        if "networkx_original" in data_extras:
+                            curr_index = 0
+                            for node_idx in range(pred_np.shape[0]):
+                                # Indexing
+                                if bucket_to_ignore is not None and y_cpu[node_idx] == bucket_to_ignore:
+                                    continue
+                                curr_index += 1
+
+                                # TODO: get appropriate data
+                                u, v = data_extras["original_nodes_to_edges"][node_idx]
+                                edge_data = data_extras["networkx_original"].get_edge_data(u, v)
+                                predicted_outputs_values_weighted_detailed.append([data_extras[edge_attr_name][(u, v)],
+                                                                                   output_weighted[curr_index],
+                                                                                  edge_data])
                 # Do visualizations
                 if visualizations:
                     # Do post processing viz
@@ -740,12 +758,16 @@ class GridSearchRunner:
 
         model.train()
 
-        return rec_f1_prt
+        if return_edge_details:
+            return rec_f1_prt, predicted_outputs_values_weighted_detailed
+        else:
+            return rec_f1_prt
 
     def do_prt_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
                                                 visualizations=False, dataset_validation_extras=None, logger=None,
                                                 bucket_to_ignore=None, buckets=None, plots=False,
-                                                skip_classification=False, min_pred_value=None, y_scale=None):
+                                                skip_classification=False, min_pred_value=None, y_scale=None,
+                                                return_edge_details=False):
         return self._f1_validation_score_direct_graph(dimension=0, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
@@ -755,12 +777,14 @@ class GridSearchRunner:
                                                       buckets=buckets, plots=plots,
                                                       skip_classification=skip_classification,
                                                       min_pred_value=min_pred_value,
-                                                      y_scale=y_scale)
+                                                      y_scale=y_scale,
+                                                      return_edge_details=return_edge_details)
 
     def do_put_f1_validation_score_direct_graph(self, validation_loader, model, device, verbose=True,
                                                 visualizations=False, dataset_validation_extras=None, logger=None,
                                                 bucket_to_ignore=None, buckets=None, plots=False,
-                                                skip_classification=False, min_pred_value=None, y_scale=None):
+                                                skip_classification=False, min_pred_value=None, y_scale=None,
+                                                return_edge_details=False):
         return self._f1_validation_score_direct_graph(dimension=1, validation_loader=validation_loader, model=model,
                                                       visualizations=visualizations,
                                                       dataset_validation_extras=dataset_validation_extras,
@@ -770,7 +794,8 @@ class GridSearchRunner:
                                                       buckets=buckets, plots=plots,
                                                       skip_classification=skip_classification,
                                                       min_pred_value=min_pred_value,
-                                                      y_scale=y_scale)
+                                                      y_scale=y_scale,
+                                                      return_edge_details=return_edge_details)
 
     def _regr_mae_validation_score_direct_graph(self, dimension, validation_loader, model, device,
                                                 output_scaling, log_preprocess=True, mask_below_val=0.0,
