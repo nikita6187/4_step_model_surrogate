@@ -3,6 +3,7 @@ import time
 import numpy as np
 import itertools
 import sys
+import statsmodels.api as sm
 
 import torch
 from matplotlib import pyplot as plt
@@ -403,7 +404,7 @@ class GridSearchRunner:
                     output_weighted = np.sum(output_weighted, axis=1, keepdims=False)
                     predicted_outputs_values_weighted.extend(output_weighted.tolist())
 
-                    # TODO: get details for predicted_outputs_values_weighted_detailed
+                    # get details for predicted_outputs_values_weighted_detailed
                     if not skip_classification:
                         if "networkx_original" in data_extras:
 
@@ -413,7 +414,7 @@ class GridSearchRunner:
                                 if bucket_to_ignore is not None and y_cpu[node_idx] == bucket_to_ignore:
                                     continue
 
-                                # TODO: get appropriate data
+                                # get appropriate data
                                 u, v = data_extras["original_nodes_to_edges"][node_idx]
                                 edge_data = data_extras["networkx_original"].get_edge_data(u, v)
                                 predicted_outputs_values_weighted_detailed.append((data_extras[edge_attr_name][(u, v)],
@@ -698,6 +699,14 @@ class GridSearchRunner:
             plt.ylabel('Weighted MAE')
             plt.title("Graph Size vs Weighted MAE")
             plt.show()
+
+            # do linear regression here of graph sizes vs weighted MAE
+            graph_sizes_sm = sm.add_constant(np.asarray(graph_sizes))
+            plots_mae_graph_level = np.asarray(plots_mae_graph_level)
+            model_g = sm.OLS(plots_mae_graph_level, graph_sizes_sm, missing='drop')
+            results = model_g.fit()
+            print("OLS for graph size as input and graph MAE as output")
+            print(results.summary())
 
             # scatter plot predicted vs true
             plt.scatter(predicted_outputs_prt_weighted, true_outputs_prt_values, s=0.1, c="navy")
