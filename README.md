@@ -33,7 +33,7 @@ Please cite the work as following:
 
 ```
 @misc{makarov2021,
-    author = {Nikita Makarov,  Santhanakrishnan Narayanan, Constantinos Antoniou},
+    author = {Makarov, Nikita and Narayanan, Santhanakrishnan and Antoniou, Constantinos},
     institution = {Transportation Systems Engineering},
     school = {Technical University of Munich},
     title = {Development of a Deep Learning Surrogate for the Four-Step Transportation Model},
