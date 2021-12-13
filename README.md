@@ -26,3 +26,20 @@ Develop a deep learning surrogate for the 4 step model focusing on the following
 
 If not running in Pycharm, run ```export PYTHONPATH=$PATHONPATH:`pwd` ``` before the python command.
 
+
+## Citing
+
+Please cite the work as following:
+
+```
+@misc{makarov2021,
+    author = {Makarov, Nikita and Narayanan, Santhanakrishnan and Antoniou, Constantinos},
+    institution = {Transportation Systems Engineering},
+    school = {Technical University of Munich},
+    title = {Development of a Deep Learning Surrogate for the Four-Step Transportation Model},
+    year = 2021
+}
+
+```
+
+
