@@ -37,7 +37,8 @@ Please cite the work as following:
     institution = {Transportation Systems Engineering},
     school = {Technical University of Munich},
     title = {Development of a Deep Learning Surrogate for the Four-Step Transportation Model},
-    year = 2021
+    year = 2021,
+    url = {https://github.com/nikita68/4_step_model_surrogate}
 }
 
 ```
