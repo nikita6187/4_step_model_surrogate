@@ -32,14 +32,27 @@ If not running in Pycharm, run ```export PYTHONPATH=$PATHONPATH:`pwd` ``` before
 Please cite the work as following:
 
 ```
-@misc{makarov2021,
-    author = {Makarov, Nikita and Narayanan, Santhanakrishnan and Antoniou, Constantinos},
-    institution = {Transportation Systems Engineering},
-    school = {Technical University of Munich},
-    title = {Development of a Deep Learning Surrogate for the Four-Step Transportation Model},
-    year = 2021,
-    url = {https://github.com/nikita68/4_step_model_surrogate}
+@article{Narayanan.2024,
+author = {Narayanan, Santhanakrishnan and Makarov, Nikita and Antoniou, Constantinos},
+title = {Graph neural networks as strategic transport modelling alternative - A proof of concept for a surrogate},
+journal = {IET Intelligent Transport Systems},
+volume = {18},
+number = {11},
+pages = {2059-2077},
+doi = {https://doi.org/10.1049/itr2.12551},
+url = {https://ietresearch.onlinelibrary.wiley.com/doi/abs/10.1049/itr2.12551},
+year = {2024}
 }
+
+@misc{Makarov.2024,
+author = {Makarov,  Nikita and Narayanan,  Santhanakrishnan and Antoniou,  Constantinos},
+title = {Development of a graph neural network surrogate for travel demand modelling},
+publisher = {arXiv},
+year = {2024},
+doi = {10.48550/ARXIV.2408.07726},
+url = {https://arxiv.org/abs/2408.07726},
+}
+
 
 ```
 
